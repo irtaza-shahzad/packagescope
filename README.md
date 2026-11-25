@@ -60,10 +60,14 @@ flowchart LR
 
 ## Quick start (to be finalized in Phase 8)
 
+Requires Python 3.11+ and Docker Desktop. `scripts\setup.ps1` creates `.venv`, installs the
+package with dev extras and activates it for the current session (if PowerShell blocks the
+script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once).
+
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+.\scripts\setup.ps1
+packagescope --version
+pytest -q                     # unit tests; add --docker for Docker-backed tests
 packagescope doctor
 packagescope env build
 packagescope prep

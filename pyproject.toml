@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packagescope"
+version = "0.1.0.dev0"
+description = "Review npm packages with recorded advisories and sandboxed behaviour monitoring"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Irtaza Shahzad" }]
+dependencies = ["jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "jsonschema>=4.21"]
+
+[project.scripts]
+packagescope = "packagescope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+packagescope = ["policy/*.toml", "report/templates/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+# subprocess with list arguments is the intended pattern for driving docker/npm (ADR-0002)
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p pytester"
+markers = ["docker: requires Docker Desktop and the sandbox image (run with --docker)"]

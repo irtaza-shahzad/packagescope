@@ -84,3 +84,31 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Tests / checks run:** markdown link check.
 
 **Next step:** Phase 0 on `phase/0-bootstrap`.
+
+### 2026-11-25 10:10 (UTC+5) — Phase 0 — Phase 0 agent
+
+**Goal of session:** Complete Phase 0 (bootstrap and tooling) and bring it to gate review.
+
+**Done:**
+- P0.1–P0.7 committed one task per commit on `phase/0-bootstrap` (`838cd98`, `a4dff4b`, `58f9a79`, `cc5d2eb`, `53a27cc`, `a9ef982`, plus this docs commit); draft [PR #3](https://github.com/irtaza-shahzad/packagescope/pull/3) opened after P0.1.
+- CLI skeleton declares every subcommand and option from CLI-SPEC; stubs print `<command>: not implemented yet (planned in Phase N)` and exit 4. argparse errors are caught in `main()` and returned as exit 2 (no `SystemExit` escapes).
+- `config.py` now holds the shared constants (image, network, container prefix, default timeouts, watchdog margin, default formats/phases) used as CLI defaults.
+
+**Files changed:** `pyproject.toml`, `src/packagescope/**`, `tests/**`, `targets/{vendor,advisories}/.gitkeep`, `evaluation/results/final/.gitkeep`, `.github/workflows/ci.yml`, `scripts/setup.ps1`, `README.md`, `CHANGELOG.md`, `docs/plan/STATUS.md`, `docs/plan/WORKLOG.md`.
+
+**Tests / checks run (paste summary lines):**
+- `pytest -q` -> `28 passed` (T-P0-01..05 plus usage-error, ASCII-output and `python -m` checks)
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `already formatted`
+- GitHub Actions `ci` on Python 3.11 and 3.13 -> success (push and pull_request runs)
+- `scripts/setup.ps1` in Windows PowerShell 5.1 on a fresh clone: venv created, install OK, `packagescope --version` -> `packagescope 0.1.0.dev0`, `scan x@1.0.0` -> Phase 3 message, exit 4, `pytest` 28 passed; re-run on existing venv OK
+- T-P0-05 sanity: a planted CRLF file under `sandbox/` made the test fail as intended (file removed)
+
+**Decisions / spec changes (small, within spec):**
+- `pyproject.toml` adds `addopts = "-p pytester"` (needed by T-P0-04) and `authors`.
+- `tests/`, `tests/unit/`, `tests/integration/`, `tests/e2e/` are packages (`__init__.py`) so test files with the same basename in different folders do not collide.
+- `prep` also declares `--refresh-advisories` (named in CLI-SPEC prose); `report --format` defaults to `md,html` (CLI-SPEC gives no default).
+- Stub phase mapping: doctor/env/prep -> 1, list/scan -> 3, compare -> 4, advisory -> 5, report -> 6, evaluate -> 7. Phase 1 replaces the `scan` stub with an install-only scan.
+
+**Open issues / risks:** none new. Files written on Windows have CRLF in the working copy until git renormalises them; T-P0-05 will catch this for `sandbox/` in Phase 1.
+
+**Next step:** Owner verifies and merges PR #3; agent starts Phase 1 on `phase/1-sandbox`.
