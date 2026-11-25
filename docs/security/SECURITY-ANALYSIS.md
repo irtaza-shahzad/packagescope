@@ -88,18 +88,13 @@ At minimum discuss (from the proposal and the threat model):
 
 _TBD (owner's voice): technical (strace in containers, npm noise, normalization for
 reproducibility), security (honest reporting, untrusted data flowing back into reports), process
-(agent-driven development with phase gates)._
+(phase gates, test-first verification, scope control under a 4-day deadline)._
 
 ## 9. Future work
 
 _TBD:_ offline registry mirror for dependency trees; multiple usage scripts / input fuzzing;
 time-shifting to trigger delayed payloads; eBPF-based monitoring; trace integrity (separate tracer
 user/container); DNS query decoding; CI integration; static diff of package contents.
-
-## 10. AI assistance disclosure
-
-_TBD (owner decision D4):_ how AI coding agents were used, how outputs were verified (phase gates,
-tests, manual verification), and which parts the owner wrote/decided.
 
 ## References
 

@@ -69,3 +69,18 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** R-17 — the parent "Information Security" repo still tracks some old `Project/` files; owner to add `Project/` to its `.gitignore` and untrack.
 
 **Next step:** Owner merges PR `docs/repo-setup`; agent starts Phase 0 on `phase/0-bootstrap`.
+
+### 2026-11-25 10:00 (UTC+5) — Planning — planning agent
+
+**Goal of session:** Apply owner decisions and tidy repositories (owner asked the agent to merge).
+
+**Done:**
+- Merged PR #1 (merge commit `0ffffdf`) on the owner's instruction.
+- Parent "Information Security" repo: added `/Project/` to `.gitignore`, untracked old `Project/` files, committed `1b29d99` and pushed. Other uncommitted work in the parent repo was left untouched.
+- Recorded owner decisions: D3 no license file; D4 no AI-assistance disclosure section; D5 `seccomp=unconfined` accepted as last-resort strace fallback for the sandbox container only. Updated STATUS, SANDBOX-SPEC §3, PHASE-1 gate, PHASE-8 P8.8, ROADMAP, RISKS (R-01, R-17), REPOSITORY-LAYOUT, SUBMISSION-CHECKLIST, SECURITY-ANALYSIS, VIVA-QA, PRD.
+
+**Files changed:** see commit on `docs/owner-decisions`.
+
+**Tests / checks run:** markdown link check.
+
+**Next step:** Phase 0 on `phase/0-bootstrap`.

@@ -79,7 +79,7 @@ Parallelization opportunities (if the owner runs a second agent):
 |---|---|---|
 | Morning | Phase 7: evaluation runner + metrics; full run with 5 repeats; commit `evaluation/results/final/` | Targets met or honestly documented. **M4**, `v0.9.0` |
 | Afternoon | Phase 8: SETUP/USAGE guides, as-built architecture, SECURITY-ANALYSIS with real numbers, demo script, fallback outputs | Docs complete |
-| Evening | Fresh-clone rehearsal ×2 (one offline), LICENSE, CHANGELOG, tag | **M5**, tag `v1.0.0` |
+| Evening | Fresh-clone rehearsal ×2 (one offline), CHANGELOG, tag | **M5**, tag `v1.0.0` |
 
 ### Day 5 — Sun 29 Nov: buffer and submission
 Fix only release-blocking bugs (each fix needs a test). Build submission archive, upload to Google
@@ -102,7 +102,7 @@ Checkpoint triggers (owner checks at each):
 
 | Checkpoint | If not reached | Action |
 |---|---|---|
-| M1 by **D2 10:00** | Sandbox/strace blocked | Apply SANDBOX-SPEC §3 fallback immediately; skip Phase 1 nice-to-haves; owner decides on `seccomp=unconfined` |
+| M1 by **D2 10:00** | Sandbox/strace blocked | Apply SANDBOX-SPEC §3 fallback immediately; skip Phase 1 nice-to-haves; `seccomp=unconfined` is pre-approved as the last step (STATUS D5) |
 | M2 by **D3 09:00** | Rules/verdict late | Apply cuts 1–3 (below); start P5a in parallel |
 | M3 by **D4 09:00** | Reports late | Apply cuts 4–7; HTML dropped first among report items |
 | M4 by **D4 16:00** | Evaluation late | Cut 8 (3 repeats); run evaluation overnight-free subset (S1–S4, C1–C2 first) |

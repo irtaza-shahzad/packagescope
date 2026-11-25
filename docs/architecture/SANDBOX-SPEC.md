@@ -82,7 +82,9 @@ Rules:
   `/var/run/docker.sock`.
 - **strace permission fallback** (only if Phase 1 proves strace fails with `--cap-drop ALL`):
   step 1 add `--cap-add SYS_PTRACE`; step 2 (last resort) `--security-opt seccomp=unconfined`.
-  Record which step was needed, with the error message, in ADR-0001.
+  Both steps are pre-approved by the owner (STATUS D5) for the **sandbox container only** (never
+  the collector). Use the first step that works, and record it with the error message in ADR-0001
+  and in the security analysis.
 
 ## 4. Harness (`sandbox/image/harness.sh`) — behaviour contract
 

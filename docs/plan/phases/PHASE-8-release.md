@@ -41,7 +41,7 @@ reliably on the owner's laptop, online or offline, with a fallback.
 - [ ] **P8.7 Rehearsals** — (a) fresh clone into a **different path with spaces**, follow
   SETUP.md literally, run demo; (b) repeat with Wi-Fi **off** after prep. Record times and any
   doc fixes in WORKLOG.
-- [ ] **P8.8 Release hygiene** — `LICENSE` (owner decision D3, default MIT), version `1.0.0` in
+- [ ] **P8.8 Release hygiene** — (no license file: owner decision D3), version `1.0.0` in
   `pyproject.toml` and `__init__.py`, CHANGELOG `[1.0.0]`, README final (status, quick start,
   screenshots, links), remove stubs/TODOs that print "not implemented", ensure `--help` texts are
   accurate.

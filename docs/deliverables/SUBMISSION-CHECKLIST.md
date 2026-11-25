@@ -28,9 +28,6 @@ deliverables (P31 in TRACEABILITY.md).
 - [ ] `TRACEABILITY.md` Status column complete; every Must requirement `done` or justified `cut`
 - [ ] `STATUS.md` shows all phases Done; CHANGELOG has `[1.0.0]`; version strings are `1.0.0`
 - [ ] No secrets, no `.venv/`, no `runs/`, no `targets/dist/` in the repo or archive
-- [ ] `LICENSE` present (owner decision D3)
-- [ ] AI assistance disclosure written (owner decision D4)
-
 ## Submission package
 
 - [ ] Archive: `git archive --format=zip --output PackageScope-v1.0.0.zip v1.0.0` (excludes untracked files automatically)
