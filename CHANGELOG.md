@@ -89,3 +89,5 @@ All notable changes to this project are documented here. Format:
 ### Security
 - The per-run canary is passed to the sandbox on stdin, so it never appears in any process
   environment inside the container.
+- Registry metadata checks and script-disabled packing now run from a temporary preparation
+  directory; only the vetted tarballs are written to `targets/vendor/`.

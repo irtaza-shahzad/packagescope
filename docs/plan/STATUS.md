@@ -5,7 +5,7 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 00:52 (UTC+5) by Phase 5 agent |
+| **Last updated** | 2026-11-26 01:10 (UTC+5) by Phase 5 review fix |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 5 — advisories + real packages** ([spec](phases/PHASE-5-advisories.md)) |
 | **Phase state** | Gate review |
@@ -56,7 +56,7 @@ Phase 5 — see [`phases/PHASE-5-advisories.md`](phases/PHASE-5-advisories.md)
 - [x] P5.8 Doctor checks vendored hashes and usable advisory snapshots
 - [ ] P5.9 `--fail-on-advisories` (Could; deferred because the required behaviour verdict and advisory display are complete)
 - [x] P5.10 Docs, status, worklog and changelog
-- [x] Gate: `pytest` 262 passed / 31 skipped; `pytest --docker tests/integration tests/e2e` 31 passed; full `pytest --docker` 293 passed. R1–R4 each complete with zero findings; lodash comparison verified (owner review pending).
+- [x] Gate: `pytest` 262 passed / 31 skipped; `pytest --docker tests/integration tests/e2e` 31 passed; full `pytest --docker` 293 passed on head `a18b0b2`. R1–R4 each complete with zero findings; lodash comparison verified. Host npm metadata and packing now run from a temporary preparation directory (owner review pending).
 
 ## Blockers
 

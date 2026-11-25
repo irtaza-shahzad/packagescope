@@ -299,3 +299,24 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** None blocking Phase 5. `--fail-on-advisories` remains an optional deferred feature. The first pytest attempt used another account's temp directory and failed at fixture setup; rerunning with a fresh external temp directory passed. Default Docker pipe access was denied by the tool sandbox, so Docker tests ran with elevated sandbox permission.
 
 **Next step:** Owner reviews PR #8 and runs Phase 5 reviewer verification, then merges with a merge commit. Phase 6 starts only after owner approval; no milestone tag is due at Phase 5.
+
+### 2026-11-26 01:10 (UTC+5) — Phase 5 review correction — Phase 5 agent
+
+**Goal of session:** Review PR #8 before the owner-authorized merge and correct any material issue.
+
+**Done:** Found that the host-side `npm view` and `npm pack --ignore-scripts` subprocesses used the repository as their working directory. Changed `prep/vendor.py` so both run from the same temporary preparation directory, with the packed tarball still written to `targets/vendor/`. Strengthened the mocked safety test, updated TARGET-PACKAGES, and pushed `a18b0b2` to PR #8. A live `packagescope prep --skip-advisories` produced the same four vendored SHA-256 hashes and left the lock file unchanged.
+
+**Files changed:** `src/packagescope/prep/vendor.py`, `tests/unit/test_prep_phase5.py`, `docs/architecture/TARGET-PACKAGES.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `144 files already formatted`
+- `pytest -q` -> `262 passed, 31 skipped in 15.43s`
+- `pytest --docker tests/integration tests/e2e -q` -> `31 passed in 243.51s (0:04:03)` (one session)
+- `pytest --docker -q` -> `293 passed in 251.29s (0:04:11)` (one session, after `a18b0b2`)
+- `packagescope prep --skip-advisories` -> exit 0; vendored hashes unchanged.
+
+**Decisions / spec changes:** TARGET-PACKAGES §2 now states that registry metadata and packing run from a temporary preparation directory. No Docker flags, verdicts, advisory data or evaluation ground truth changed.
+
+**Open issues / risks:** The optional P5.9 flag remains deferred. No blocking issue found in the PR review.
+
+**Next step:** Merge PR #8 with a merge commit after its updated CI passes, then branch Phase 6 from updated `main`.
