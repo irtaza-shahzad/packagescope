@@ -120,8 +120,13 @@ Milestone tags (ROADMAP §4): `v0.1.0` M1, `v0.2.0` M2, `v0.3.0` M3, `v0.9.0` M4
 ## 7. Tooling
 
 - `git` 2.43 with Git Credential Manager (HTTPS auth already configured for `irtaza-shahzad`).
-- GitHub CLI `gh` is used for PRs (`gh pr create/ready/view/merge`). If `gh` is not on PATH, see
-  `STATUS.md` → Blockers for its install location, or open PRs in the web UI:
+- GitHub CLI `gh` v2.105.0 (portable install at `%LOCALAPPDATA%\Programs\gh\bin`, on the user
+  PATH; authenticated as `irtaza-shahzad`, scopes include `repo` and `workflow`) is used for PRs
+  (`gh pr create/ready/view/checks/merge`). If a terminal doesn't find `gh`, open a new terminal
+  or call `& "$env:LOCALAPPDATA\Programs\gh\bin\gh.exe"`. Web UI fallback:
   <https://github.com/irtaza-shahzad/packagescope/pulls>.
-- Branch protection rules are not available for private repos on the free plan, so rules §5 are
-  enforced by convention and review.
+- Repository settings enforce the merge method: **squash and rebase merging are disabled**, only
+  merge commits are allowed; merged branches are deleted automatically (their commits stay in
+  `main`'s history).
+- Branch protection rules are not available for private repos on the free plan, so the other
+  rules in §5 are enforced by convention and review.

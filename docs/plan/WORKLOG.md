@@ -47,3 +47,25 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** strace permissions under Docker Desktop are unverified (R-01); npm offline behaviour unverified (R-02). Both are Phase 1 verification items.
 
 **Next step:** Owner creates the GitHub repo; agent starts Phase 0.
+
+### 2026-11-25 09:50 (UTC+5) — Planning — planning agent
+
+**Goal of session:** Define the commit/PR workflow and create the GitHub repository.
+
+**Done:**
+- Added `docs/plan/GIT-WORKFLOW.md`: branch model, commit after every task (and at least hourly), check levels A/B/C before commits, `Checks:` line in commit messages, draft-PR-per-phase process, owner merges with merge commits only, no force-push/rewrites, how to go back to any task or milestone.
+- Wired the workflow into `AGENTS.md` (rule 10, cheat sheet, §8, §9, definition of done), every phase file's exit gate ("Delivery"), the PR template, `ROADMAP.md` §6, `TEST-STRATEGY.md` §3.1, docs index.
+- `git init -b main` in `Project/`; initial commit `5b7e934` (the only direct commit to `main`).
+- Created private repo <https://github.com/irtaza-shahzad/packagescope> via the GitHub API (squash/rebase merges disabled, merge commits only, delete branch on merge); pushed `main`.
+- Installed GitHub CLI 2.105.0 (portable) to `%LOCALAPPDATA%\Programs\gh\bin`, added to user PATH, authenticated as `irtaza-shahzad`.
+- This update is delivered as PR from `docs/repo-setup`.
+
+**Files changed:** `docs/plan/STATUS.md`, `docs/plan/GIT-WORKFLOW.md`, `docs/plan/RISKS.md`, `docs/plan/WORKLOG.md`, `AGENTS.md`, `CHANGELOG.md`.
+
+**Tests / checks run:** n/a (documentation only); markdown link check passed.
+
+**Decisions / spec changes:** STATUS D1 and D2 decided.
+
+**Open issues / risks:** R-17 — the parent "Information Security" repo still tracks some old `Project/` files; owner to add `Project/` to its `.gitignore` and untrack.
+
+**Next step:** Owner merges PR `docs/repo-setup`; agent starts Phase 0 on `phase/0-bootstrap`.

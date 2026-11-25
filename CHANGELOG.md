@@ -12,3 +12,5 @@ All notable changes to this project are documented here. Format:
   security-analysis skeleton, demo script, viva Q&A, submission checklist, glossary.
 - Agent operating manual (`AGENTS.md`).
 - Repository configuration: `.gitignore`, `.gitattributes`, `.editorconfig`, PR template.
+- Git and pull-request workflow (`docs/plan/GIT-WORKFLOW.md`): task-level commits after checks,
+  PR per phase, merge commits only.
