@@ -10,6 +10,11 @@ def test_gitattributes_forces_lf_for_shell_scripts() -> None:
     assert ["*.sh", "text", "eol=lf"] in [line.split() for line in lines]
 
 
+def test_harness_has_no_carriage_returns() -> None:
+    """T-P1-12"""
+    assert b"\r" not in (REPO_ROOT / "sandbox" / "image" / "harness.sh").read_bytes()
+
+
 def test_no_crlf_under_sandbox() -> None:
     sandbox = REPO_ROOT / "sandbox"
     offenders = [
