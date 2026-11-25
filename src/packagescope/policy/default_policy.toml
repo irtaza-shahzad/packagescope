@@ -33,7 +33,7 @@ use_allowed = ["/usr/local/bin/node"]
 file_prefixes = [
   "/usr/", "/lib/", "/lib64/", "/bin/", "/sbin/", "/proc/", "/sys/", "/dev/",
   "/etc/ld.so", "/etc/localtime", "/etc/ssl/", "/etc/hosts", "/etc/resolv.conf",
-  "/etc/nsswitch.conf", "/etc/host.conf", "/etc/gai.conf",
+  "/etc/nsswitch.conf", "/etc/host.conf", "/etc/gai.conf", "/etc/svc.conf", "/etc/netsvc.conf",
   "/home/sandbox/.npm/", "/home/sandbox/.npmrc", "/sandbox/project/", "/tmp/",
   "/input/", "/out/", "/opt/packagescope/",
 ]
