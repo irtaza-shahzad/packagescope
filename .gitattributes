@@ -1,0 +1,24 @@
+# Normalize text files; Linux-container files MUST be LF.
+* text=auto
+
+*.sh   text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.j2   text eol=lf
+*.trace text eol=lf
+*.jsonl text eol=lf
+Dockerfile text eol=lf
+
+*.ps1  text eol=crlf
+
+# Binary
+*.tgz  binary
+*.pdf  binary
+*.docx binary
+*.png  binary
+*.jpg  binary

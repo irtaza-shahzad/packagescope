@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# PackageScope outputs
+/runs/
+/targets/dist/
+/evaluation/results/*
+!/evaluation/results/final/
+!/evaluation/results/.gitkeep
+
+# Node (never install targets on the host; this only guards accidents)
+node_modules/
+npm-debug.log*
+
+# Logs (fixtures are committed explicitly under tests/fixtures/)
+*.log
+!tests/fixtures/**/*.log
+!evaluation/results/final/**/*.log
+!docs/demo/fallback/**/*.log
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets (must never exist, but never commit them either)
+.env
+.env.*
+*.pem
+*.key

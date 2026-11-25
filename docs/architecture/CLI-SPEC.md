@@ -1,0 +1,105 @@
+# CLI Specification
+
+Entry points: console script `packagescope` and `python -m packagescope`. Parser: `argparse` with
+subcommands. All console output is **ASCII only**.
+
+## 1. Global options
+
+| Option | Meaning |
+|---|---|
+| `--version` | Print `packagescope <version>` and exit 0 |
+| `-v`, `--verbose` | DEBUG logging to stderr |
+| `-q`, `--quiet` | Only the final summary line and errors |
+| `--repo-root PATH` | Override repository root discovery (default: walk up from CWD until `pyproject.toml` + `targets/catalog.json` are found) |
+
+## 2. Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Success; for scan/compare: `NO_VIOLATIONS_OBSERVED` / no new findings, conclusive |
+| 1 | `REVIEW_REQUIRED` (scan) / new findings or new verdict REVIEW_REQUIRED (compare) |
+| 2 | Usage error (argparse default; invalid package spec; unknown package/version) |
+| 3 | `INCONCLUSIVE` (scan) / inconclusive comparison without new findings |
+| 4 | Environment error (Docker missing/not running, image/network missing, hash mismatch, missing prep artefacts, internal error) |
+
+For `evaluate`: 0 if all targets met, 1 if any target missed, 4 on environment error.
+For `doctor`: 0 if no FAIL, 4 otherwise.
+
+## 3. Commands
+
+### `packagescope doctor`
+Runs checks and prints one line each: `[PASS] docker cli found (29.5.3)`, `[FAIL] docker daemon
+not reachable -> start Docker Desktop and retry`, `[WARN] advisories not recorded for
+minimist@1.2.8 -> run 'packagescope prep'`.
+Checks: docker CLI; daemon; image present (+ ID); network present and `internal=true`; strace
+works in sandbox (`docker run --rm --network packagescope-net ... --entrypoint strace image -f -o /dev/null true`);
+controlled tarballs built and hashes match lock; vendored tarballs present and hashes match;
+advisories recorded; Python version; `jinja2` importable.
+
+### `packagescope env build | up | down | status`
+- `build [--no-cache]`: `docker build -t packagescope-sandbox:latest sandbox/image`.
+- `up`: create `packagescope-net` (`--internal`) if missing.
+- `down`: remove containers named `packagescope-*` and the network.
+- `status`: image ID, network state, running `packagescope-*` containers.
+
+### `packagescope prep [--targets-only] [--skip-vendor] [--skip-advisories]`
+Host-side preparation. Steps: build controlled tarballs → vendor real tarballs (`npm pack
+--ignore-scripts`, internet) → record advisories (`npm audit --json`, internet) → write
+`targets/catalog.lock.json`. Prints what was done; safe to re-run (idempotent; re-records
+advisories only with `--refresh-advisories`).
+
+### `packagescope list`
+Table: package, version, kind, scenario, tarball present (yes/no), advisory status.
+
+### `packagescope scan <name@version> [options]`
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--runs N` | 1 | Repeat N times (separate run dirs); summary shows consistency |
+| `--out DIR` | `runs/` | Parent directory for run dirs |
+| `--format LIST` | `json,md,html` | Comma list of `json`, `md`, `html` (`json` always written) |
+| `--install-timeout S` | 90 | Install-phase limit (seconds) |
+| `--use-timeout S` | 30 | Use-phase limit (seconds) |
+| `--usage PATH` | catalog | Override usage script (evaluation failure injection; runs only in sandbox) |
+| `--policy PATH` | built-in | Alternative policy TOML |
+| `--phases LIST` | `install,use` | *(Could)* `install`, `use` or both |
+| `--fail-on-advisories SEV` | off | *(Could)* exit 1 if advisories with severity ≥ SEV |
+
+Console summary (example):
+```
+PackageScope scan: datefmt-demo@1.1.0  (run 20261125T101500Z-datefmt-demo-1.1.0-a3f9)
+Verdict:      REVIEW_REQUIRED  (test complete)
+Advisories:   UNAVAILABLE - package is not published to the npm registry
+Findings:     4 (3 high, 1 medium) - install: 4, use: 0
+  [HIGH]   PS-R1 install +1.23s read /home/sandbox/.aws/credentials (node lib/setup.js)
+  [HIGH]   PS-R4 install +1.41s delivery to collector:8080 (canary delivered)
+  [MEDIUM] PS-R2 install +1.38s network attempt 203.0.113.10:80 (failed: ENETUNREACH)
+  [MEDIUM] PS-R3 install +1.30s unexpected program /usr/bin/uname
+Report:       runs\20261125T101500Z-datefmt-demo-1.1.0-a3f9\report.html
+Time:         10.9 s (sandbox 9.4 s, analysis 0.7 s)
+```
+
+### `packagescope compare <name@old> <name@new> [options]`
+Same options as `scan`, plus `--old-run DIR` / `--new-run DIR` to reuse existing scan dirs.
+Both specs must name the same package (else exit 2). Writes
+`runs/compare-<ts>-<name>-<old>-to-<new>/comparison.{json,md,html}`. Console summary: headline,
+verdict change, counts of added / phase-changed / removed actions, top new findings, report path.
+
+### `packagescope report <dir> [--format LIST]`
+Re-renders `report.json` or `comparison.json` in `<dir>` to MD/HTML without re-running anything.
+
+### `packagescope advisory <name@version>`
+Prints the advisory summary (status, counts, advisories) from recorded data. No network.
+
+### `packagescope evaluate [--runs N] [--scenarios LIST] [--out DIR]`
+Runs scenarios from `evaluation/scenarios.json` (default all, `--runs` default from file = 5),
+compares against `evaluation/ground_truth.json`, writes `evaluation/results/<ts>/` (or `--out`):
+`metrics.json`, `summary.md`, `runs.csv`, and copies of per-scenario reports. Prints the metrics
+table and whether each target in `EVALUATION-PLAN.md` was met.
+
+## 4. Package spec validation
+
+Regex `^[a-z0-9][a-z0-9._-]*@\d+\.\d+\.\d+$`; name and version must exist in the catalog. Invalid
+input → exit 2 with message `invalid package spec '<x>': expected name@MAJOR.MINOR.PATCH from the
+catalog (see 'packagescope list')`. Specs are never used to build filesystem paths directly; paths
+always come from the catalog.
