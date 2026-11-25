@@ -9,8 +9,7 @@ CHAIN = [
     '19 1.000 execve("/usr/local/bin/npm", ["npm", "install"], 0x1 /* 16 vars */) = 0',
     '19 1.001 execve("/usr/local/sbin/node", ["node", "/usr/local/bin/npm"], 0x1 /* 16 vars */)'
     " = -1 ENOENT (No such file or directory)",
-    '19 1.002 execve("/usr/local/bin/node", ["node", "/usr/local/bin/npm"], 0x1 /* 16 vars */)'
-    " = 0",
+    '19 1.002 execve("/usr/local/bin/node", ["node", "/usr/local/bin/npm"], 0x1 /* 16 vars */) = 0',
     "19 1.010 clone(child_stack=0x7f, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|"
     "CLONE_THREAD|CLONE_SYSVSEM, parent_tid=[20], tls=0x7f, child_tidptr=0x7f) = 20",
     '20 1.011 openat(AT_FDCWD</sandbox/project>, "/usr/lib/libc.so", O_RDONLY) = 3',
