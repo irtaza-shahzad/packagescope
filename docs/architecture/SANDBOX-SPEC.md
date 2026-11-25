@@ -94,8 +94,8 @@ Rules:
 POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures, not abort).
 
 1. `ulimit -f 409600`.
-2. Read the canary from the first line of stdin (log `canary_missing` to `phases.log` if empty)
-   and plant it:
+2. Read the canary from the first line of stdin, strip any `\r` (Windows text-mode pipes send
+   `\r\n`), log `canary_missing` to `phases.log` if empty, and plant it:
    - `$HOME/.aws/credentials`:
      ```
      [default]

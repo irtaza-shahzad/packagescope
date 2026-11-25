@@ -29,6 +29,8 @@ def test_canary_only_in_planted_files(tmp_path: Path) -> None:
     stdout = (result.run_dir / "raw" / "use.stdout.log").read_text(encoding="utf-8")
     data = json.loads(stdout.strip().splitlines()[-1])
     assert canary in data["aws"]
+    assert f"aws_secret_access_key = {canary}\n" in data["aws"]
+    assert "\r" not in data["aws"] and "\r" not in data["ssh"]
     assert "aws_access_key_id = AKIAPACKAGESCOPEFAKE0" in data["aws"]
     assert canary in data["ssh"]
     assert canary not in data["env"]
