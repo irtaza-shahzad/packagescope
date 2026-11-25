@@ -9,6 +9,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from packagescope import __version__, config
+from packagescope.analysis.policy import PolicyError
 from packagescope.catalog import CatalogError, IntegrityError, load_catalog
 from packagescope.prep.build_targets import build_controlled
 from packagescope.sandbox import doctor, runner
@@ -233,6 +234,26 @@ def _phase_line(run_dir: Path, phase: str, requested: list[str]) -> str:
     return f"exit {code} ({meaning})"
 
 
+def _event_lines(result: runner.RunResult) -> list[str]:
+    analysis = result.analysis
+    if analysis is None:
+        return ["Events:     not analysed"]
+    counts = analysis.counts()
+    lines: list[str] = []
+    for phase in runner.PHASES:
+        label = f"Events {phase}:".ljust(16)
+        if phase not in counts:
+            lines.append(f"{label}no trace")
+            continue
+        c = counts[phase]
+        stats = analysis.stats[phase]
+        lines.append(
+            f"{label}file {c['file']}, network {c['network']}, process {c['process']}"
+            f"  (trace: {stats.lines} lines, {stats.unparsed} unparsed)"
+        )
+    return lines
+
+
 def _display_path(path: Path) -> str:
     try:
         return str(path.relative_to(Path.cwd()))
@@ -247,6 +268,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     usage = Path(args.usage).resolve() if args.usage else None
     if usage is not None and not usage.is_file():
         raise CatalogError(f"usage script not found: {args.usage}")
+    policy_path = Path(args.policy).resolve() if args.policy else None
     client = DockerClient()
     for index in range(1, args.runs + 1):
         options = runner.RunOptions(
@@ -256,6 +278,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             out_dir=Path(args.out),
             usage_override=usage,
             repeat_index=index,
+            policy_path=policy_path,
         )
         result = runner.run_scan(repo_root, target, options, client)
         collector_file = result.run_dir / "raw" / "collector" / "collector.jsonl"
@@ -269,9 +292,11 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         print(f"Install:    {_phase_line(result.run_dir, 'install', phases)}")
         print(f"Use:        {_phase_line(result.run_dir, 'use', phases)}")
         print(f"Collector:  {requests} request(s) received")
+        for line in _event_lines(result):
+            print(line)
         if manifest["watchdog_fired"]:
             print("Watchdog:   FIRED - sandbox was killed")
-        print("Verdict:    INCONCLUSIVE (trace analysis and rules arrive in Phases 2-3)")
+        print("Verdict:    INCONCLUSIVE (security rules arrive in Phase 3)")
         print(f"Run dir:    {_display_path(result.run_dir)}")
         print(f"Time:       {manifest['sandbox_s']} s (sandbox)")
     return EXIT_INCONCLUSIVE
@@ -322,7 +347,7 @@ def _dispatch(args: argparse.Namespace) -> int:
     except CatalogError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
-    except (config.RepoRootError, IntegrityError, DockerError) as exc:
+    except (config.RepoRootError, IntegrityError, DockerError, PolicyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ENVIRONMENT
 
