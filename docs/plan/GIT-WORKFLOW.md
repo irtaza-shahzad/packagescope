@@ -125,6 +125,9 @@ Milestone tags (ROADMAP §4): `v0.1.0` M1, `v0.2.0` M2, `v0.3.0` M3, `v0.9.0` M4
   (`gh pr create/ready/view/checks/merge`). If a terminal doesn't find `gh`, open a new terminal
   or call `& "$env:LOCALAPPDATA\Programs\gh\bin\gh.exe"`. Web UI fallback:
   <https://github.com/irtaza-shahzad/packagescope/pulls>.
+- **Windows PowerShell 5.1 quirk:** never pass PR/commit text containing double quotes as a
+  command-line argument (`gh pr create --body "..."` gets split into "unknown arguments"). Write
+  the text to a file and use `--body-file <file>` / `git commit -F <file>`.
 - Repository settings enforce the merge method: **squash and rebase merging are disabled**, only
   merge commits are allowed; merged branches are deleted automatically (their commits stay in
   `main`'s history).
