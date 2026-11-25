@@ -49,7 +49,9 @@ Host-side preparation. Steps: build controlled tarballs → vendor real tarballs
 advisories only with `--refresh-advisories`).
 
 ### `packagescope list`
-Table: package, version, kind, scenario, tarball present (yes/no), advisory status.
+Table: package, version, kind, scenario, tarball present (yes/no), advisory status
+(`not published` for `registry: false`, else `recorded` / `not recorded` depending on whether the
+catalog's advisory file exists). Sorted as in the catalog (package, then version).
 
 ### `packagescope scan <name@version> [options]`
 
@@ -65,19 +67,34 @@ Table: package, version, kind, scenario, tarball present (yes/no), advisory stat
 | `--phases LIST` | `install,use` | *(Could)* `install`, `use` or both |
 | `--fail-on-advisories SEV` | off | *(Could)* exit 1 if advisories with severity ≥ SEV |
 
-Console summary (example):
+Console summary (example, abridged from a real run):
 ```
-PackageScope scan: datefmt-demo@1.1.0  (run 20261125T101500Z-datefmt-demo-1.1.0-a3f9)
+PackageScope scan: datefmt-demo@1.1.0  (run 20261125T074507Z-datefmt-demo-1.1.0-4f68)
 Verdict:      REVIEW_REQUIRED  (test complete)
 Advisories:   UNAVAILABLE - package is not published to the npm registry
-Findings:     4 (3 high, 1 medium) - install: 4, use: 0
-  [HIGH]   PS-R1 install +1.23s read /home/sandbox/.aws/credentials (node lib/setup.js)
-  [HIGH]   PS-R4 install +1.41s delivery to collector:8080 (canary delivered)
-  [MEDIUM] PS-R2 install +1.38s network attempt 203.0.113.10:80 (failed: ENETUNREACH)
-  [MEDIUM] PS-R3 install +1.30s unexpected program /usr/bin/uname
-Report:       runs\20261125T101500Z-datefmt-demo-1.1.0-a3f9\report.html
-Time:         10.9 s (sandbox 9.4 s, analysis 0.7 s)
+Findings:     7 (3 high, 4 medium) - install: 7, use: 0
+  [HIGH]   PS-R1 install +4.83s read /home/sandbox/.aws/credentials (node lib/setup.js)
+  [HIGH]   PS-R4 install +4.90s delivery to collector:8080 (canary delivered)
+  [MEDIUM] PS-R2 install +4.86s network attempt 203.0.113.10:80 (failed: ENETUNREACH) (node lib/setup.js)
+  ...
+Phases:       install completed (5.3 s), use completed (0.1 s)
+Traces:       install 2089 trace lines, 0 unparsed; use 33 trace lines, 0 unparsed
+Report:       runs\20261125T074507Z-datefmt-demo-1.1.0-4f68\report.json
+Time:         12.1 s (sandbox 8.2 s, analysis 0.4 s)
 ```
+- Findings are listed in finding-ID order (severity, phase, time). Labels are padded to 14
+  characters; output is plain ASCII (non-ASCII characters become `?`).
+- An incomplete run adds one `Reason:` line per code (`use_timed_out - The use phase reached its
+  time limit and was stopped.`); a `partial` run shows `Note:` for the skipped phase.
+- `Report:` points to `report.json` until Markdown/HTML rendering lands (Phase 6), then to
+  `report.html`.
+- `--runs N` prints one summary per run, then
+  `Consistency:  consistent across N runs (<VERDICT> xN; identical findings)` or
+  `NOT consistent ... (<k> distinct finding sets)`; findings are compared by
+  (rule, phase, target). The exit code is 1 if any run is `REVIEW_REQUIRED`, else 3 if any run is
+  not 0, else 0.
+- With `-q` each run prints one line:
+  `<VERDICT> <spec> findings=<n> completeness=<value> report=<path>`.
 
 ### `packagescope compare <name@old> <name@new> [options]`
 Same options as `scan`, plus `--old-run DIR` / `--new-run DIR` to reuse existing scan dirs.

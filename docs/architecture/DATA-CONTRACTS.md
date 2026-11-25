@@ -177,7 +177,13 @@ the same object as `phases[].parse`.
 ```
 - IDs `F-001`… are assigned after sorting findings by (severity desc, phase order install→use→unknown, first_t_rel_s, rule_id, target).
 - PS-R4 `extra`: `{"requests": 1, "canary_delivered": true, "methods": ["POST"], "paths": ["/collect"], "bytes": 87}`; its evidence cites `raw/collector/collector.jsonl` line numbers.
-- PS-R2 `extra`: `{"outcomes": {"connected": 1, "in_progress": 0, "failed:ENETUNREACH": 0}}`.
+- PS-R2 `extra`: `{"outcomes": {"connected": 1, "failed:ENETUNREACH": 2}}` (only outcomes that occurred).
+- PS-R1 `extra`: `{"actions": ["read"], "succeeded": 1}` (distinct event actions; number of successful opens).
+- PS-R3 `extra`: `{"argv": ["uname", "-a"]}` (argv of the first exec).
+- PS-R5 `extra`: `{"endpoints": ["203.0.113.10:80"], "tgid": 32, "network_event_ids": ["install-000530"]}`.
+- Evidence items carry `file`, `line`, `raw`, `outcome` and (for trace evidence) `event_id`.
+  `outcome` is `succeeded`/`failed` (PS-R1, PS-R3, PS-R5), the PS-R2 outcome, or
+  `canary_delivered`/`received` (PS-R4).
 
 ## 6. Advisory summary (embedded in reports)
 
@@ -220,6 +226,7 @@ the same object as `phases[].parse`.
   "verdict_text": "Review required: ...",
   "completeness": "complete",
   "incompleteness_reasons": [],
+  "incompleteness_texts": {},
   "exit_code": 1,
   "headline": "4 findings (3 high, 1 medium) during installation; canary credential delivered to local collector.",
   "phases": [
@@ -231,7 +238,8 @@ the same object as `phases[].parse`.
   "observed_actions": [],
   "network": {
     "attempts": [{"phase": "install", "target": "203.0.113.10:80", "outcome": "failed:ENETUNREACH", "count": 1}],
-    "deliveries": [{"phase": "install", "method": "POST", "path": "/collect", "bytes": 87, "canary_delivered": true, "ts": 1764065702.4}]
+    "deliveries": [{"phase": "install", "method": "POST", "path": "/collect", "bytes": 87, "canary_delivered": true, "ts": 1764065702.4}],
+    "collector_available": true
   },
   "advisory": {},
   "coverage": {
@@ -244,6 +252,13 @@ the same object as `phases[].parse`.
   "disclaimer": "PackageScope supports a decision to investigate or reject a package. It does not certify packages as safe. A result with no rule violations means only that no rule violation was observed in this completed test of the exercised functions."
 }
 ```
+- `incompleteness_texts` maps each code in `incompleteness_reasons` to its explanation
+  (DETECTION-RULES §5).
+- `network.attempts` are PS-R2-style network events grouped by (phase, target, outcome);
+  `network.deliveries` are collector requests. `collector_available: false` means delivery
+  evidence is missing (collector not READY or no log), never "nothing was delivered".
+- Until Phase 5, `advisory` is the unavailable form of §6 with `reason` `not_published` (catalog
+  `registry: false`) or `not_recorded`.
 
 ## 8. Comparison report — `runs/compare-<ts>-<name>-<old>-to-<new>/comparison.json`
 

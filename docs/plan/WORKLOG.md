@@ -189,3 +189,45 @@ Every agent session ends with an entry (AGENTS.md §9).
 - The trace root shows `exe: null` / `pid 19` for its single pre-exec event (the `execve` of npm itself).
 
 **Next step:** Owner verifies and merges PR #5; agent starts Phase 3 (rules, verdict, use phase) on `phase/3-rules-verdict`.
+
+### 2026-11-25 13:10 (UTC+5) — Phase 3 — Phase 3 agent
+
+**Goal of session:** Merge Phase 2 (owner instruction in chat) and complete Phase 3 to gate review.
+
+**Done:**
+- Merged PR #5 (merge commit `cb0d843`); no tag for Phase 2 (M2 is tagged at the end of Phase 3). Branched `phase/3-rules` (the phase file's name; STATUS previously said `phase/3-rules-verdict`), draft [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6).
+- P3.1 use phase verified (harness/runner support existed since Phase 1); P3.2 `datefmt-demo` 1.2.0 / 1.3.0 and `failure-crash.js`; P3.3 watchdog + cleanup tests; P3.5 delivery analysis; P3.6 rules PS-R1..R5; P3.7 verdict; P3.8 `report.json`; P3.9 CLI summary, `--runs` consistency, `-q`, `list`; P3.10 calibration; P3.11 fixtures; P3.12 docs.
+
+**Commits:** `298ca93` P3.2, `a9fabfc` P3.1 (CR fix), `c948d35` P3.5/P3.6, `b352791` P3.7, `844bf2a` P3.8/P3.9, `0019cee` P3.10, `44fdb64` P3.3/P3.11, plus this docs commit.
+
+**Files changed:** `sandbox/image/{harness.sh,collector.js}`, `src/packagescope/models.py`, `src/packagescope/analysis/{delivery,rules,verdict,assess}.py`, `src/packagescope/report/{builder,console}.py`, `src/packagescope/sandbox/runner.py`, `src/packagescope/cli.py`, `src/packagescope/policy/default_policy.toml`, `targets/controlled/datefmt-demo/{1.2.0,1.3.0}/`, `targets/usage/failure-crash.js`, `targets/catalog{,.lock}.json`, `tests/fake_docker.py`, `tests/unit/test_{rules,delivery,verdict,manifest,runner_watchdog,cli_output,cli_list,scenario_fixtures,targets,scan_pipeline,catalog,policy}.py`, `tests/integration/{test_canary,test_cleanup}.py`, `tests/e2e/test_scenarios.py`, `tests/fixtures/{traces,collector,reports}/`, docs listed under decisions.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `130 files already formatted`
+- `pytest -q` -> `213 passed, 24 skipped`
+- `pytest --docker -q` (Level C) -> `236 passed, 1 skipped in 219.45s`
+- Real scans on the rebuilt image (collector creates an empty log):
+  - S1 `scan datefmt-demo@1.0.0` -> `NO_VIOLATIONS_OBSERVED (test complete)`, 0 findings, exit 0
+  - S2 `scan datefmt-demo@1.1.0` -> `REVIEW_REQUIRED`, 7 findings (3 high, 4 medium), install: 7, use: 0, exit 1
+  - S3 `scan datefmt-demo@1.2.0` -> `REVIEW_REQUIRED`, 7 findings, install: 0, use: 7, exit 1
+  - S4 `scan datefmt-demo@1.3.0 --use-timeout 10` -> `INCONCLUSIVE`, reason `use_timed_out`, exit 3
+  - S4b `scan datefmt-demo@1.0.0 --usage targets/usage/failure-crash.js` -> `INCONCLUSIVE`, reason `use_failed`, exit 3
+  - `scan "../evil@1.0.0"` -> `error: invalid package spec ...`, exit 2
+  - `scan datefmt-demo@1.1.0 --runs 3` -> `Consistency:  consistent across 3 runs (REVIEW_REQUIRED x3; identical findings)`, exit 1
+- Calibration (DETECTION-RULES §8): `scan datefmt-demo@1.0.0 --runs 3` -> 0 findings in each run, `consistent across 3 runs (NO_VIOLATIONS_OBSERVED x3; identical findings)`; one more single run also had 0 findings (4/4). lodash is not vendored yet (Phase 5), so its calibration happens there.
+
+**Decisions / spec changes:**
+- **Noise additions** (justification required by DETECTION-RULES §8): `/etc/svc.conf` and `/etc/netsvc.conf`. They are failed opens by Node's DNS resolver (c-ares), which probes these resolver-order files exactly like the already-listed `/etc/host.conf` and `/etc/nsswitch.conf`. They are present in every benign baseline run, contain no secrets, and are not under any sensitive pattern. Only observed-action notability changes; no finding was suppressed, and the events stay in `events.jsonl`.
+- **Collector creates an empty log at startup.** Before, a run where nothing contacted the collector had no log file, which is indistinguishable from a broken collector and would have made every benign run `INCONCLUSIVE (collector_unavailable)`. SANDBOX-SPEC §6 and DETECTION-RULES §5 updated.
+- **CR stripped from the stdin canary** in `harness.sh`. On Windows, text-mode stdin turns `\n` into `\r\n`, so the fake credential files carried `canary\r`. Delivery detection was unaffected (substring match), but the files differed from the spec. SANDBOX-SPEC step 2 updated; integration test asserts no `\r`.
+- **New reason codes** `install_not_run`, `use_not_run` and `use_not_run_no_usage_script`. Trace problems carry two codes (`<phase>_error` plus `trace_missing:` / `trace_unparseable:`). DETECTION-RULES §5 updated.
+- **`report.json` additions**: `incompleteness_texts` and `network.collector_available`. The advisory placeholder uses `not_published` for `registry: false` packages (an existing §6 code). DATA-CONTRACTS §5 also gained the `extra` contents for PS-R1, PS-R3 and PS-R5, and the evidence `outcome` values.
+- **Console summary** adds `Reason:` / `Note:`, `Phases:` and `Traces:` lines. `Report:` points at `report.json` until Phase 6. `-q` is the global option (`packagescope -q scan ...`). The `--runs` exit code is 1 if any run is REVIEW_REQUIRED, else 3 if any run is non-zero. CLI-SPEC updated.
+- CLI-SPEC / DATA-CONTRACTS / SANDBOX-SPEC edits for P3.8/P3.9 landed in the docs commit rather than in the code commits; the code commits were self-consistent and the specs were updated before the PR was marked ready.
+
+**Open issues / risks:**
+- Scan wall time is about 12-25 s, of which the sandbox is 8-18 s. The rest is collector start/stop and container removal on Docker Desktop. This is acceptable for now (NFR-PERF-01: < 60 s) and is a candidate to measure in Phase 7.
+- The PS-R5 chain fires on both payload versions (optional ground truth), so S2/S3 have 7 findings rather than the 6 required ones.
+- The owner's machine needs `packagescope env build` once, because `collector.js` changed. Without the rebuild, benign runs report `collector_unavailable`.
+
+**Next step:** Owner rebuilds the image, verifies and merges PR #6, tags `v0.2.0`; agent starts Phase 4 (compare) on `phase/4-compare`.
