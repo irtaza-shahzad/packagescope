@@ -1,0 +1,58 @@
+{
+  "advisory_delta": {
+    "new": {
+      "counts": null,
+      "status": "unavailable"
+    },
+    "new_advisories": [],
+    "old": {
+      "counts": null,
+      "status": "unavailable"
+    },
+    "resolved_advisories": []
+  },
+  "changes": {
+    "added": [],
+    "not_observed_incomplete": [],
+    "phase_changed": [],
+    "removed": [],
+    "unchanged_count": 2
+  },
+  "comparison_status": "conclusive",
+  "exit_code": 0,
+  "findings_delta": {
+    "new": [],
+    "not_observed_incomplete": [],
+    "persisting": [],
+    "resolved": []
+  },
+  "generated_at": "2026-11-25T18:05:41Z",
+  "headline": "No differences in observed actions.",
+  "inconclusive_reasons": [],
+  "lifecycle_scripts": {
+    "new": [],
+    "old": []
+  },
+  "new": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/20261125T180513Z-datefmt-demo-1.0.0-9249",
+    "verdict": "NO_VIOLATIONS_OBSERVED",
+    "version": "1.0.0"
+  },
+  "old": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/20261125T180445Z-datefmt-demo-1.0.0-5872",
+    "verdict": "NO_VIOLATIONS_OBSERVED",
+    "version": "1.0.0"
+  },
+  "package": "datefmt-demo",
+  "report_type": "comparison",
+  "schema_version": "1.0",
+  "verdict_change": {
+    "from": "NO_VIOLATIONS_OBSERVED",
+    "to": "NO_VIOLATIONS_OBSERVED"
+  },
+  "warnings": []
+}

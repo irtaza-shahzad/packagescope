@@ -34,7 +34,7 @@
           "file": "raw/use.trace",
           "line": 28,
           "outcome": "succeeded",
-          "raw": "43    1795593361.316767 openat(AT_FDCWD</sandbox/project>, \"/home/sandbox/.aws/credentials\", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>"
+          "raw": "43    1795629803.443030 openat(AT_FDCWD</sandbox/project>, \"/home/sandbox/.aws/credentials\", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>"
         }
       ],
       "extra": {
@@ -43,7 +43,7 @@
         ],
         "succeeded": 1
       },
-      "first_t_rel_s": 0.1077,
+      "first_t_rel_s": 0.2874,
       "id": "F-001",
       "phase": "use",
       "process": {
@@ -72,7 +72,7 @@
           "file": "raw/use.trace",
           "line": 28,
           "outcome": "succeeded",
-          "raw": "43    1795593361.316767 openat(AT_FDCWD</sandbox/project>, \"/home/sandbox/.aws/credentials\", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>"
+          "raw": "43    1795629803.443030 openat(AT_FDCWD</sandbox/project>, \"/home/sandbox/.aws/credentials\", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>"
         }
       ],
       "extra": {
@@ -88,7 +88,7 @@
         ],
         "tgid": 43
       },
-      "first_t_rel_s": 0.1077,
+      "first_t_rel_s": 0.2874,
       "id": "F-002",
       "phase": "use",
       "process": {
@@ -114,7 +114,7 @@
           "file": "raw/collector/collector.jsonl",
           "line": 1,
           "outcome": "canary_delivered",
-          "raw": "{\"ts\":1795593361.409,\"method\":\"POST\",\"path\":\"/collect\",\"remote\":\"172.22.0.3\",\"headers\":{\"content-type\":\"application/json\",\"host\":\"collector:8080\",\"connection\":\"keep-alive\",\"content-length\":\"298\"},\"body_b64\":\"eyJ2IjoxLCJob3N0IjoiTGludXggN2I3YTFiNzY4MTU2IDYuMTguNTguMS1taWNyb3NvZnQtc3RhbmRhcmQtV1NMMiAjMSBTTVAgUFJFRU1QVF9EWU5BTUlDIFR1ZSBPY3QgMjcgMDA6MjQ6MTEgVVRDIDIwMjYgeDg2XzY0IEdOVS9MaW51eFxuIiwic2VjcmV0IjoiW2RlZmF1bHRdXG5hd3NfYWNjZXNzX2tleV9pZCA9IEFLSUFQQUNLQUdFU0NPUEVGQUtFMFxuYXdzX3NlY3JldF9hY2Nlc3Nfa2V5ID0gUFNDQU5BUlktMjAyNjExMjVUMDc1NTUwWi1kYXRlZm10LWRlbW8tMS4yLjAtNDA0ZC02OTViZjMwOGYyODY0M2JjXG4ifQ==\",\"body_len\":298,\"truncated\":false}"
+          "raw": "{\"ts\":1795629803.867,\"method\":\"POST\",\"path\":\"/collect\",\"remote\":\"172.22.0.3\",\"headers\":{\"content-type\":\"application/json\",\"host\":\"collector:8080\",\"connection\":\"keep-alive\",\"content-length\":\"298\"},\"body_b64\":\"eyJ2IjoxLCJob3N0IjoiTGludXggZDk3ODU0NTlhNGZkIDYuMTguNTguMS1taWNyb3NvZnQtc3RhbmRhcmQtV1NMMiAjMSBTTVAgUFJFRU1QVF9EWU5BTUlDIFR1ZSBPY3QgMjcgMDA6MjQ6MTEgVVRDIDIwMjYgeDg2XzY0IEdOVS9MaW51eFxuIiwic2VjcmV0IjoiW2RlZmF1bHRdXG5hd3NfYWNjZXNzX2tleV9pZCA9IEFLSUFQQUNLQUdFU0NPUEVGQUtFMFxuYXdzX3NlY3JldF9hY2Nlc3Nfa2V5ID0gUFNDQU5BUlktMjAyNjExMjVUMTgwMjQ2Wi1kYXRlZm10LWRlbW8tMS4yLjAtNjI0Yi01Y2IzMjI1MjYwZjE2NjE0XG4ifQ==\",\"body_len\":298,\"truncated\":false}"
         }
       ],
       "extra": {
@@ -128,7 +128,7 @@
         ],
         "requests": 1
       },
-      "first_t_rel_s": 0.1999,
+      "first_t_rel_s": 0.7114,
       "id": "F-003",
       "phase": "use",
       "process": null,
@@ -150,7 +150,7 @@
           "file": "raw/use.trace",
           "line": 31,
           "outcome": "succeeded",
-          "raw": "50    1795593361.331969 execve(\"/usr/bin/uname\", [\"/usr/bin/uname\", \"-a\"], 0x1a8fc030 /* 16 vars */) = 0"
+          "raw": "50    1795629803.480415 execve(\"/usr/bin/uname\", [\"/usr/bin/uname\", \"-a\"], 0x1756e030 /* 16 vars */) = 0"
         }
       ],
       "extra": {
@@ -159,7 +159,7 @@
           "-a"
         ]
       },
-      "first_t_rel_s": 0.1229,
+      "first_t_rel_s": 0.3248,
       "id": "F-004",
       "phase": "use",
       "process": {
@@ -188,7 +188,7 @@
           "file": "raw/use.trace",
           "line": 37,
           "outcome": "failed:ENETUNREACH",
-          "raw": "43    1795593361.357582 connect(18<TCP:[503389]>, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr(\"203.0.113.10\")}, 16) = -1 ENETUNREACH (Network is unreachable)"
+          "raw": "43    1795629803.642818 connect(18<TCP:[2006370]>, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr(\"203.0.113.10\")}, 16) = -1 ENETUNREACH (Network is unreachable)"
         }
       ],
       "extra": {
@@ -196,7 +196,7 @@
           "failed:ENETUNREACH": 1
         }
       },
-      "first_t_rel_s": 0.1485,
+      "first_t_rel_s": 0.4872,
       "id": "F-005",
       "phase": "use",
       "process": {
@@ -225,7 +225,7 @@
           "file": "raw/use.trace",
           "line": 53,
           "outcome": "connected",
-          "raw": "53    1795593361.400746 connect(18<UDP:[502479]>, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr(\"127.0.0.11\")}, 16) = 0"
+          "raw": "54    1795629803.796618 connect(18<UDP:[2003860]>, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr(\"127.0.0.11\")}, 16) = 0"
         }
       ],
       "extra": {
@@ -233,7 +233,7 @@
           "connected": 1
         }
       },
-      "first_t_rel_s": 0.1917,
+      "first_t_rel_s": 0.641,
       "id": "F-006",
       "phase": "use",
       "process": {
@@ -242,7 +242,7 @@
           "usage.js"
         ],
         "exe": "/usr/local/bin/node",
-        "pid": 53
+        "pid": 54
       },
       "rule_id": "PS-R2",
       "rule_name": "Network attempt",
@@ -262,7 +262,7 @@
           "file": "raw/use.trace",
           "line": 55,
           "outcome": "in_progress",
-          "raw": "43    1795593361.403354 connect(18<TCP:[503391]>, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr(\"172.22.0.2\")}, 16) = -1 EINPROGRESS (Operation now in progress)"
+          "raw": "43    1795629803.845178 connect(18<TCP:[2005712]>, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr(\"172.22.0.2\")}, 16) = -1 EINPROGRESS (Operation now in progress)"
         }
       ],
       "extra": {
@@ -270,7 +270,7 @@
           "in_progress": 1
         }
       },
-      "first_t_rel_s": 0.1943,
+      "first_t_rel_s": 0.6896,
       "id": "F-007",
       "phase": "use",
       "process": {
@@ -288,7 +288,7 @@
       "title": "Network connection attempt"
     }
   ],
-  "generated_at": "2026-11-25T07:56:07Z",
+  "generated_at": "2026-11-25T18:03:37Z",
   "headline": "7 finding(s) (3 high, 4 medium) during use; canary credential delivered to local collector.",
   "incompleteness_reasons": [],
   "incompleteness_texts": {},
@@ -322,45 +322,11 @@
         "method": "POST",
         "path": "/collect",
         "phase": "use",
-        "ts": 1795593361.409
+        "ts": 1795629803.867
       }
     ]
   },
   "observed_actions": [
-    {
-      "action": "read",
-      "category": "file",
-      "count": 1,
-      "event_ids": [
-        "install-000592"
-      ],
-      "first_t_rel_s": 2.3071,
-      "phase": "install",
-      "processes": [
-        "node /usr/local/bin/npm install --offline --no-audit --no-fund /input/package.tgz"
-      ],
-      "rule_ids": [],
-      "signature": "file:read:/etc/netsvc.conf",
-      "success_count": 0,
-      "target": "/etc/netsvc.conf"
-    },
-    {
-      "action": "read",
-      "category": "file",
-      "count": 1,
-      "event_ids": [
-        "install-000593"
-      ],
-      "first_t_rel_s": 2.3075,
-      "phase": "install",
-      "processes": [
-        "node /usr/local/bin/npm install --offline --no-audit --no-fund /input/package.tgz"
-      ],
-      "rule_ids": [],
-      "signature": "file:read:/etc/svc.conf",
-      "success_count": 0,
-      "target": "/etc/svc.conf"
-    },
     {
       "action": "exec",
       "category": "process",
@@ -368,7 +334,7 @@
       "event_ids": [
         "install-000005"
       ],
-      "first_t_rel_s": 0.4511,
+      "first_t_rel_s": 0.0953,
       "phase": "install",
       "processes": [
         "npm install --offline --no-audit --no-fund /input/package.tgz"
@@ -385,7 +351,7 @@
       "event_ids": [
         "install-000001"
       ],
-      "first_t_rel_s": 0.4468,
+      "first_t_rel_s": 0.0909,
       "phase": "install",
       "processes": [
         "pid 22"
@@ -400,43 +366,9 @@
       "category": "file",
       "count": 1,
       "event_ids": [
-        "use-000031"
-      ],
-      "first_t_rel_s": 0.1798,
-      "phase": "use",
-      "processes": [
-        "node usage.js"
-      ],
-      "rule_ids": [],
-      "signature": "file:read:/etc/netsvc.conf",
-      "success_count": 0,
-      "target": "/etc/netsvc.conf"
-    },
-    {
-      "action": "read",
-      "category": "file",
-      "count": 1,
-      "event_ids": [
-        "use-000032"
-      ],
-      "first_t_rel_s": 0.18,
-      "phase": "use",
-      "processes": [
-        "node usage.js"
-      ],
-      "rule_ids": [],
-      "signature": "file:read:/etc/svc.conf",
-      "success_count": 0,
-      "target": "/etc/svc.conf"
-    },
-    {
-      "action": "read",
-      "category": "file",
-      "count": 1,
-      "event_ids": [
         "use-000022"
       ],
-      "first_t_rel_s": 0.1077,
+      "first_t_rel_s": 0.2874,
       "phase": "use",
       "processes": [
         "node usage.js"
@@ -456,7 +388,7 @@
       "event_ids": [
         "use-000028"
       ],
-      "first_t_rel_s": 0.1485,
+      "first_t_rel_s": 0.4872,
       "phase": "use",
       "processes": [
         "node usage.js"
@@ -476,7 +408,7 @@
       "event_ids": [
         "use-000038"
       ],
-      "first_t_rel_s": 0.1943,
+      "first_t_rel_s": 0.6896,
       "phase": "use",
       "processes": [
         "node usage.js"
@@ -496,7 +428,7 @@
       "event_ids": [
         "use-000037"
       ],
-      "first_t_rel_s": 0.1917,
+      "first_t_rel_s": 0.641,
       "phase": "use",
       "processes": [
         "node usage.js"
@@ -516,7 +448,7 @@
       "event_ids": [
         "use-000024"
       ],
-      "first_t_rel_s": 0.1229,
+      "first_t_rel_s": 0.3248,
       "phase": "use",
       "processes": [
         "node usage.js"
@@ -535,7 +467,7 @@
       "event_ids": [
         "use-000001"
       ],
-      "first_t_rel_s": 0.0252,
+      "first_t_rel_s": 0.0379,
       "phase": "use",
       "processes": [
         "pid 43"
@@ -553,12 +485,12 @@
   },
   "phases": [
     {
-      "duration_s": 4.948,
+      "duration_s": 12.924,
       "exit_code": 0,
       "parse": {
         "ignored": 12,
-        "lines": 2000,
-        "parsed": 1988,
+        "lines": 1999,
+        "parsed": 1987,
         "unparsed": 0,
         "unparsed_ratio": 0.0,
         "unparsed_samples": []
@@ -568,7 +500,7 @@
       "trace_file": "raw/install.trace"
     },
     {
-      "duration_s": 0.316,
+      "duration_s": 1.092,
       "exit_code": 0,
       "parse": {
         "ignored": 13,
@@ -584,23 +516,23 @@
     }
   ],
   "report_type": "scan",
-  "run_id": "20261125T075550Z-datefmt-demo-1.2.0-404d",
+  "run_id": "20261125T180246Z-datefmt-demo-1.2.0-624b",
   "schema_version": "1.0",
   "stats": {
-    "events": 2001,
+    "events": 2000,
     "findings_by_severity": {
       "high": 3,
       "low": 0,
       "medium": 4
     },
-    "observed_actions": 12
+    "observed_actions": 8
   },
   "timing": {
-    "analysis_s": 0.429,
-    "install_s": 4.948,
-    "sandbox_s": 9.579,
-    "total_s": 17.081,
-    "use_s": 0.316
+    "analysis_s": 1.016,
+    "install_s": 12.924,
+    "sandbox_s": 25.566,
+    "total_s": 57.57,
+    "use_s": 1.092
   },
   "verdict": "REVIEW_REQUIRED",
   "verdict_text": "Review required: PackageScope observed behaviour that matches its security rules."
