@@ -27,6 +27,7 @@ def test_no_containers_remain_after_scan(tmp_path: Path) -> None:
         REPO_ROOT, target, runner.RunOptions(phases=["install"], out_dir=tmp_path)
     )
     assert result.manifest["sandbox_exit_code"] == 0
+    assert b"\r" not in (result.run_dir / "manifest.json").read_bytes()
     assert _leftovers() == []
 
 

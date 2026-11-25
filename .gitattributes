@@ -12,6 +12,7 @@
 *.j2   text eol=lf
 *.trace text eol=lf
 *.jsonl text eol=lf
+*.log  text eol=lf
 Dockerfile text eol=lf
 
 *.ps1  text eol=crlf

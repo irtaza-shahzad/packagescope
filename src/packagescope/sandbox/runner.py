@@ -239,7 +239,9 @@ def image_info(client: DockerClient, image_id: str, cache_file: Path) -> dict[st
     if result.returncode == 0:
         cache[image_id] = info
         cache_file.parent.mkdir(parents=True, exist_ok=True)
-        cache_file.write_text(json.dumps(cache, indent=2, sort_keys=True), encoding="utf-8")
+        cache_file.write_text(
+            json.dumps(cache, indent=2, sort_keys=True), encoding="utf-8", newline="\n"
+        )
     return info
 
 
@@ -308,6 +310,7 @@ def run_scan(
                 f"exit {result.returncode}\n--- stdout\n{result.stdout}\n--- stderr\n"
                 f"{result.stderr}\n",
                 encoding="utf-8",
+                newline="\n",
             )
         except DockerTimeoutError:
             watchdog_fired = True
@@ -379,6 +382,7 @@ def run_scan(
     (run_dir / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     return RunResult(run_id, run_dir, manifest)
 
