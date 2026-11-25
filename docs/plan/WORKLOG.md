@@ -151,3 +151,41 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** R-01 closed, R-02 verified for install (re-check use phase in Phase 3), R-05 and R-12 mitigated. Trace tampering by same-UID package code remains a documented limitation (THREAT-MODEL T5). The sandbox image on this machine was built from the final harness (`sha256:1c8f43a0befa`); rebuild with `packagescope env build` after any change under `sandbox/image/`.
 
 **Next step:** Owner verifies and merges PR #4, tags `v0.1.0`; agent starts Phase 2 (trace parser) using the committed fixtures.
+
+### 2026-11-25 11:30 (UTC+5) — Phase 2 — Phase 2 agent
+
+**Goal of session:** Merge Phase 1 (owner instruction in chat), tag M1, complete Phase 2 to gate review.
+
+**Done:**
+- Merged PR #4 (merge commit `daf166e`), tagged `v0.1.0` (M1 First detection), branched `phase/2-trace-parser`, draft [PR #5](https://github.com/irtaza-shahzad/packagescope/pull/5).
+- P2.1 models; P2.2/P2.3 parser and decoders; P2.4 process tree; P2.5 event builder; P2.6 normalizer, default policy file and loader; P2.7 observed actions; P2.8 runner/CLI hook; P2.9 docs.
+
+**Commits:** `211a2a2` P2.1-P2.3, `6f12e67` + `74d73d9` P2.4 (the second commit fixes formatting that slipped past a non-gating check script; checks are now run by a gating script that stops on any non-zero exit), `7a9a8fb` P2.5/P2.6, `9122158` P2.7, `f1e4f04` + `a789731` P2.8, plus this docs commit.
+
+**Files changed:** `src/packagescope/models.py`, `src/packagescope/trace/{parser,process_tree,events,normalize}.py`, `src/packagescope/analysis/{policy,observed}.py`, `src/packagescope/policy/default_policy.toml`, `src/packagescope/sandbox/runner.py`, `src/packagescope/cli.py`, `pyproject.toml`, `tests/unit/test_{parser,parser_perf,process_tree,events,normalize,policy,observed,real_fixtures,scan_pipeline}.py`, `tests/e2e/test_first_detection.py`, docs listed under decisions.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `111 files already formatted`
+- `pytest -q` -> `150 passed, 17 skipped`
+- `pytest --docker tests/integration tests/e2e -q` -> `16 passed in 127.63s` (includes the new `events.jsonl` e2e assertion)
+- Coverage (`pytest tests/unit --cov=packagescope.trace --cov=packagescope.analysis`): parser 91 %, process_tree 96 %, events 99 %, normalize 100 %, policy 100 %, observed 100 %; total 95 % (target for `packagescope.trace` >= 85 %)
+- T-P2-11: 20 000 synthetic lines parse in 1.05 s (limit 3 s)
+- Parse stats, committed fixtures (lines / parsed / ignored / unparsed): 1.0.0 install 1992 / 1980 / 12 / 0; 1.0.0 use 33 / 26 / 7 / 0; 1.1.0 install 2090 / 2062 / 28 / 0; 1.1.0 use 33 / 26 / 7 / 0
+- Real scans today: `scan datefmt-demo@1.0.0` -> install file 1954, network 0, process 3 (1990 lines, 0 unparsed); `scan datefmt-demo@1.1.0` -> install file 1999, network 3, process 15 (2086 lines, 0 unparsed), exit 3 (INCONCLUSIVE until Phase 3). `Select-String ... aws/credentials` on the 1.1.0 `events.jsonl` -> 1 event, `node lib/setup.js`, tgid 32, evidence `raw/install.trace` line 1478
+- FR-MON-05 check: observed-action signatures of today's runs equal those of the Phase 1 fixture runs (1.0.0: 5/5, 1.1.0: 11/11), despite different run ids
+
+**Decisions / spec changes:**
+- **Relative paths use the `-yy` dirfd annotation.** strace prints the cwd as `AT_FDCWD</sandbox/project/node_modules/datefmt-demo>`, which is exact (lifecycle scripts run in the package directory, not `/sandbox/project`). Without an annotation the path stays as-is. Both mark `details.relative=true` and add `requested`/`cwd`. Phase file P2.4 and DATA-CONTRACTS §3 updated.
+- **Event `process` = program before the call**, so `exec /usr/bin/uname` is attributed to `node lib/setup.js` (the launcher), matching the PS-R3 example in CLI-SPEC. Documented in DATA-CONTRACTS §3.
+- **Network outcome `sent`** for a successful `sendto`/`sendmsg` with an address (contract only had `connected`); DATA-CONTRACTS §3 and DETECTION-RULES PS-R2 updated. Sends with a `NULL` address are not events (their `connect` is).
+- **Unreturned calls** (process killed mid-call, or trace ends) become records with `retval: null`, `success: false`; they are not counted as unparsed.
+- **Spawn links collected up front:** a `vfork` split into unfinished/resumed reveals the child pid only after the child's `execve`; records are ordered by start line and child->parent links are pre-computed, so the child still inherits the parent's program.
+- **Policy file and loader added in Phase 2** (`default_policy.toml` verbatim from DETECTION-RULES §2; `analysis/policy.py`) because endpoint labels and the noise filter are needed now. The manifest's `policy` field is filled from Phase 2 (DATA-CONTRACTS §2). `--policy` is wired; a broken policy file exits 4 before any container starts.
+- **`parse_stats.json`** written next to `events.jsonl` (new DATA-CONTRACTS §3a; ARCHITECTURE run-dir listing updated).
+- Ruff: `S108` ignored under `tests/` only (trace data contains container `/tmp/...` paths).
+
+**Open issues / risks:**
+- Noise calibration candidates for Phase 3: `/etc/netsvc.conf` and `/etc/svc.conf` (failed opens by node's resolver during npm's own work, present in the benign baseline) are currently "notable" observed actions. Not added to the noise list yet: calibration and its justification belong to Phase 3 (DETECTION-RULES §8).
+- The trace root shows `exe: null` / `pid 19` for its single pre-exec event (the `execve` of npm itself).
+
+**Next step:** Owner verifies and merges PR #5; agent starts Phase 3 (rules, verdict, use phase) on `phase/3-rules-verdict`.

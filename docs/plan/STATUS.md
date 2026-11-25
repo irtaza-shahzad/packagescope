@@ -5,21 +5,21 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-25 10:50 (UTC+5) by Phase 1 agent |
+| **Last updated** | 2026-11-25 11:30 (UTC+5) by Phase 2 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 1 — Sandbox environment and first detection** ([spec](phases/PHASE-1-sandbox.md)) |
+| **Current phase** | **Phase 2 — strace parsing and event model** ([spec](phases/PHASE-2-trace-parser.md)) |
 | **Phase state** | Gate review |
-| **Current branch / PR** | `phase/1-sandbox` / [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4) (ready for review) |
-| **Latest tag** | — (`v0.1.0` after PR #4 is merged) |
+| **Current branch / PR** | `phase/2-trace-parser` / [PR #5](https://github.com/irtaza-shahzad/packagescope/pull/5) (ready for review) |
+| **Latest tag** | `v0.1.0` (M1, on `main` at `daf166e`) |
 | **Days left to submission** | 4 (submission Sun 29 Nov) |
-| **Next action** | Owner: run the Phase 1 reviewer verification (Docker Desktop running) and merge PR #4 (merge commit); then tag `v0.1.0` on `main`. Agent: branch `phase/2-trace-parser` from updated `main` and start P2.1 |
+| **Next action** | Owner: run the Phase 2 reviewer verification and merge PR #5 (merge commit). Agent: then branch `phase/3-rules-verdict` from updated `main` and start P3.1 |
 
 ## Milestones
 
 | ID | Name | Target | Status | Tag |
 |---|---|---|---|---|
 | M0 | Skeleton | D1 ~11:00 | Done (PR #3 merged 25 Nov 10:06) | — |
-| M1 | First detection | D1 night | Gate review (PR #4) | v0.1.0 |
+| M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Not started | v0.2.0 |
 | M3 | Feature complete | D3 night | Not started | v0.3.0 |
 | M4 | Evaluated | D4 ~13:00 | Not started | v0.9.0 |
@@ -33,8 +33,8 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | Phase | Name | State | Gate passed | Owner approved | Notes |
 |---|---|---|---|---|---|
 | 0 | Bootstrap | Done | ☑ | ☑ | [PR #3](https://github.com/irtaza-shahzad/packagescope/pull/3) merged (owner approved in chat) |
-| 1 | Sandbox + first detection | Gate review | ☑ | ☐ | [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4); no strace fallback needed |
-| 2 | Trace parser | Not started | ☐ | ☐ | |
+| 1 | Sandbox + first detection | Done | ☑ | ☑ | [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4) merged (owner approved in chat); tag `v0.1.0` |
+| 2 | Trace parser | Gate review | ☑ | ☐ | [PR #5](https://github.com/irtaza-shahzad/packagescope/pull/5) |
 | 3 | Rules + verdict + use phase | Not started | ☐ | ☐ | |
 | 4 | Compare | Not started | ☐ | ☐ | |
 | 5 | Advisories + real packages | Not started | ☐ | ☐ | |
@@ -44,19 +44,18 @@ verifying) → `Done` (owner approved) / `Blocked`.
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 1 — see [`phases/PHASE-1-sandbox.md`](phases/PHASE-1-sandbox.md)
+Phase 2 — see [`phases/PHASE-2-trace-parser.md`](phases/PHASE-2-trace-parser.md)
 
-- [x] P1.1 Sandbox image, harness, collector
-- [x] P1.2 Docker wrapper
-- [x] P1.3 `env build|up|down|status`, `doctor`
-- [x] P1.4 Controlled `datefmt-demo` 1.0.0 / 1.1.0, catalog, usage script
-- [x] P1.5 Deterministic builder, `prep --targets-only`, lock file
-- [x] P1.6 Runner + `scan` (install and use phases; prints INCONCLUSIVE, exit 3, until analysis exists)
-- [x] P1.7 First-detection helper (test-only, `tests/support.py`)
-- [x] P1.8 Real fixtures (traces, manifests, phases logs, collector sample)
-- [x] P1.9 ADR-0001 verification log
-- [x] P1.10 Docs (SANDBOX-SPEC, DATA-CONTRACTS, SAFETY-POLICY, THREAT-MODEL, RISKS, STATUS, WORKLOG, CHANGELOG)
-- [x] Gate: all tests pass (`pytest` 87 passed / 16 skipped; `pytest --docker` 102 passed / 1 skipped); benign install has 0 AF_INET connects; strace works without fallback; fixtures + ADR log committed (owner verification pending)
+- [x] P2.1 Models (`SyscallRecord`, `ProcessInfo`, `Event`, `ParseStats`, `ObservedAction`)
+- [x] P2.2 Line parser (unfinished/resumed, signals, exits, escapes, `-yy`, pid-less and garbled lines)
+- [x] P2.3 Argument decoding (exec, open family, connect/sendto/sendmsg sockaddrs, clone/fork/vfork)
+- [x] P2.4 Process tree (thread groups; spawn links survive vfork resume ordering)
+- [x] P2.5 Event builder (`t_rel_s` from `phases.log`, ids, evidence)
+- [x] P2.6 Normalizer + default policy file and loader (endpoint labels need it)
+- [x] P2.7 Observed actions with noise filter
+- [x] P2.8 Runner writes `events.jsonl` + `parse_stats.json`; `scan` prints counts per phase
+- [x] P2.9 Docs (DATA-CONTRACTS §2/§3/§3a, ARCHITECTURE, DETECTION-RULES, phase file, WORKLOG, CHANGELOG)
+- [x] Gate: `pytest` 150 passed / 17 skipped; `pytest --docker` (integration + e2e) 16 passed; coverage `packagescope.trace` 91-100 % per module (95 % with `analysis`); real scans of 1.0.0 / 1.1.0 write `events.jsonl` with the credentials event and 0 unparsed lines (owner verification pending)
 
 ## Blockers
 

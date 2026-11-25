@@ -15,8 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from packagescope import __version__, catalog, config
+from packagescope.analysis.policy import load_policy
 from packagescope.catalog import Target
 from packagescope.sandbox.docker import DockerClient, DockerError, DockerTimeoutError
+from packagescope.trace import events as trace_events
 
 logger = logging.getLogger(__name__)
 
@@ -128,6 +130,7 @@ class RunOptions:
     out_dir: Path = Path(config.DEFAULT_RUNS_DIR)
     usage_override: Path | None = None
     repeat_index: int = 1
+    policy_path: Path | None = None
 
     @property
     def watchdog_s(self) -> int:
@@ -139,6 +142,7 @@ class RunResult:
     run_id: str
     run_dir: Path
     manifest: dict[str, Any]
+    analysis: trace_events.TraceAnalysis | None = None
 
 
 def utc_now() -> datetime:
@@ -273,8 +277,10 @@ def run_scan(
     options: RunOptions,
     client: DockerClient | None = None,
 ) -> RunResult:
-    """Run the requested phases of `target` in a fresh sandbox and write `manifest.json`."""
+    """Run the requested phases of `target` in a fresh sandbox, then write `manifest.json`,
+    `events.jsonl` and `parse_stats.json`."""
     client = client or DockerClient()
+    policy = load_policy(options.policy_path)
     sha256 = catalog.verify_tarball(repo_root, target)
     image_id = client.image_id(config.SANDBOX_IMAGE)
     if not image_id:
@@ -371,7 +377,7 @@ def run_scan(
             "collector_ready": collector_ready,
         },
         "docker_run_args": args,
-        "policy": None,
+        "policy": policy.manifest_entry(repo_root),
         "canary": canary,
         "started_at": iso(started),
         "finished_at": iso(utc_now()),
@@ -384,7 +390,11 @@ def run_scan(
         encoding="utf-8",
         newline="\n",
     )
-    return RunResult(run_id, run_dir, manifest)
+    analysis = trace_events.analyze_run(
+        run_dir, manifest, policy.endpoint_labels, phases=options.phases
+    )
+    trace_events.write_analysis(run_dir, analysis)
+    return RunResult(run_id, run_dir, manifest, analysis)
 
 
 def phase_exit_code(run_dir: Path, phase: str) -> int | None:
