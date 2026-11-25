@@ -8,7 +8,6 @@ packagescope/                         # repository root (this "Project" folder)
 ├─ README.md                          # overview, quick start, doc map
 ├─ AGENTS.md                          # operating manual for AI coding agents
 ├─ CHANGELOG.md                       # Keep a Changelog format, SemVer
-├─ LICENSE                            # added in Phase 8 (MIT unless owner decides otherwise)
 ├─ pyproject.toml                     # package metadata, deps, ruff, pytest config
 ├─ .gitignore  .gitattributes  .editorconfig
 ├─ .github/

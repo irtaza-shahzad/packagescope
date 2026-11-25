@@ -80,8 +80,8 @@ Working `packagescope env build`, `env up/down/status`, `doctor`, `prep --target
 
 1. All tests above pass (`pytest` and `pytest --docker`), ruff clean.
 2. Benign baseline install trace has **zero** `AF_INET`/`AF_INET6` connects (else R-02 fixed first).
-3. strace works with the hardening flags (or the fallback used is recorded in ADR-0001 and STATUS
-   decision D5 is answered by the owner).
+3. strace works with the hardening flags, or with the minimal fallback from SANDBOX-SPEC §3
+   (pre-approved by the owner, STATUS D5), recorded with the error text in ADR-0001.
 4. Real fixtures committed; ADR-0001 verification log filled.
 5. Owner verification below succeeds.
 

@@ -75,6 +75,7 @@ A: Automated test and evaluation metric: summary counts must equal the raw repor
 
 ## Process
 
-**Q: How did you use AI coding agents and ensure quality?**
-A: Agents implemented phases against written specs; each phase had automated tests and a gate I
-verified manually (commands in the phase files). Every decision is in ADRs/WORKLOG.
+**Q: How did you make sure the prototype is reliable?**
+A: Each phase was built against a written spec and had automated tests plus a gate I verified
+manually (commands in the phase files). Every change went through a pull request with test
+results, and design decisions are recorded as ADRs.

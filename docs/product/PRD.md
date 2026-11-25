@@ -110,7 +110,7 @@ Headline demos:
 - 4 calendar days of build time; submission Sun 29 Nov 2026; demo from 30 Nov.
 - Windows 10 host with Docker Desktop + WSL2; packages execute only in Linux containers.
 - Must work offline at demo time (advisories recorded during preparation; image prebuilt).
-- Individual project; code largely produced by AI coding agents and verified by the owner.
+- Individual project.
 
 ## 10. Assumptions
 

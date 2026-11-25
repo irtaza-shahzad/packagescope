@@ -5,7 +5,7 @@ Likelihood/Impact: L(ow) / M(edium) / H(igh). Agents: when a risk materializes, 
 
 | ID | Risk | L | I | Mitigation / contingency | Owner phase | Status |
 |---|---|---|---|---|---|---|
-| R-01 | strace fails inside Docker Desktop container (`ptrace: Operation not permitted`) | M | H | Verify first thing in Phase 1. Fallback order: `--cap-add SYS_PTRACE` → `--security-opt seccomp=unconfined` (sandbox only, documented in ADR-0001 and security analysis) | 1 | Open |
+| R-01 | strace fails inside Docker Desktop container (`ptrace: Operation not permitted`) | M | H | Verify first thing in Phase 1. Fallback order: `--cap-add SYS_PTRACE` → `--security-opt seccomp=unconfined` (sandbox only, pre-approved by owner D5, documented in ADR-0001 and security analysis) | 1 | Open |
 | R-02 | npm contacts the network during offline install (update notifier, audit, fund, registry metadata) → false PS-R2 on benign packages | M | H | ENV in Dockerfile + `--offline --no-audit --no-fund`; check benign baseline has zero AF_INET connects; fix config, never filter in rules | 1, 3 | Open |
 | R-03 | strace output edge cases break the parser (resumed lines, escapes, truncated last line, `-yy` annotations) | H | M | Build parser against **real** fixtures captured in Phase 1; tolerant parsing; unparsed counter with threshold 1% → incomplete | 2 | Open |
 | R-04 | CRLF line endings in `harness.sh` break the container | H | M | `.gitattributes` (`*.sh text eol=lf`); Dockerfile `sed -i 's/\r$//'`; test `harness.sh` contains no `\r` | 0, 1 | Mitigated by design |
@@ -21,5 +21,5 @@ Likelihood/Impact: L(ow) / M(edium) / H(igh). Agents: when a risk materializes, 
 | R-14 | Large traces slow down bind-mounted I/O on Windows | L | M | Selected syscalls only, `-s 256`; measure in Phase 1 | 1 | Open |
 | R-15 | XSS or Markdown injection in reports from untrusted package output | M | M | Jinja2 autoescape; Markdown code spans with backtick neutralization; tests with `<script>` payloads | 6 | Open |
 | R-16 | Accidental execution of a controlled payload on the host | L | H | Payload guard; never `npm install` targets on host; tarball builder doesn't run scripts; README warnings | 1 | Mitigated by design |
-| R-17 | Project folder is nested inside the parent "Information Security" git repo | H | L | Separate repo initialized in `Project/` (remote `irtaza-shahzad/packagescope`). Owner still to add `Project/` to the parent repo's `.gitignore` and untrack it there | 0 | Partly mitigated |
+| R-17 | Project folder is nested inside the parent "Information Security" git repo | H | L | Separate repo initialized in `Project/` (remote `irtaza-shahzad/packagescope`); parent repo ignores and no longer tracks `Project/` (commit `1b29d99` there) | 0 | Mitigated |
 | R-18 | Evaluator asks to scan an arbitrary package live | M | M | Explain scope (catalog-based, offline, dependency-free); show how to add a catalog entry (USAGE.md); optional rehearsal adding one dependency-free package | 8 | Open |

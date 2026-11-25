@@ -67,9 +67,9 @@ Phase 0 — see [`phases/PHASE-0-bootstrap.md`](phases/PHASE-0-bootstrap.md)
 |---|---|---|---|
 | D1 | GitHub repo name/visibility | `packagescope`, private until submission | **Decided:** `irtaza-shahzad/packagescope`, private (25 Nov) |
 | D2 | Workflow: branch per phase + owner merges, or commit directly to `main`? | Branch per phase | **Decided:** all changes via PRs; commit after each task's checks; owner merges with merge commits ([GIT-WORKFLOW](GIT-WORKFLOW.md)) (25 Nov) |
-| D3 | License | MIT | Open |
-| D4 | Include an "AI assistance disclosure" section in the docs/report? | Yes (recommended for academic integrity) | Open |
-| D5 | If strace needs `seccomp=unconfined` on Docker Desktop, accept it for the sandbox only? | Ask at the time | Open |
+| D3 | License | MIT | **Decided:** no license file (25 Nov) |
+| D4 | Include an "AI assistance disclosure" section in the docs/report? | Yes | **Decided:** no disclosure section (25 Nov) |
+| D5 | If strace needs `seccomp=unconfined` on Docker Desktop, accept it for the sandbox only? | Ask at the time | **Decided:** accepted, sandbox container only, as the last fallback step; record in ADR-0001 (25 Nov) |
 
 ## Proposed scope changes (agents propose, owner decides)
 
