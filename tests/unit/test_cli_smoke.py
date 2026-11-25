@@ -6,7 +6,14 @@ import sys
 import pytest
 
 from packagescope import __version__
-from packagescope.cli import EXIT_ENVIRONMENT, EXIT_OK, EXIT_USAGE, PLANNED_PHASE, main
+from packagescope.cli import (
+    EXIT_ENVIRONMENT,
+    EXIT_OK,
+    EXIT_USAGE,
+    HANDLERS,
+    PLANNED_PHASE,
+    main,
+)
 
 SUBCOMMANDS = ["doctor", "env", "prep", "list", "scan", "compare", "report", "advisory", "evaluate"]
 
@@ -50,16 +57,14 @@ def test_planned_phase_covers_every_subcommand() -> None:
     assert sorted(PLANNED_PHASE) == sorted(SUBCOMMANDS)
 
 
-@pytest.mark.parametrize("command", SUBCOMMANDS)
+STUBS = [command for command in SUBCOMMANDS if command not in HANDLERS]
+
+
+@pytest.mark.parametrize("command", STUBS)
 def test_stub_returns_4_and_names_phase(command: str, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(STUB_ARGV[command]) == EXIT_ENVIRONMENT
     err = capsys.readouterr().err
     assert f"{command}: not implemented yet (planned in Phase {PLANNED_PHASE[command]})" in err
-
-
-def test_scan_stub_is_planned_in_phase_3(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["scan", "x@1.0.0"]) == EXIT_ENVIRONMENT
-    assert "planned in Phase 3" in capsys.readouterr().err
 
 
 def test_no_command_is_usage_error(capsys: pytest.CaptureFixture[str]) -> None:

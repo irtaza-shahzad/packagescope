@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-11-25T05:19:57Z",
+  "schema_version": "1.0",
+  "tarballs": {
+    "datefmt-demo@1.0.0": {
+      "path": "targets/dist/datefmt-demo-1.0.0.tgz",
+      "sha256": "266d6cfeee7aba7b22e3fb096f51f254edfdf638083d2aebb4c6765a2858a2f6"
+    },
+    "datefmt-demo@1.1.0": {
+      "path": "targets/dist/datefmt-demo-1.1.0.tgz",
+      "sha256": "b67ab82e17b64bdc2c8a140f177c663dc5520f1e0a301010284ac91341fa87fc"
+    }
+  }
+}

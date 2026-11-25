@@ -5,9 +5,13 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from pathlib import Path
 
 from packagescope import __version__, config
+from packagescope.catalog import CatalogError, IntegrityError, load_catalog
+from packagescope.prep.build_targets import build_controlled
+from packagescope.sandbox.docker import DockerError
 
 EXIT_OK = 0
 EXIT_REVIEW_REQUIRED = 1
@@ -180,6 +184,43 @@ def _not_implemented(args: argparse.Namespace) -> int:
     return EXIT_ENVIRONMENT
 
 
+def _repo_root(args: argparse.Namespace) -> Path:
+    return config.find_repo_root(override=args.repo_root)
+
+
+def _cmd_prep(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    built, lock_changed = build_controlled(repo_root, load_catalog(repo_root))
+    for tarball in built:
+        print(f"built   {tarball.path}  sha256 {tarball.sha256[:16]}")
+    state = "updated" if lock_changed else "unchanged"
+    print(f"lock    {config.LOCK_FILE.as_posix()} {state}")
+    if not args.targets_only:
+        print(
+            "prep: vendoring real packages and recording advisories are not implemented yet "
+            "(planned in Phase 5)",
+            file=sys.stderr,
+        )
+    return EXIT_OK
+
+
+HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
+    "prep": _cmd_prep,
+}
+
+
+def _dispatch(args: argparse.Namespace) -> int:
+    handler = HANDLERS.get(args.command, _not_implemented)
+    try:
+        return handler(args)
+    except CatalogError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_USAGE
+    except (config.RepoRootError, IntegrityError, DockerError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_ENVIRONMENT
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     try:
@@ -195,4 +236,4 @@ def main(argv: Sequence[str] | None = None) -> int:
         return EXIT_USAGE
 
     _configure_logging(args)
-    return _not_implemented(args)
+    return _dispatch(args)
