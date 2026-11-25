@@ -33,6 +33,28 @@
           "notes": "Hangs when used -> incomplete run"
         }
       }
+    },
+    {
+      "name": "lodash",
+      "kind": "real",
+      "registry": true,
+      "description": "Utility library with a historical advisory-bearing version",
+      "usage_script": "targets/usage/lodash.js",
+      "versions": {
+        "4.17.20": {"tarball": "targets/vendor/lodash-4.17.20.tgz", "advisory": "targets/advisories/lodash@4.17.20.json"},
+        "4.17.21": {"tarball": "targets/vendor/lodash-4.17.21.tgz", "advisory": "targets/advisories/lodash@4.17.21.json"}
+      }
+    },
+    {
+      "name": "minimist",
+      "kind": "real",
+      "registry": true,
+      "description": "Argument parser with a historical advisory-bearing version",
+      "usage_script": "targets/usage/minimist.js",
+      "versions": {
+        "1.2.5": {"tarball": "targets/vendor/minimist-1.2.5.tgz", "advisory": "targets/advisories/minimist@1.2.5.json"},
+        "1.2.8": {"tarball": "targets/vendor/minimist-1.2.8.tgz", "advisory": "targets/advisories/minimist@1.2.8.json"}
+      }
     }
   ]
 }

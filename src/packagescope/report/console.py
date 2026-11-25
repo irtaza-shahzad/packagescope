@@ -107,6 +107,29 @@ def _advisory_line(report: dict[str, Any]) -> str:
     return f"UNAVAILABLE - {advisory.get('reason_text') or advisory.get('reason') or 'unknown'}"
 
 
+def advisory_summary(spec: str, advisory: dict[str, Any]) -> list[str]:
+    """Plain-ASCII detail for the offline `advisory` command."""
+    lines = [f"PackageScope advisory: {spec}"]
+    if advisory["status"] != "available":
+        lines.append(f"{_label('Status')}UNAVAILABLE - {advisory['reason_text']}")
+        return [_ascii(line) for line in lines]
+    lines.append(f"{_label('Status')}AVAILABLE (recorded {advisory['recorded_at']})")
+    lines.append(f"{_label('Source')}npm audit {advisory['npm_version']}")
+    counts = advisory["counts"]
+    lines.append(
+        f"{_label('Counts')}total {counts['total']}; "
+        + ", ".join(
+            f"{severity} {counts[severity]}"
+            for severity in ("critical", "high", "moderate", "low", "info")
+        )
+    )
+    for item in advisory["advisories"]:
+        lines.append(
+            f"  [{str(item['severity']).upper()}] {item['title']} ({item['range']}) {item['url']}"
+        )
+    return [_ascii(line) for line in lines]
+
+
 def _time_line(report: dict[str, Any]) -> str:
     timing = report.get("timing") or {}
 
@@ -209,6 +232,14 @@ def compare_summary(comparison: dict[str, Any], report_path: str) -> list[str]:
     if len(delta["new"]) > MAX_COMPARE_FINDINGS:
         lines.append(f"  ... {len(delta['new']) - MAX_COMPARE_FINDINGS} more in the report")
     lines.append(f"{_label('Resolved')}{len(delta['resolved'])}")
+    advisory = comparison.get("advisory_delta") or {}
+    before, after = advisory.get("old") or {}, advisory.get("new") or {}
+    if before.get("status") == "available" and after.get("status") == "available":
+        lines.append(
+            f"{_label('Advisories')}{before['counts']['total']} -> {after['counts']['total']} "
+            f"vulnerable package(s); {len(advisory.get('new_advisories') or [])} new, "
+            f"{len(advisory.get('resolved_advisories') or [])} resolved"
+        )
     scripts = comparison.get("lifecycle_scripts") or {}
     if scripts.get("old") is not None and scripts.get("new") is not None:
         added = sorted(set(scripts["new"]) - set(scripts["old"]))

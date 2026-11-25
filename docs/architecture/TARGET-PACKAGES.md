@@ -112,7 +112,7 @@ Hash recorded in `catalog.lock.json`. Building twice gives the same SHA-256 (T-P
 
 | Package | Versions | Why | Expected behaviour |
 |---|---|---|---|
-| `lodash` | `4.17.20`, `4.17.21` | Very common; 4.17.20 has published advisories fixed in 4.17.21 (verify at prep time) | No dependencies, no install scripts → no findings |
+| `lodash` | `4.17.20`, `4.17.21` | Very common; an update resolves some recorded advisories (other advisories may remain as databases change) | No dependencies, no install scripts → no findings |
 | `minimist` | `1.2.5`, `1.2.8` | Argument parser; 1.2.5 has a published prototype-pollution advisory (verify at prep time) | No dependencies, no install scripts → no findings |
 
 Rules for agents:

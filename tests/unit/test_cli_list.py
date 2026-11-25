@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from packagescope import cli
@@ -21,34 +20,19 @@ def test_list_shows_every_catalog_version_with_scenario(tmp_repo: Path, capsys):
         ("datefmt-demo", "1.1.0", "S2"),
         ("datefmt-demo", "1.2.0", "S3"),
         ("datefmt-demo", "1.3.0", "S4"),
+        ("lodash", "4.17.20", "-"),
+        ("lodash", "4.17.21", "-"),
+        ("minimist", "1.2.5", "-"),
+        ("minimist", "1.2.8", "-"),
     ]
     assert all(r[4] == "no" for r in rows)
-    assert all(line.endswith("not published") for line in lines[1:])
+    assert all(line.endswith("not published") for line in lines[1:5])
+    assert all(line.endswith("not recorded") for line in lines[5:])
 
 
 def test_list_reports_tarballs_and_advisory_states(tmp_repo: Path, capsys):
     """T-P3-19"""
     build_controlled(tmp_repo, load_catalog(tmp_repo))
-    catalog_file = tmp_repo / "targets" / "catalog.json"
-    data = json.loads(catalog_file.read_text(encoding="utf-8"))
-    data["packages"].append(
-        {
-            "name": "lodash",
-            "kind": "real",
-            "registry": True,
-            "versions": {
-                "4.17.20": {
-                    "tarball": "targets/vendor/lodash-4.17.20.tgz",
-                    "advisory": "targets/advisories/lodash@4.17.20.json",
-                },
-                "4.17.21": {
-                    "tarball": "targets/vendor/lodash-4.17.21.tgz",
-                    "advisory": "targets/advisories/lodash@4.17.21.json",
-                },
-            },
-        }
-    )
-    catalog_file.write_text(json.dumps(data), encoding="utf-8")
     advisories = tmp_repo / "targets" / "advisories"
     advisories.mkdir()
     (advisories / "lodash@4.17.20.json").write_text("{}", encoding="utf-8")

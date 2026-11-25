@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T07:34:58Z",
+  "generated_at": "2026-11-25T19:28:27Z",
   "schema_version": "1.0",
   "tarballs": {
     "datefmt-demo@1.0.0": {
@@ -17,6 +17,22 @@
     "datefmt-demo@1.3.0": {
       "path": "targets/dist/datefmt-demo-1.3.0.tgz",
       "sha256": "4470645f82929b2bbe7b148a0bdab9bc78e71704b7627294b413df4c6f0a758b"
+    },
+    "lodash@4.17.20": {
+      "path": "targets/vendor/lodash-4.17.20.tgz",
+      "sha256": "d2aa8c6afc3c8591765785a37d1c5acae482a8eb3ab9729ed28922692454f2e2"
+    },
+    "lodash@4.17.21": {
+      "path": "targets/vendor/lodash-4.17.21.tgz",
+      "sha256": "6a087ac9e5702a0c9d60fbcd48696012646ec8df1491dea472b150e79fcaf804"
+    },
+    "minimist@1.2.5": {
+      "path": "targets/vendor/minimist-1.2.5.tgz",
+      "sha256": "a1800ce4d39356e96497bd09a41fad0033a13dd8eeb469008333547505ce4350"
+    },
+    "minimist@1.2.8": {
+      "path": "targets/vendor/minimist-1.2.8.tgz",
+      "sha256": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83"
     }
   }
 }

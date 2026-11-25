@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from packagescope import catalog, config
+from packagescope.advisory.summary import load_summary
 from packagescope.catalog import IntegrityError
 from packagescope.sandbox.docker import DockerClient, DockerError
 from packagescope.sandbox.runner import hardening_args
@@ -129,9 +130,7 @@ def _target_checks(repo_root: Path) -> list[Check]:
             checks.append(Check(PASS, f"{label} present and match lock ({len(targets)})"))
 
     registry = [t for t in cat.targets if t.registry]
-    unrecorded = [
-        t.spec for t in registry if not t.advisory or not (repo_root / t.advisory).is_file()
-    ]
+    unrecorded = [t.spec for t in registry if load_summary(repo_root, t)["status"] != "available"]
     if not registry:
         checks.append(Check(WARN, "advisories: no registry packages in catalog yet"))
     elif unrecorded:

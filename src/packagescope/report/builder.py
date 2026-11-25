@@ -28,7 +28,7 @@ PHASE_WORDS = {"install": "installation", "use": "use", "unknown": "an unknown p
 
 
 def advisory_placeholder(registry: bool) -> dict[str, Any]:
-    """Advisory summaries arrive in Phase 5; until then the section states why it is missing."""
+    """Fallback for callers without a catalog advisory snapshot."""
     if not registry:
         reason, text = "not_published", "package is not published to the npm registry"
     else:
@@ -116,6 +116,7 @@ def build_scan_report(
     registry: bool,
     timing: dict[str, float | None],
     generated_at: datetime | None = None,
+    advisory: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     complete = assessment.completeness
     verdict_text = verdict_mod.VERDICT_TEXT[assessment.verdict]
@@ -143,7 +144,7 @@ def build_scan_report(
         "findings": [f.to_dict() for f in assessment.findings],
         "observed_actions": [a.to_dict() for a in assessment.observed],
         "network": _network(assessment),
-        "advisory": advisory_placeholder(registry),
+        "advisory": advisory if advisory is not None else advisory_placeholder(registry),
         "coverage": _coverage(manifest, assessment),
         "timing": dict(timing),
         "stats": {

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "audit",
+    "--json"
+  ],
+  "exit_code": 1,
+  "npm_version": "10.9.2",
+  "recorded_at": "2026-11-25T19:28:43Z",
+  "stderr": ""
+}
