@@ -11,7 +11,7 @@ from pathlib import Path
 from packagescope import __version__, config
 from packagescope.catalog import CatalogError, IntegrityError, load_catalog
 from packagescope.prep.build_targets import build_controlled
-from packagescope.sandbox import doctor
+from packagescope.sandbox import doctor, runner
 from packagescope.sandbox.docker import DockerClient, DockerError
 
 EXIT_OK = 0
@@ -216,17 +216,65 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return doctor.exit_code(checks)
 
 
-def _ensure_network(client: DockerClient) -> str:
-    network = client.network_inspect(config.SANDBOX_NETWORK)
-    if network is None:
-        client.network_create_internal(config.SANDBOX_NETWORK)
-        return "created"
-    if network.get("Internal") is not True:
-        raise DockerError(
-            f"network {config.SANDBOX_NETWORK} exists but is not internal -> run "
-            "'packagescope env down' then 'packagescope env up'"
+def _parse_phases(value: str) -> list[str]:
+    phases = [p.strip() for p in value.split(",") if p.strip()]
+    if not phases or any(p not in runner.PHASES for p in phases):
+        raise CatalogError(f"invalid --phases '{value}': expected install, use or install,use")
+    return [p for p in runner.PHASES if p in phases]
+
+
+def _phase_line(run_dir: Path, phase: str, requested: list[str]) -> str:
+    if phase not in requested:
+        return "not requested"
+    code = runner.phase_exit_code(run_dir, phase)
+    if code is None:
+        return "did not run"
+    meaning = {0: "completed", 124: "timed out", 137: "killed after timeout"}.get(code, "failed")
+    return f"exit {code} ({meaning})"
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(Path.cwd()))
+    except ValueError:
+        return str(path)
+
+
+def _cmd_scan(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    target = load_catalog(repo_root).resolve(args.spec)
+    phases = _parse_phases(args.phases)
+    usage = Path(args.usage).resolve() if args.usage else None
+    if usage is not None and not usage.is_file():
+        raise CatalogError(f"usage script not found: {args.usage}")
+    client = DockerClient()
+    for index in range(1, args.runs + 1):
+        options = runner.RunOptions(
+            phases=phases,
+            install_timeout_s=args.install_timeout,
+            use_timeout_s=args.use_timeout,
+            out_dir=Path(args.out),
+            usage_override=usage,
+            repeat_index=index,
         )
-    return "already present"
+        result = runner.run_scan(repo_root, target, options, client)
+        collector_file = result.run_dir / "raw" / "collector" / "collector.jsonl"
+        requests = (
+            len(collector_file.read_text(encoding="utf-8").splitlines())
+            if collector_file.is_file()
+            else 0
+        )
+        manifest = result.manifest
+        print(f"PackageScope scan: {target.spec}  (run {result.run_id})")
+        print(f"Install:    {_phase_line(result.run_dir, 'install', phases)}")
+        print(f"Use:        {_phase_line(result.run_dir, 'use', phases)}")
+        print(f"Collector:  {requests} request(s) received")
+        if manifest["watchdog_fired"]:
+            print("Watchdog:   FIRED - sandbox was killed")
+        print("Verdict:    INCONCLUSIVE (trace analysis and rules arrive in Phases 2-3)")
+        print(f"Run dir:    {_display_path(result.run_dir)}")
+        print(f"Time:       {manifest['sandbox_s']} s (sandbox)")
+    return EXIT_INCONCLUSIVE
 
 
 def _cmd_env(args: argparse.Namespace) -> int:
@@ -237,7 +285,7 @@ def _cmd_env(args: argparse.Namespace) -> int:
         client.build(context, config.SANDBOX_IMAGE, no_cache=args.no_cache, stream=True)
         print(f"image   {config.SANDBOX_IMAGE} {client.image_id(config.SANDBOX_IMAGE)}")
     elif action == "up":
-        state = _ensure_network(client)
+        state = runner.ensure_network(client)
         print(f"network {config.SANDBOX_NETWORK} (internal) {state}")
     elif action == "down":
         containers = client.list_containers(config.CONTAINER_PREFIX)
@@ -263,6 +311,7 @@ HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "doctor": _cmd_doctor,
     "env": _cmd_env,
     "prep": _cmd_prep,
+    "scan": _cmd_scan,
 }
 
 

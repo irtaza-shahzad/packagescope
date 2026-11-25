@@ -5,6 +5,7 @@ set -u
 
 OUT=/out
 PROJECT=/sandbox/project
+TRACE_DIR=/tmp/packagescope-trace
 SYSCALLS=execve,execveat,open,openat,openat2,creat,connect,sendto,sendmsg,clone,clone3,fork,vfork
 PS_PHASES="${PS_PHASES:-install,use}"
 PS_INSTALL_TIMEOUT="${PS_INSTALL_TIMEOUT:-90}"
@@ -42,22 +43,27 @@ plant_canaries() {
 }
 
 # run_traced <phase> <timeout-seconds> <command...>
+# The trace is written inside the container and copied to /out afterwards: strace writes one
+# line at a time and the /out bind mount on Docker Desktop makes that ~4x slower (ADR-0001).
 run_traced() {
     phase=$1
     limit=$2
     shift 2
     log_phase "${phase}_start"
     timeout -k 5 "$limit" \
-        strace -f -ttt -s 256 -yy -o "$OUT/$phase.trace" -e trace="$SYSCALLS" "$@" \
+        strace -f --seccomp-bpf -ttt -s 256 -yy -o "$TRACE_DIR/$phase.trace" \
+        -e trace="$SYSCALLS" "$@" \
         < /dev/null > "$OUT/$phase.stdout.log" 2> "$OUT/$phase.stderr.log"
     rc=$?
     echo "$rc" > "$OUT/$phase.exit"
     log_phase "${phase}_end"
+    cp "$TRACE_DIR/$phase.trace" "$OUT/$phase.trace" 2> /dev/null || log_phase "${phase}_trace_missing"
     return "$rc"
 }
 
 plant_canaries
 unset PACKAGESCOPE_CANARY 2> /dev/null || true
+mkdir -p "$TRACE_DIR"
 
 cd "$PROJECT" || exit 1
 printf '{"name":"ps-sandbox-project","version":"0.0.0","private":true}\n' > package.json

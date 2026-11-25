@@ -114,13 +114,18 @@ POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures,
    ```sh
    echo "install_start $(date +%s.%N)" >> /out/phases.log
    timeout -k 5 "$PS_INSTALL_TIMEOUT" \
-     strace -f -ttt -s 256 -yy -o /out/install.trace \
+     strace -f --seccomp-bpf -ttt -s 256 -yy -o /tmp/packagescope-trace/install.trace \
        -e trace=execve,execveat,open,openat,openat2,creat,connect,sendto,sendmsg,clone,clone3,fork,vfork \
        npm install --offline --no-audit --no-fund /input/package.tgz \
-       > /out/install.stdout.log 2> /out/install.stderr.log
+       < /dev/null > /out/install.stdout.log 2> /out/install.stderr.log
    echo $? > /out/install.exit
    echo "install_end $(date +%s.%N)" >> /out/phases.log
+   cp /tmp/packagescope-trace/install.trace /out/install.trace   # else log install_trace_missing
    ```
+   The trace is written inside the container and copied to `/out` when the phase ends, because
+   strace writes line by line and the Docker Desktop bind mount made that ~4x slower (ADR-0001
+   verification log). The harness's own `timeout` always fires before the host watchdog, so the
+   copy happens even for hanging packages.
 7. **Use phase** (if `use` in `$PS_PHASES` **and** install exit was 0 — or install not requested):
    copy `/input/usage.js` to `/sandbox/project/usage.js`, then the same pattern with
    `node usage.js`, writing `use.trace`, `use.exit`, `use.*.log`, `use_start`/`use_end`.
@@ -146,6 +151,7 @@ Notes:
 | Option | Why |
 |---|---|
 | `-f` | Follow forks/threads (npm spawns `sh`, lifecycle scripts spawn `node`; libuv threads do file I/O) |
+| `--seccomp-bpf` | Stop the tracee only for the selected syscalls instead of every syscall. Same events recorded, install ~2.4x faster (ADR-0001 verification log). Requires `-f`; strace sets no-new-privs itself, which the container already has |
 | `-ttt` | Absolute epoch timestamps with microseconds → easy relative times |
 | `-s 256` | Enough string length for paths and argv; bounds trace size |
 | `-yy` | Annotate file descriptors with paths/socket details (helps evidence) |
