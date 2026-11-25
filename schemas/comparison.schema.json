@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packagescope.invalid/schemas/comparison.schema.json",
+  "title": "PackageScope comparison report",
+  "type": "object",
+  "required": [
+    "schema_version", "report_type", "generated_at", "package", "old", "new",
+    "comparison_status", "inconclusive_reasons", "warnings", "headline", "changes",
+    "findings_delta", "verdict_change", "advisory_delta", "lifecycle_scripts", "exit_code"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_type": {"const": "comparison"},
+    "generated_at": {"type": "string"},
+    "package": {"type": "string"},
+    "old": {"$ref": "#/$defs/side"},
+    "new": {"$ref": "#/$defs/side"},
+    "comparison_status": {"enum": ["conclusive", "inconclusive"]},
+    "inconclusive_reasons": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "headline": {"type": "string"},
+    "changes": {
+      "type": "object",
+      "required": ["added", "removed", "phase_changed", "not_observed_incomplete", "unchanged_count"],
+      "properties": {
+        "added": {"type": "array", "items": {"$ref": "#/$defs/action_change"}},
+        "removed": {"type": "array", "items": {"$ref": "#/$defs/action_change"}},
+        "phase_changed": {"type": "array", "items": {"$ref": "#/$defs/action_change"}},
+        "not_observed_incomplete": {"type": "array", "items": {"$ref": "#/$defs/action_change"}},
+        "unchanged_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "findings_delta": {
+      "type": "object", "required": ["new", "resolved", "persisting", "not_observed_incomplete"],
+      "properties": {
+        "new": {"type": "array"}, "resolved": {"type": "array"},
+        "persisting": {"type": "array"}, "not_observed_incomplete": {"type": "array"}
+      }
+    },
+    "verdict_change": {"type": "object", "required": ["from", "to"]},
+    "advisory_delta": {"type": "object", "required": ["old", "new", "new_advisories", "resolved_advisories"]},
+    "lifecycle_scripts": {"type": "object", "required": ["old", "new"]},
+    "exit_code": {"enum": [0, 1, 3]}
+  },
+  "$defs": {
+    "side": {
+      "type": "object", "required": ["version", "run_dir", "verdict", "completeness", "policy_sha256"],
+      "properties": {
+        "version": {"type": "string"}, "run_dir": {"type": "string"},
+        "verdict": {"enum": ["REVIEW_REQUIRED", "NO_VIOLATIONS_OBSERVED", "INCONCLUSIVE"]},
+        "completeness": {"enum": ["complete", "partial", "incomplete"]},
+        "policy_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "action_change": {"type": "object", "required": ["signature"], "properties": {"signature": {"type": "string"}}}
+  }
+}

@@ -66,6 +66,8 @@ All notable changes to this project are documented here. Format:
   read from each tarball's `package.json` on the host without extracting or running anything.
 - Four real, dependency-free package versions (lodash 4.17.20/4.17.21 and minimist
   1.2.5/1.2.8), vetted with registry metadata and vendored as hash-locked tarballs.
+- JSON Schemas for scan and comparison reports, including required fields and the rule that a
+  `NO_VIOLATIONS_OBSERVED` report must have a complete test and exit code 0.
 - Recorded `npm audit` snapshots prepared in temporary lockfile-only projects, an offline
   `packagescope advisory` command, and advisory summaries in scans and comparisons. Missing,
   malformed and unpublished results are labelled unavailable.

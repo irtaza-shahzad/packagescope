@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 01:10 (UTC+5) by Phase 5 review fix |
+| **Last updated** | 2026-11-26 01:16 (UTC+5) by Phase 6 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 5 — advisories + real packages** ([spec](phases/PHASE-5-advisories.md)) |
-| **Phase state** | Gate review |
-| **Current branch / PR** | `phase/5-advisories` / [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) (ready for review) |
+| **Current phase** | **Phase 6 — reports** ([spec](phases/PHASE-6-reports.md)) |
+| **Phase state** | In progress |
+| **Current branch / PR** | `phase/6-reports` / PR pending first task commit |
 | **Latest tag** | `v0.2.0` (M2, on `main` at `fad8c46`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Owner: review Phase 5 evidence in PR #8, run reviewer verification with scans one at a time, then merge with a merge commit. Agent: wait for approval before Phase 6. No tag at Phase 5 (M3 ends after Phase 6). |
+| **Next action** | Agent: commit P6.1 and open a draft PR, then implement P6.2 Markdown rendering. M3 tag follows owner merge of Phase 6. |
 
 ## Milestones
 
@@ -37,26 +37,24 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 2 | Trace parser | Done | ☑ | ☑ | [PR #5](https://github.com/irtaza-shahzad/packagescope/pull/5) merged (owner approved in chat; no tag for this phase) |
 | 3 | Rules + verdict + use phase | Done | ☑ | ☑ | [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6) merged (owner approved in chat); tag `v0.2.0` |
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
-| 5 | Advisories + real packages | Gate review | ☑ | ☐ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) |
-| 6 | Reports | Not started | ☐ | ☐ | |
+| 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
+| 6 | Reports | In progress | ☐ | ☐ | `phase/6-reports` |
 | 7 | Evaluation | Not started | ☐ | ☐ | |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 5 — see [`phases/PHASE-5-advisories.md`](phases/PHASE-5-advisories.md)
+Phase 6 — see [`phases/PHASE-6-reports.md`](phases/PHASE-6-reports.md)
 
-- [x] P5.1 Registry metadata check and script-disabled vendoring; SHA-256 locked tarballs
-- [x] P5.2 Temporary lockfile-only npm audit recording with raw JSON and metadata
-- [x] P5.3 Offline advisory summarizer with explicit unavailable reasons
-- [x] P5.4 Recorded and synthetic audit fixtures
-- [x] P5.5 `advisory` command and `prep` integration
-- [x] P5.6 Four real catalog targets and two usage scripts
-- [x] P5.7 Scan summaries and comparison advisory delta; behaviour verdict remains separate
-- [x] P5.8 Doctor checks vendored hashes and usable advisory snapshots
-- [ ] P5.9 `--fail-on-advisories` (Could; deferred because the required behaviour verdict and advisory display are complete)
-- [x] P5.10 Docs, status, worklog and changelog
-- [x] Gate: `pytest` 262 passed / 31 skipped; `pytest --docker tests/integration tests/e2e` 31 passed; full `pytest --docker` 293 passed on head `a18b0b2`. R1–R4 each complete with zero findings; lodash comparison verified. Host npm metadata and packing now run from a temporary preparation directory (owner review pending).
+- [x] P6.1 Finalize JSON builders, deterministic ordering, schemas and tests
+- [ ] P6.2 Markdown scan rendering and escaping
+- [ ] P6.3 Standalone HTML scan rendering and escaping
+- [ ] P6.4 Comparison rendering in Markdown and HTML
+- [ ] P6.5 `packagescope report <dir>` offline re-render command
+- [ ] P6.6 Console output polish and report links
+- [ ] P6.7 Fallback sample outputs for S1–S4 and C1–C3
+- [ ] P6.8 Docs, status, worklog and changelog
+- [ ] Gate: full tests and owner visual review
 
 ## Blockers
 

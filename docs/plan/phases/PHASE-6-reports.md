@@ -20,7 +20,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 
 ## Tasks
 
-- [ ] **P6.1** Finalize `report.json` / `comparison.json` builders; deterministic ordering;
+- [x] **P6.1** Finalize `report.json` / `comparison.json` builders; deterministic ordering;
   `schemas/report.schema.json` and `schemas/comparison.schema.json` *(Should)*.
 - [ ] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
   inline code spans using a fence longer than any backtick run in the value; evidence in fenced
