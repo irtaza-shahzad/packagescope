@@ -1,0 +1,39 @@
+schema_version = "1.0"
+
+[sensitive_files]
+# fnmatch-style; '*' matches any characters INCLUDING '/'. Sensitive patterns take precedence over noise.
+patterns = [
+  "/home/sandbox/.aws/*",
+  "/home/sandbox/.ssh/*",
+  "/home/sandbox/.git-credentials",
+  "/home/sandbox/.netrc",
+  "/home/sandbox/.docker/config.json",
+  "/home/sandbox/.config/gcloud/*",
+  "*/.env",
+  "/etc/shadow",
+]
+
+[processes]
+# Absolute exe paths exactly as passed to execve (merged-/usr: list both /bin and /usr/bin forms).
+install_allowed = [
+  "/usr/local/bin/npm", "/usr/local/bin/node", "/usr/bin/env",
+  "/bin/sh", "/usr/bin/sh", "/bin/dash", "/usr/bin/dash",
+]
+use_allowed = ["/usr/local/bin/node"]
+
+[network]
+# Only AF_INET / AF_INET6 are network events. AF_UNIX (e.g. nscd) and AF_NETLINK (glibc interface probing) are ignored.
+[network.endpoint_labels]
+"127.0.0.11:53" = "dns-resolver:53"
+# The collector IP is added at runtime from manifest.json as "<ip>:8080" -> "collector:8080".
+
+[noise]
+# File paths with these prefixes are NOT "notable" observed actions (they are still in events.jsonl).
+# Calibrated on the benign baseline (datefmt-demo@1.0.0, lodash). Every addition must be justified in WORKLOG.md.
+file_prefixes = [
+  "/usr/", "/lib/", "/lib64/", "/bin/", "/sbin/", "/proc/", "/sys/", "/dev/",
+  "/etc/ld.so", "/etc/localtime", "/etc/ssl/", "/etc/hosts", "/etc/resolv.conf",
+  "/etc/nsswitch.conf", "/etc/host.conf", "/etc/gai.conf",
+  "/home/sandbox/.npm/", "/home/sandbox/.npmrc", "/sandbox/project/", "/tmp/",
+  "/input/", "/out/", "/opt/packagescope/",
+]
