@@ -231,3 +231,41 @@ Every agent session ends with an entry (AGENTS.md §9).
 - The owner's machine needs `packagescope env build` once, because `collector.js` changed. Without the rebuild, benign runs report `collector_unavailable`.
 
 **Next step:** Owner rebuilds the image, verifies and merges PR #6, tags `v0.2.0`; agent starts Phase 4 (compare) on `phase/4-compare`.
+
+### 2026-11-25 23:55 (UTC+5) — Phase 4 — Phase 4 agent
+
+**Goal of session:** Merge Phase 3 (owner instruction) and build version comparison (Phase 4) up to its gate.
+
+**Done:**
+- Merged [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6) (`fad8c46`, merge commit) and tagged `v0.2.0` (M2). Branched `phase/4-compare`; draft [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7).
+- P4.1-P4.7: `analysis/compare.py`. It loads two run directories, diffs observed-action signatures by phase set, builds the findings delta, the verdict change, the advisory delta, status/reasons and the headline, and diffs lifecycle scripts from the tarballs. The CLI `compare` runs fresh scans or reuses `--old-run/--new-run`; console summary and `-q` line in `report/console.py`.
+- P4.8: comparison fixtures C1, C2, C3 and self-compare. The S1-S4b `report.json` fixtures were refreshed with the calibrated policy, so C1 can be reproduced from the S1/S2 fixtures (unit test).
+- Level C investigation. The first full `pytest --docker` failed `test_c2`/`test_c3` (`network:connect:collector:8080` missing from `added`/`phase_changed`). In the failing 1.2.0 run, `collector` resolved to two addresses (172.22.0.2, this run's collector, and 172.22.0.4). The payload posted to .4, so this run's collector log stayed empty, no PS-R4 fired, and the target was not normalized. Root cause: two `pytest --docker` sessions were running at the same time (`pytest-69`, 18:15-18:21 UTC, and `pytest-70`, 18:18-18:25 UTC), and both put a container with alias `collector` on `packagescope-net`. A stale-DNS hypothesis was tested (4 remove/recreate rounds) and ruled out. The findings themselves were still reported (REVIEW_REQUIRED), so this was lost evidence, not a false clean.
+- Fix: `runner.check_network_free` refuses a scan (exit 4, before the run directory is created) while any other container is attached to `packagescope-net`, and re-checks right after its own collector starts; on that failure it removes the collector and never runs the sandbox. Verified against real Docker: a dummy container with alias `collector` on the network makes `scan` exit 4 with the message and leaves no containers.
+
+**Commits:** `6c6698a` P4.1-P4.7, `0e31ef9` P4.5 e2e, `b80a6a8` P4.8, `586afd7` network guard, plus this docs commit.
+
+**Files changed:** `src/packagescope/analysis/compare.py`, `src/packagescope/cli.py`, `src/packagescope/report/console.py`, `src/packagescope/sandbox/{docker,runner}.py`, `tests/fake_docker.py`, `tests/unit/test_{compare,compare_cli,comparison_fixtures,lifecycle_diff,network_guard}.py`, `tests/e2e/test_comparisons.py`, `tests/fixtures/reports/` (C1, C2, C3, self; S1-S4b refreshed), `docs/architecture/{CLI-SPEC,DATA-CONTRACTS,SANDBOX-SPEC}.md`, `docs/plan/{RISKS,STATUS,WORKLOG}.md`, `docs/plan/phases/PHASE-4-compare.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `137 files already formatted`
+- `pytest -q` -> `244 passed, 28 skipped`
+- `pytest --docker -q` (Level C, single session) -> `271 passed, 1 skipped in 433.55s` (skip = npm builder placeholder for Phase 5)
+- Reviewer verification on real scans:
+  - `compare datefmt-demo@1.0.0 datefmt-demo@1.1.0` -> "1.1.0 introduces 6 new install-time actions, including 3 high-severity findings.", verdict NO_VIOLATIONS_OBSERVED -> REVIEW_REQUIRED, Lifecycle `+postinstall`, exit 1
+  - `compare datefmt-demo@1.0.0 datefmt-demo@1.2.0` -> "1.2.0 introduces 5 new use-time actions, including 3 high-severity findings; installation behaviour is unchanged.", new findings install: 0, use: 7, exit 1
+  - `compare datefmt-demo@1.1.0 datefmt-demo@1.2.0` -> "5 actions moved from installation to use; 1 action no longer observed.", Lifecycle `-postinstall`, exit 1
+  - `compare datefmt-demo@1.0.0 datefmt-demo@1.0.0` -> "No differences in observed actions.", exit 0
+  - `-q compare datefmt-demo@1.0.0 datefmt-demo@1.3.0 --old-run <1.0.0 run> --new-run <S4 run>` -> `INCONCLUSIVE datefmt-demo 1.0.0 -> 1.3.0 added=0 phase_changed=0 removed=0 new_findings=0 ...`, exit 3
+
+**Decisions / spec changes:**
+- DATA-CONTRACTS §8: `policy_sha256` on each side and `warnings: ["policy_mismatch"]` when they differ; `findings_delta.not_observed_incomplete` (old-only findings when the new run is incomplete, so they are never called "resolved"); reasons prefixed `old:`/`new:`; exit code precedence (1 if new findings or new verdict REVIEW_REQUIRED, else 3 if inconclusive, else 0); headline grammar; lifecycle definition.
+- CLI-SPEC `compare`: console format, `-q` line, run-directory validation (must hold the named version), `--runs` other than 1 rejected (exit 2).
+- SANDBOX-SPEC §7 steps 4-5 and RISKS R-19: scans run one at a time; the runner enforces it.
+- The phase file's example headlines said 6 use-time actions / 6 moved actions. As built, C2 has 5 and C3 has 5 moved plus 1 removed: the sixth C1 action is the `/usr/bin/sh` postinstall runner, which exists only at install time. The ground-truth signatures are all covered; the phase file notes the as-built text.
+
+**Open issues / risks:**
+- Concurrent scans are refused rather than supported. A per-run network would allow parallelism but needs an ADR; not needed for the evaluation (Phase 7 runs sequentially).
+- Phase 4 changed no sandbox image files, so no `env build` is needed.
+
+**Next step:** Owner verifies and merges PR #7; agent starts Phase 5 (advisories + real packages) on `phase/5-advisories`.

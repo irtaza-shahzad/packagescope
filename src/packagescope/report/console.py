@@ -177,6 +177,62 @@ def combined_exit_code(exit_codes: list[int]) -> int:
     return 0
 
 
+MAX_COMPARE_FINDINGS = 5
+
+
+def compare_summary(comparison: dict[str, Any], report_path: str) -> list[str]:
+    old, new = comparison["old"], comparison["new"]
+    changes = comparison["changes"]
+    delta = comparison["findings_delta"]
+    verdicts = comparison["verdict_change"]
+    lines = [
+        f"PackageScope compare: {comparison['package']} {old['version']} -> {new['version']}",
+        f"{_label('Headline')}{comparison['headline']}",
+        f"{_label('Status')}{comparison['comparison_status']}",
+    ]
+    for code in comparison.get("inconclusive_reasons") or []:
+        lines.append(f"{_label('Reason')}{code}")
+    for code in comparison.get("warnings") or []:
+        lines.append(f"{_label('Warning')}{code} - the two runs used different policy files")
+    lines.append(f"{_label('Verdict')}{verdicts['from']} -> {verdicts['to']}")
+    counts = (
+        f"added {len(changes['added'])}, phase changed {len(changes['phase_changed'])}, "
+        f"removed {len(changes['removed'])}, unchanged {changes['unchanged_count']}"
+    )
+    if changes["not_observed_incomplete"]:
+        counts += f", not observed (run incomplete) {len(changes['not_observed_incomplete'])}"
+    lines.append(f"{_label('Actions')}{counts}")
+    lines.append(f"{_label('New findings')}{findings_summary(delta['new'])}")
+    for finding in delta["new"][:MAX_COMPARE_FINDINGS]:
+        severity = f"[{finding['severity'].upper()}]".ljust(9)
+        lines.append(f"  {severity}{finding['rule_id']} {finding['phase']} {finding['target']}")
+    if len(delta["new"]) > MAX_COMPARE_FINDINGS:
+        lines.append(f"  ... {len(delta['new']) - MAX_COMPARE_FINDINGS} more in the report")
+    lines.append(f"{_label('Resolved')}{len(delta['resolved'])}")
+    scripts = comparison.get("lifecycle_scripts") or {}
+    if scripts.get("old") is not None and scripts.get("new") is not None:
+        added = sorted(set(scripts["new"]) - set(scripts["old"]))
+        removed = sorted(set(scripts["old"]) - set(scripts["new"]))
+        if added or removed:
+            parts = [f"+{s}" for s in added] + [f"-{s}" for s in removed]
+            lines.append(f"{_label('Lifecycle')}{' '.join(parts)}")
+    lines.append(f"{_label('Report')}{report_path}")
+    lines.append(f"{_label('Old run')}{old['run_dir']}")
+    lines.append(f"{_label('New run')}{new['run_dir']}")
+    return [_ascii(line) for line in lines]
+
+
+def compare_quiet_line(comparison: dict[str, Any], report_path: str) -> str:
+    changes = comparison["changes"]
+    new_findings = len(comparison["findings_delta"]["new"])
+    return _ascii(
+        f"{comparison['comparison_status'].upper()} {comparison['package']} "
+        f"{comparison['old']['version']} -> {comparison['new']['version']} "
+        f"added={len(changes['added'])} phase_changed={len(changes['phase_changed'])} "
+        f"removed={len(changes['removed'])} new_findings={new_findings} report={report_path}"
+    )
+
+
 def list_table(rows: list[dict[str, str]]) -> list[str]:
     columns = ("package", "version", "kind", "scenario", "tarball", "advisory")
     widths = {c: max(len(c), *(len(r[c]) for r in rows)) for c in columns} if rows else {}

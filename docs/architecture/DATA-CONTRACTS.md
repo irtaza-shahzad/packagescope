@@ -268,10 +268,11 @@ the same object as `phases[].parse`.
   "report_type": "comparison",
   "generated_at": "...",
   "package": "datefmt-demo",
-  "old": {"version": "1.0.0", "run_dir": "runs/<id>", "verdict": "NO_VIOLATIONS_OBSERVED", "completeness": "complete"},
-  "new": {"version": "1.1.0", "run_dir": "runs/<id>", "verdict": "REVIEW_REQUIRED", "completeness": "complete"},
+  "old": {"version": "1.0.0", "run_dir": "runs/<id>", "verdict": "NO_VIOLATIONS_OBSERVED", "completeness": "complete", "policy_sha256": "..."},
+  "new": {"version": "1.1.0", "run_dir": "runs/<id>", "verdict": "REVIEW_REQUIRED", "completeness": "complete", "policy_sha256": "..."},
   "comparison_status": "conclusive",
   "inconclusive_reasons": [],
+  "warnings": [],
   "headline": "1.1.0 introduces 6 new install-time actions, including 3 high-severity findings.",
   "changes": {
     "added": [{"signature": "file:read:/home/sandbox/.aws/credentials", "new_phases": ["install"], "rule_ids": ["PS-R1"], "first_t_rel_s": {"install": 1.2345}}],
@@ -280,7 +281,7 @@ the same object as `phases[].parse`.
     "not_observed_incomplete": [],
     "unchanged_count": 3
   },
-  "findings_delta": {"new": [], "resolved": [], "persisting": []},
+  "findings_delta": {"new": [], "resolved": [], "persisting": [], "not_observed_incomplete": []},
   "verdict_change": {"from": "NO_VIOLATIONS_OBSERVED", "to": "REVIEW_REQUIRED"},
   "advisory_delta": {"old": {"status": "unavailable", "counts": null}, "new": {"status": "unavailable", "counts": null}, "new_advisories": [], "resolved_advisories": []},
   "lifecycle_scripts": {"old": [], "new": ["postinstall"]},
@@ -290,9 +291,28 @@ the same object as `phases[].parse`.
 - Finding identity across versions: `(rule_id, phase, target)`. A finding whose phase changed
   appears in `new` (new phase) and `resolved` (old phase) **and** the action in `phase_changed`.
 - `comparison_status = "inconclusive"` if either run is not `complete`. Then old-only actions go to
-  `not_observed_incomplete` instead of `removed` when the **new** run is incomplete.
-- Exit code: 3 if inconclusive and no new findings; 1 if new findings or new verdict
-  `REVIEW_REQUIRED`; else 0.
+  `not_observed_incomplete` instead of `removed` when the **new** run is incomplete. The same
+  applies to findings: old-only findings go to `findings_delta.not_observed_incomplete` instead
+  of `resolved`. `inconclusive_reasons` are the runs' incompleteness codes prefixed with the side,
+  e.g. `new:use_timed_out`.
+- Exit code: 1 if there are new findings or the new verdict is `REVIEW_REQUIRED` (findings win,
+  as in `scan`); otherwise 3 if inconclusive; otherwise 0.
+- Each item in `findings_delta` is a brief finding:
+  `{"id", "rule_id", "severity", "phase", "target", "title"}`. The `id` is from the run the
+  finding comes from: the new run for `new`/`persisting`, the old run for the others. Lists are
+  sorted by severity, phase, rule, target. `changes` lists are sorted by signature.
+- `warnings` contains `policy_mismatch` when the two runs used policy files with different
+  SHA-256s, because noise and allowlist differences then show up as action changes.
+- `lifecycle_scripts` lists `preinstall`, `install`, `postinstall`, `preprepare`, `prepare` and
+  `postprepare` from `package/package.json` inside each run's `input/package.tgz`. The file is
+  read with `tarfile` on the host (nothing is extracted to disk or run). The value is `null` if
+  it cannot be read.
+- Headline: one sentence built from clauses — `<new> introduces N new <phase>-time actions[,
+  including K high-severity findings]`, `N actions moved from <phase> to <phase>`, `N actions
+  changed phase`, `N actions no longer observed`, `N actions not observed because the run did
+  not complete`. When nothing changed in installation, it appends `; installation behaviour is
+  unchanged`. With no changes it is "No differences in observed actions." An inconclusive
+  comparison is prefixed with `Comparison inconclusive (<reasons>):`.
 
 ## 9. Readable report section order (Markdown and HTML)
 

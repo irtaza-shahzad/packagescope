@@ -20,24 +20,28 @@ Phase 6), with the headline demos C1 and C2 working end to end.
 
 ## Tasks
 
-- [ ] **P4.1** `analysis/compare.py`: load two scan results; map signature → phase set (+ rule ids,
+- [x] **P4.1** `analysis/compare.py`: load two scan results; map signature → phase set (+ rule ids,
   first times) for each; compute `added`, `removed`, `phase_changed`, `not_observed_incomplete`,
   `unchanged_count`.
-- [ ] **P4.2** Findings delta (`new`/`resolved`/`persisting` by `(rule_id, phase, target)`) and
+- [x] **P4.2** Findings delta (`new`/`resolved`/`persisting` by `(rule_id, phase, target)`) and
   verdict change.
-- [ ] **P4.3** Comparison status and reasons (FR-CMP-04); exit code rules (DATA-CONTRACTS §8).
-- [ ] **P4.4** Headline generator (FR-CMP-06). Examples:
+- [x] **P4.3** Comparison status and reasons (FR-CMP-04); exit code rules (DATA-CONTRACTS §8).
+- [x] **P4.4** Headline generator (FR-CMP-06). Examples:
   - C1: "1.1.0 introduces 6 new install-time actions, including 3 high-severity findings."
   - C2: "1.2.0 introduces 6 new use-time actions; installation behaviour is unchanged."
   - C3: "6 actions moved from installation to use."
   - Self-compare: "No differences in observed actions."
-- [ ] **P4.5** CLI `compare` (runs both scans or reuses `--old-run/--new-run`), output dir
+  - *As built* (grammar in DATA-CONTRACTS §8): C2 reports **5** use-time actions plus "including
+    3 high-severity findings", and C3 reads "5 actions moved from installation to use; 1 action
+    no longer observed". The sixth C1 action is the lifecycle `/usr/bin/sh` exec (the postinstall runner, allowed at install time) that only exists at
+    install time, so it is removed rather than moved. All ground-truth signatures are covered.
+- [x] **P4.5** CLI `compare` (runs both scans or reuses `--old-run/--new-run`), output dir
   `runs/compare-<ts>-<name>-<old>-to-<new>/`, console summary; writes `comparison.json`.
-- [ ] **P4.6** Advisory delta field present (filled with real data in Phase 5).
-- [ ] **P4.7** *(Could)* lifecycle-script diff from `package.json` inside each tarball (read with
+- [x] **P4.6** Advisory delta field present (filled with real data in Phase 5).
+- [x] **P4.7** *(Could)* lifecycle-script diff from `package.json` inside each tarball (read with
   `tarfile` on the host, **never executed**).
-- [ ] **P4.8** Save `comparison.json` fixtures for C1–C3 into `tests/fixtures/reports/`.
-- [ ] **P4.9** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P4.8** Save `comparison.json` fixtures for C1–C3 into `tests/fixtures/reports/`.
+- [x] **P4.9** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 
@@ -54,6 +58,7 @@ Phase 6), with the headline demos C1 and C2 working end to end.
 | T-P4-09 | unit | `test_compare_cli.py` | `--old-run/--new-run` with fixture dirs works without Docker; mismatched package names → exit 2 |
 | T-P4-10 | unit | `test_compare.py` | Headline text for C1/C2/C3/self fixtures |
 | T-P4-11 | unit | `test_lifecycle_diff.py` | *(Could)* 1.0.0 → 1.1.0 reports `postinstall` added |
+| T-P4-12 | unit | `test_network_guard.py` | A scan refuses to start while another container is on `packagescope-net`, and aborts (removing its collector, never running the sandbox) if one joins after its collector starts |
 
 ## Exit gate
 

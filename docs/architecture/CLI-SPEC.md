@@ -98,9 +98,30 @@ Time:         12.1 s (sandbox 8.2 s, analysis 0.4 s)
 
 ### `packagescope compare <name@old> <name@new> [options]`
 Same options as `scan`, plus `--old-run DIR` / `--new-run DIR` to reuse existing scan dirs.
-Both specs must name the same package (else exit 2). Writes
-`runs/compare-<ts>-<name>-<old>-to-<new>/comparison.{json,md,html}`. Console summary: headline,
-verdict change, counts of added / phase-changed / removed actions, top new findings, report path.
+Both specs must name the same package (else exit 2). A reused run dir must hold a scan of the
+named version (else exit 2). `--runs` other than 1 is rejected (exit 2; use `scan --runs N`). Writes
+`runs/compare-<ts>-<name>-<old>-to-<new>/comparison.{json,md,html}` (`comparison.json` only
+until Phase 6). For each version it scans, it prints the scan's `-q` line first. Console
+summary:
+```
+PackageScope compare: datefmt-demo 1.0.0 -> 1.1.0
+Headline:     1.1.0 introduces 6 new install-time actions, including 3 high-severity findings.
+Status:       conclusive
+Verdict:      NO_VIOLATIONS_OBSERVED -> REVIEW_REQUIRED
+Actions:      added 6, phase changed 0, removed 0, unchanged 4
+New findings: 7 (3 high, 4 medium) - install: 7, use: 0
+  [HIGH]   PS-R1 install /home/sandbox/.aws/credentials
+  ...                                    (at most 5, then "... N more in the report")
+Resolved:     0
+Lifecycle:    +postinstall
+Report:       runs\compare-...\comparison.json
+Old run:      runs/<id>
+New run:      runs/<id>
+```
+An inconclusive comparison adds `Reason:` lines (`new:use_timed_out`); a policy difference adds
+`Warning: policy_mismatch ...`. With `-q` it prints one line:
+`<CONCLUSIVE|INCONCLUSIVE> <name> <old> -> <new> added=N phase_changed=N removed=N new_findings=N report=<path>`.
+Exit code: `comparison.json` `exit_code` (DATA-CONTRACTS §8).
 
 ### `packagescope report <dir> [--format LIST]`
 Re-renders `report.json` or `comparison.json` in `<dir>` to MD/HTML without re-running anything.

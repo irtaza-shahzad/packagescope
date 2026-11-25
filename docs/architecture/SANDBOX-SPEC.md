@@ -192,7 +192,13 @@ Notes:
    → `input/usage.js`.
 3. Generate canary: `PSCANARY-<run_id>-<16 hex from secrets.token_hex(8)>`.
 4. Ensure network exists (create if missing) and image exists (else exit 4 with remediation).
-5. Start collector; wait for READY; inspect IP.
+   Refuse the run (exit 4, before the run directory is created) if any container is already
+   attached to `packagescope-net`: every collector uses the alias `collector`, so a concurrent or
+   leftover one makes the name resolve to two addresses and delivery evidence can go to the wrong
+   collector. Scans therefore run one at a time; `env down` removes leftovers.
+5. Start collector; wait for READY; inspect IP. Re-check that the collector is the only container
+   on the network (closes the race with a scan that started at the same moment); otherwise remove
+   it and refuse as in step 4.
 6. Run sandbox with `subprocess.run(args, timeout=watchdog)`. On `TimeoutExpired`:
    `docker kill packagescope-sbx-<run_id>`, record `watchdog_fired`.
 7. Stop collector. In `finally`: force-remove both containers if still present.

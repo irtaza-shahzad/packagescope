@@ -9,8 +9,9 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from packagescope import __version__, config
+from packagescope.analysis import compare
 from packagescope.analysis.policy import PolicyError
-from packagescope.catalog import CatalogError, IntegrityError, load_catalog
+from packagescope.catalog import CatalogError, IntegrityError, load_catalog, parse_spec
 from packagescope.prep.build_targets import build_controlled
 from packagescope.report import console
 from packagescope.sandbox import doctor, runner
@@ -232,26 +233,29 @@ def _display_path(path: Path) -> str:
         return str(path)
 
 
-def _cmd_scan(args: argparse.Namespace) -> int:
-    repo_root = _repo_root(args)
-    target = load_catalog(repo_root).resolve(args.spec)
-    phases = _parse_phases(args.phases)
+def _run_options(args: argparse.Namespace, repeat_index: int = 1) -> runner.RunOptions:
     usage = Path(args.usage).resolve() if args.usage else None
     if usage is not None and not usage.is_file():
         raise CatalogError(f"usage script not found: {args.usage}")
-    policy_path = Path(args.policy).resolve() if args.policy else None
+    return runner.RunOptions(
+        phases=_parse_phases(args.phases),
+        install_timeout_s=args.install_timeout,
+        use_timeout_s=args.use_timeout,
+        out_dir=Path(args.out),
+        usage_override=usage,
+        repeat_index=repeat_index,
+        policy_path=Path(args.policy).resolve() if args.policy else None,
+    )
+
+
+def _cmd_scan(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    target = load_catalog(repo_root).resolve(args.spec)
+    _run_options(args)
     client = DockerClient()
     reports: list[dict] = []
     for index in range(1, args.runs + 1):
-        options = runner.RunOptions(
-            phases=phases,
-            install_timeout_s=args.install_timeout,
-            use_timeout_s=args.use_timeout,
-            out_dir=Path(args.out),
-            usage_override=usage,
-            repeat_index=index,
-            policy_path=policy_path,
-        )
+        options = _run_options(args, repeat_index=index)
         result = runner.run_scan(repo_root, target, options, client)
         if result.report is None:
             raise DockerError(f"run {result.run_id} produced no report")
@@ -269,6 +273,56 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         print()
         print(console.consistency_line(reports))
     return console.combined_exit_code([r["exit_code"] for r in reports])
+
+
+def _compare_side(
+    args: argparse.Namespace,
+    repo_root: Path,
+    spec: str,
+    run_dir: str | None,
+    client: DockerClient | None,
+) -> compare.ScanResult:
+    name, version = parse_spec(spec)
+    if run_dir is not None:
+        scan = compare.load_scan(Path(run_dir))
+        if (scan.name, scan.version) != (name, version):
+            raise compare.CompareError(
+                f"{run_dir} holds a scan of {scan.name}@{scan.version}, not {spec}"
+            )
+        return scan
+    target = load_catalog(repo_root).resolve(spec)
+    result = runner.run_scan(repo_root, target, _run_options(args), client or DockerClient())
+    if result.report is None:
+        raise DockerError(f"run {result.run_id} produced no report")
+    if not args.quiet:
+        report_path = _display_path(result.run_dir / "report.json")
+        print(console.quiet_line(spec, result.report, report_path))
+    return compare.ScanResult(result.run_dir, result.report, result.manifest)
+
+
+def _cmd_compare(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    old_name, _ = parse_spec(args.old_spec)
+    new_name, _ = parse_spec(args.new_spec)
+    if old_name != new_name:
+        raise CatalogError(f"both specs must name the same package (got {old_name} and {new_name})")
+    if args.runs != 1:
+        raise CatalogError("compare scans each version once; use 'scan --runs N' for repeats")
+    _run_options(args)
+    client = None if args.old_run and args.new_run else DockerClient()
+    old = _compare_side(args, repo_root, args.old_spec, args.old_run, client)
+    new = _compare_side(args, repo_root, args.new_spec, args.new_run, client)
+    comparison = compare.compare_scans(old, new, repo_root=repo_root)
+    out = Path(args.out) if Path(args.out).is_absolute() else repo_root / args.out
+    name = compare.comparison_dir_name(new.name, old.version, new.version)
+    path = compare.write_comparison(out / name, comparison)
+    report_path = _display_path(path)
+    if args.quiet:
+        print(console.compare_quiet_line(comparison, report_path))
+    else:
+        for line in console.compare_summary(comparison, report_path):
+            print(line)
+    return int(comparison["exit_code"])
 
 
 def _cmd_list(args: argparse.Namespace) -> int:
@@ -327,6 +381,7 @@ def _cmd_env(args: argparse.Namespace) -> int:
 
 
 HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
+    "compare": _cmd_compare,
     "doctor": _cmd_doctor,
     "env": _cmd_env,
     "list": _cmd_list,
@@ -339,7 +394,7 @@ def _dispatch(args: argparse.Namespace) -> int:
     handler = HANDLERS.get(args.command, _not_implemented)
     try:
         return handler(args)
-    except CatalogError as exc:
+    except (CatalogError, compare.CompareError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
     except (config.RepoRootError, IntegrityError, DockerError, PolicyError) as exc:
