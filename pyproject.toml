@@ -37,4 +37,5 @@ ignore = ["S603", "S607"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-p pytester"
 markers = ["docker: requires Docker Desktop and the sandbox image (run with --docker)"]
