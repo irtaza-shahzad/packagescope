@@ -1,0 +1,198 @@
+"""Command-line interface: argument parsing, dispatch and exit codes (see CLI-SPEC.md)."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from collections.abc import Sequence
+
+from packagescope import __version__, config
+
+EXIT_OK = 0
+EXIT_REVIEW_REQUIRED = 1
+EXIT_USAGE = 2
+EXIT_INCONCLUSIVE = 3
+EXIT_ENVIRONMENT = 4
+
+SEVERITIES = ("low", "moderate", "high", "critical")
+
+# Phase in which each stub command gets its real implementation (docs/plan/ROADMAP.md).
+PLANNED_PHASE = {
+    "doctor": 1,
+    "env": 1,
+    "prep": 1,
+    "list": 3,
+    "scan": 3,
+    "compare": 4,
+    "advisory": 5,
+    "report": 6,
+    "evaluate": 7,
+}
+
+
+def _positive_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected a positive integer, got '{value}'") from None
+    if number < 1:
+        raise argparse.ArgumentTypeError(f"expected a positive integer, got '{value}'")
+    return number
+
+
+def _add_run_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--runs", type=_positive_int, default=1, metavar="N", help="repeat N times (default: 1)"
+    )
+    parser.add_argument(
+        "--out",
+        default=config.DEFAULT_RUNS_DIR,
+        metavar="DIR",
+        help=f"parent directory for run dirs (default: {config.DEFAULT_RUNS_DIR})",
+    )
+    parser.add_argument(
+        "--format",
+        default=config.DEFAULT_FORMATS,
+        metavar="LIST",
+        help=f"json, md, html; json is always written (default: {config.DEFAULT_FORMATS})",
+    )
+    parser.add_argument(
+        "--install-timeout",
+        type=_positive_int,
+        default=config.DEFAULT_INSTALL_TIMEOUT_S,
+        metavar="S",
+        help=f"install-phase limit in seconds (default: {config.DEFAULT_INSTALL_TIMEOUT_S})",
+    )
+    parser.add_argument(
+        "--use-timeout",
+        type=_positive_int,
+        default=config.DEFAULT_USE_TIMEOUT_S,
+        metavar="S",
+        help=f"use-phase limit in seconds (default: {config.DEFAULT_USE_TIMEOUT_S})",
+    )
+    parser.add_argument(
+        "--usage", metavar="PATH", help="override the catalog usage script (runs only in sandbox)"
+    )
+    parser.add_argument("--policy", metavar="PATH", help="alternative policy TOML")
+    parser.add_argument(
+        "--phases",
+        default=config.DEFAULT_PHASES,
+        metavar="LIST",
+        help=f"phases to run: install, use or both (default: {config.DEFAULT_PHASES})",
+    )
+    parser.add_argument(
+        "--fail-on-advisories",
+        choices=SEVERITIES,
+        metavar="SEV",
+        help="exit 1 if advisories with severity >= SEV exist (low, moderate, high, critical)",
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="packagescope",
+        description=(
+            "Review npm packages with recorded advisories and sandboxed behaviour monitoring."
+        ),
+    )
+    parser.add_argument("--version", action="store_true", help="print the version and exit")
+    verbosity = parser.add_mutually_exclusive_group()
+    verbosity.add_argument("-v", "--verbose", action="store_true", help="DEBUG logging to stderr")
+    verbosity.add_argument(
+        "-q", "--quiet", action="store_true", help="only the final summary line and errors"
+    )
+    parser.add_argument("--repo-root", metavar="PATH", help="override repository root discovery")
+
+    sub = parser.add_subparsers(dest="command", metavar="<command>")
+
+    sub.add_parser("doctor", help="check the environment (Docker, image, network, targets)")
+
+    env = sub.add_parser("env", help="manage the sandbox image and network")
+    env_sub = env.add_subparsers(dest="env_action", metavar="<action>", required=True)
+    env_build = env_sub.add_parser("build", help="build the sandbox image")
+    env_build.add_argument("--no-cache", action="store_true", help="build without layer cache")
+    env_sub.add_parser("up", help="create the internal sandbox network")
+    env_sub.add_parser("down", help="remove packagescope containers and the network")
+    env_sub.add_parser("status", help="show image, network and running containers")
+
+    prep = sub.add_parser("prep", help="host-side preparation of targets and advisories")
+    prep.add_argument("--targets-only", action="store_true", help="only build controlled tarballs")
+    prep.add_argument("--skip-vendor", action="store_true", help="do not vendor real tarballs")
+    prep.add_argument("--skip-advisories", action="store_true", help="do not record advisories")
+    prep.add_argument(
+        "--refresh-advisories", action="store_true", help="re-record existing advisories"
+    )
+
+    sub.add_parser("list", help="list catalog packages, tarballs and advisory status")
+
+    scan = sub.add_parser("scan", help="scan one package version in the sandbox")
+    scan.add_argument("spec", metavar="name@version", help="package spec from the catalog")
+    _add_run_options(scan)
+
+    compare = sub.add_parser("compare", help="compare two versions of a package")
+    compare.add_argument("old_spec", metavar="name@old", help="older package spec")
+    compare.add_argument("new_spec", metavar="name@new", help="newer package spec")
+    _add_run_options(compare)
+    compare.add_argument("--old-run", metavar="DIR", help="reuse an existing scan dir (old)")
+    compare.add_argument("--new-run", metavar="DIR", help="reuse an existing scan dir (new)")
+
+    report = sub.add_parser("report", help="re-render a report or comparison from its JSON")
+    report.add_argument("dir", metavar="DIR", help="run or comparison directory")
+    report.add_argument(
+        "--format",
+        default="md,html",
+        metavar="LIST",
+        help="comma list of md, html (default: md,html)",
+    )
+
+    advisory = sub.add_parser("advisory", help="show recorded advisories for a package version")
+    advisory.add_argument("spec", metavar="name@version", help="package spec from the catalog")
+
+    evaluate = sub.add_parser("evaluate", help="run evaluation scenarios and compute metrics")
+    evaluate.add_argument(
+        "--runs",
+        type=_positive_int,
+        metavar="N",
+        help="repeats per scenario (default: from scenarios.json)",
+    )
+    evaluate.add_argument("--scenarios", metavar="LIST", help="comma list of scenario IDs")
+    evaluate.add_argument("--out", metavar="DIR", help="results directory")
+
+    return parser
+
+
+def _configure_logging(args: argparse.Namespace) -> None:
+    if args.verbose:
+        level = logging.DEBUG
+    elif args.quiet:
+        level = logging.ERROR
+    else:
+        level = logging.WARNING
+    logging.basicConfig(
+        level=level, stream=sys.stderr, format="%(levelname)s %(name)s: %(message)s"
+    )
+
+
+def _not_implemented(args: argparse.Namespace) -> int:
+    phase = PLANNED_PHASE[args.command]
+    print(f"{args.command}: not implemented yet (planned in Phase {phase})", file=sys.stderr)
+    return EXIT_ENVIRONMENT
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return exc.code if isinstance(exc.code, int) else EXIT_USAGE
+
+    if args.version:
+        print(f"packagescope {__version__}")
+        return EXIT_OK
+    if args.command is None:
+        parser.print_help(sys.stderr)
+        return EXIT_USAGE
+
+    _configure_logging(args)
+    return _not_implemented(args)
