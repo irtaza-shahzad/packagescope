@@ -23,3 +23,18 @@ All notable changes to this project are documented here. Format:
   and repository-hygiene tests.
 - GitHub Actions CI: ruff and pytest on Python 3.11 and 3.13.
 - `scripts/setup.ps1` for Windows PowerShell 5.1+ setup.
+- Sandbox image (`sandbox/image`): Node 22 + strace, non-root user, harness that installs and
+  uses a package under `strace --seccomp-bpf`, per-run local collector.
+- `packagescope env build|up|down|status` and `packagescope doctor` with remediation hints.
+- Controlled test package `datefmt-demo` 1.0.0 (benign) and 1.1.0 (guarded install-time
+  payload), catalog, usage script, and `packagescope prep --targets-only` with deterministic,
+  hash-locked tarballs.
+- `packagescope scan <name@version>`: runs install and use phases in a fresh offline sandbox and
+  writes a run directory (`manifest.json`, raw traces, collector log). Analysis is not yet
+  implemented, so it reports `INCONCLUSIVE` (exit 3).
+- Real strace fixtures for 1.0.0 and 1.1.0; Docker integration and end-to-end tests
+  (`pytest --docker`).
+
+### Security
+- The per-run canary is passed to the sandbox on stdin, so it never appears in any process
+  environment inside the container.
