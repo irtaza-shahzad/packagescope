@@ -54,6 +54,7 @@ Phase 6), with the headline demos C1 and C2 working end to end.
 | T-P4-09 | unit | `test_compare_cli.py` | `--old-run/--new-run` with fixture dirs works without Docker; mismatched package names → exit 2 |
 | T-P4-10 | unit | `test_compare.py` | Headline text for C1/C2/C3/self fixtures |
 | T-P4-11 | unit | `test_lifecycle_diff.py` | *(Could)* 1.0.0 → 1.1.0 reports `postinstall` added |
+| T-P4-12 | unit | `test_network_guard.py` | A scan refuses to start while another container is on `packagescope-net`, and aborts (removing its collector, never running the sandbox) if one joins after its collector starts |
 
 ## Exit gate
 

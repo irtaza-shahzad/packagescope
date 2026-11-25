@@ -199,6 +199,23 @@ def ensure_network(client: DockerClient, name: str = config.SANDBOX_NETWORK) -> 
     return "already present"
 
 
+def check_network_free(
+    client: DockerClient, own: str | None = None, name: str = config.SANDBOX_NETWORK
+) -> None:
+    """Refuse to scan while another container is attached to the sandbox network.
+
+    Every run's collector answers to the alias `collector`; a second one makes the name resolve
+    to two addresses and the sandbox may deliver to the wrong collector (no PS-R4 evidence).
+    """
+    others = [c for c in client.network_containers(name) if c != own]
+    if others:
+        raise DockerError(
+            f"sandbox network {name} is in use by {', '.join(others)} -> wait for the other "
+            "scan to finish (scans cannot run concurrently), or run 'packagescope env down' "
+            "to remove leftovers"
+        )
+
+
 def start_collector(client: DockerClient, run_id: str, run_dir: Path) -> tuple[bool, str | None]:
     """Start the per-run collector and wait for READY. Returns (ready, collector_ip)."""
     name = f"{config.CONTAINER_PREFIX}col-{run_id}"
@@ -293,6 +310,7 @@ def run_scan(
             f"sandbox image {config.SANDBOX_IMAGE} missing -> run 'packagescope env build'"
         )
     ensure_network(client)
+    check_network_free(client)
 
     run_id = new_run_id(target)
     run_dir, usage = prepare_run_dir(repo_root, target, run_id, options)
@@ -313,6 +331,7 @@ def run_scan(
     sandbox_s: float | None = None
     try:
         collector_ready, collector_ip = start_collector(client, run_id, run_dir)
+        check_network_free(client, own=collector_name)
         t0 = time.monotonic()
         try:
             result = client.run(args, timeout=options.watchdog_s, input_text=canary + "\n")

@@ -25,11 +25,16 @@ class FakeDocker:
         collector_log: bool = True,
         deliver_canary: bool = False,
         watchdog_timeout: bool = False,
+        foreign: str | None = None,
+        foreign_after_collector: bool = False,
     ) -> None:
         self.version = version
         self.collector_log = collector_log
         self.deliver_canary = deliver_canary
         self.watchdog_timeout = watchdog_timeout
+        self.foreign = foreign
+        self.foreign_after_collector = foreign_after_collector
+        self.attached: list[str] = []
         self.calls: list[str] = []
         self.killed: list[str] = []
         self.removed: list[str] = []
@@ -40,8 +45,16 @@ class FakeDocker:
     def network_inspect(self, name: str) -> dict:
         return {"Internal": True}
 
+    def network_containers(self, name: str) -> list[str]:
+        if self.foreign and not self.foreign_after_collector:
+            return sorted([self.foreign, *self.attached])
+        return sorted(self.attached)
+
     def run_detached(self, args: list[str]) -> str:
         self.calls.append("collector")
+        self.attached.append(args[args.index("--name") + 1])
+        if self.foreign and self.foreign_after_collector:
+            self.attached.append(self.foreign)
         mount = next(a for a in args if a.endswith(":/out"))
         if self.collector_log:
             Path(mount[: -len(":/out")], "collector.jsonl").touch()
@@ -66,6 +79,8 @@ class FakeDocker:
     def rm_force(self, name: str) -> None:
         self.calls.append("rm")
         self.removed.append(name)
+        if name in self.attached:
+            self.attached.remove(name)
 
     def run(self, args: list[str], timeout: float | None = None, input_text: str | None = None):
         mounts = [a for a in args if a.endswith(":/out")]

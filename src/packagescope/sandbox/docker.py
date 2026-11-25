@@ -153,6 +153,12 @@ class DockerClient:
         data = json.loads(result.stdout)
         return data[0] if data else None
 
+    def network_containers(self, name: str) -> list[str]:
+        """Names of the containers attached to network `name` (empty if it does not exist)."""
+        network = self.network_inspect(name) or {}
+        attached = network.get("Containers") or {}
+        return sorted(str(entry.get("Name", "")) for entry in attached.values())
+
     def network_exists(self, name: str) -> bool:
         return self.network_inspect(name) is not None
 
