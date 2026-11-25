@@ -202,8 +202,9 @@ def _advisory_key(advisory: dict[str, Any]) -> str:
 def advisory_delta(old: ScanResult, new: ScanResult) -> dict[str, Any]:
     a = old.report.get("advisory") or {}
     b = new.report.get("advisory") or {}
-    before = {_advisory_key(x): x for x in a.get("advisories") or []}
-    after = {_advisory_key(x): x for x in b.get("advisories") or []}
+    comparable = a.get("status") == "available" and b.get("status") == "available"
+    before = {_advisory_key(x): x for x in a.get("advisories") or []} if comparable else {}
+    after = {_advisory_key(x): x for x in b.get("advisories") or []} if comparable else {}
     return {
         "old": {"status": a.get("status", "unavailable"), "counts": a.get("counts")},
         "new": {"status": b.get("status", "unavailable"), "counts": b.get("counts")},

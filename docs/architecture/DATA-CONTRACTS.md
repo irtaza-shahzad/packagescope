@@ -207,6 +207,8 @@ the same object as `phases[].parse`.
   counts **vulnerable packages by their highest severity**, not advisories; the advisory list is
   separate (deduplicated `via` objects with `source`). The example values above are illustrative —
   real values come from the recorded file.
+- When npm omits `via.ghsa`, the summarizer derives a GHSA ID only from an advisory URL ending in
+  `GHSA-...`; otherwise `ghsa` is `null`. A string `via` reference is not an advisory item.
 - Unavailable: `{"status": "unavailable", "reason": "<code>", "reason_text": "...", "counts": null, "advisories": []}`
   with `reason` ∈ `not_published` (catalog `registry: false`), `not_recorded` (file missing),
   `npm_error` (JSON has `error`), `malformed` (not JSON / unexpected shape).
@@ -303,6 +305,8 @@ the same object as `phases[].parse`.
   sorted by severity, phase, rule, target. `changes` lists are sorted by signature.
 - `warnings` contains `policy_mismatch` when the two runs used policy files with different
   SHA-256s, because noise and allowlist differences then show up as action changes.
+- Advisory IDs are compared only when both sides have `status: available`; if either side is
+  unavailable, `new_advisories` and `resolved_advisories` are empty because a delta is unknown.
 - `lifecycle_scripts` lists `preinstall`, `install`, `postinstall`, `preprepare`, `prepare` and
   `postprepare` from `package/package.json` inside each run's `input/package.tgz`. The file is
   read with `tarfile` on the host (nothing is extracted to disk or run). The value is `null` if

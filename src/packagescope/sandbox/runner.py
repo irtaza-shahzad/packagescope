@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from packagescope import __version__, catalog, config
+from packagescope.advisory.summary import load_summary
 from packagescope.analysis.assess import Assessment, assess_run
 from packagescope.analysis.policy import load_policy
 from packagescope.catalog import Target
@@ -429,7 +430,11 @@ def run_scan(
         "total_s": round(time.monotonic() - t_total, 3),
     }
     report = builder.build_scan_report(
-        manifest, assessment, registry=target.registry, timing=timing
+        manifest,
+        assessment,
+        registry=target.registry,
+        timing=timing,
+        advisory=load_summary(repo_root, target),
     )
     builder.write_report(run_dir, report)
     return RunResult(run_id, run_dir, manifest, analysis, assessment, report)

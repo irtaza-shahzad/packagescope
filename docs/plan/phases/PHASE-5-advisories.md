@@ -22,29 +22,32 @@ rules), `CLI-SPEC.md` (`prep`, `advisory`).
 ## Tasks
 
 **P5a — pure Python (can run in parallel with Phases 2–3)**
-- [ ] **P5.1** `prep/vendor.py`: metadata check `npm view <spec> dependencies scripts --json`
+- [x] **P5.1** `prep/vendor.py`: metadata check `npm view <spec> dependencies scripts --json`
   (must have no dependencies and no install scripts, else abort with message), then
   `npm pack <spec> --ignore-scripts --pack-destination targets/vendor`; hash into lock file.
-- [ ] **P5.2** `prep/advisories.py`: per real version, temp dir (`tempfile.TemporaryDirectory`),
+- [x] **P5.2** `prep/advisories.py`: per real version, temp dir (`tempfile.TemporaryDirectory`),
   write `package.json` `{"name":"ps-audit-probe","version":"0.0.0","private":true,"dependencies":{"<name>":"<exact version>"}}`,
   run `npm install --package-lock-only --ignore-scripts --no-audit --no-fund`, then
   `npm audit --json`; save stdout verbatim to `targets/advisories/<name>@<version>.json` and
   `.meta.json`. Treat audit exit code 1 as normal.
-- [ ] **P5.3** `advisory/summary.py`: summarizer + unavailable states (DATA-CONTRACTS §6).
-- [ ] **P5.4** Test fixtures in `tests/fixtures/audit/`: the recorded real outputs (copied),
+- [x] **P5.3** `advisory/summary.py`: summarizer + unavailable states (DATA-CONTRACTS §6).
+- [x] **P5.4** Test fixtures in `tests/fixtures/audit/`: the recorded real outputs (copied),
   plus hand-made `error-enolock.json` (`{"error": {"code": "ENOLOCK", "summary": "..."}}`),
   `malformed.json` (not JSON), and a zero-vulnerability report.
-- [ ] **P5.5** `packagescope advisory <spec>` command; `prep` wires vendor + advisories.
+- [x] **P5.5** `packagescope advisory <spec>` command; `prep` wires vendor + advisories.
 
 **P5b — integration (after Phase 3)**
-- [ ] **P5.6** Catalog entries for `lodash@4.17.20`, `lodash@4.17.21`, `minimist@1.2.5`,
+- [x] **P5.6** Catalog entries for `lodash@4.17.20`, `lodash@4.17.21`, `minimist@1.2.5`,
   `minimist@1.2.8`; usage scripts `lodash.js`, `minimist.js`.
-- [ ] **P5.7** Advisory section filled in `report.json`; `advisory_delta` filled in comparisons;
+- [x] **P5.7** Advisory section filled in `report.json`; `advisory_delta` filled in comparisons;
   advisory never changes the behaviour verdict.
-- [ ] **P5.8** `doctor` checks vendored hashes and advisory files.
+- [x] **P5.8** `doctor` checks vendored hashes and advisory files.
 - [ ] **P5.9** *(Could)* `--fail-on-advisories`.
-- [ ] **P5.10** Docs/STATUS/WORKLOG/CHANGELOG. Record in WORKLOG the advisory counts as found at
+- [x] **P5.10** Docs/STATUS/WORKLOG/CHANGELOG. Record in WORKLOG the advisory counts as found at
   prep time (do not put them in specs).
+
+P5.9 is deferred as an optional feature; advisories are reported without changing the behaviour
+verdict. The Phase 5 required gate does not depend on this flag.
 
 ## Required tests
 
@@ -69,6 +72,11 @@ rules), `CLI-SPEC.md` (`prep`, `advisory`).
 2. `targets/vendor/*.tgz`, `targets/advisories/*.json` + `.meta.json`, lock file committed.
 3. R1–R4 scans: zero findings (false-alarm check on real code).
 4. Owner verification below.
+
+Agent verification: `pytest` 262 passed / 31 skipped; integration + e2e Docker tests 31 passed;
+full `pytest --docker` 293 passed. All four real targets scanned completely with zero behaviour
+findings. `doctor` passed all checks; lodash 4.17.20 to 4.17.21 compared with unchanged observed
+actions, two resolved advisory IDs, and no new advisory IDs.
 
 **Delivery (all phases):** every task was committed after its checks ([GIT-WORKFLOW](../GIT-WORKFLOW.md) §2) and pushed to `phase/5-advisories`; the PR `phase/5-advisories` -> `main` is marked ready with the template filled and Level C outputs pasted; the phase is Done only after the owner merges it (merge commit).
 

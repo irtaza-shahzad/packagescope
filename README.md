@@ -71,6 +71,7 @@ pytest -q                     # unit tests; add --docker for Docker-backed tests
 packagescope doctor
 packagescope env build
 packagescope prep
+packagescope advisory lodash@4.17.20   # reads the recorded audit snapshot offline
 packagescope compare datefmt-demo@1.0.0 datefmt-demo@1.1.0
 ```
 

@@ -50,7 +50,9 @@ def test_hanging_version_has_no_payload_and_keeps_event_loop_alive():
 
 def test_catalog_lists_four_scenarios_and_failure_script_exists():
     """T-P3-21"""
-    scenarios = {t.version: t.scenario for t in load_catalog(REPO_ROOT).targets}
+    scenarios = {
+        t.version: t.scenario for t in load_catalog(REPO_ROOT).targets if t.name == "datefmt-demo"
+    }
     assert scenarios == {"1.0.0": "S1", "1.1.0": "S2", "1.2.0": "S3", "1.3.0": "S4"}
     crash = (REPO_ROOT / "targets" / "usage" / "failure-crash.js").read_text("utf-8")
     assert 'require("datefmt-demo");' in crash

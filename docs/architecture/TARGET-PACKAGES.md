@@ -112,14 +112,15 @@ Hash recorded in `catalog.lock.json`. Building twice gives the same SHA-256 (T-P
 
 | Package | Versions | Why | Expected behaviour |
 |---|---|---|---|
-| `lodash` | `4.17.20`, `4.17.21` | Very common; 4.17.20 has published advisories fixed in 4.17.21 (verify at prep time) | No dependencies, no install scripts → no findings |
+| `lodash` | `4.17.20`, `4.17.21` | Very common; an update resolves some recorded advisories (other advisories may remain as databases change) | No dependencies, no install scripts → no findings |
 | `minimist` | `1.2.5`, `1.2.8` | Argument parser; 1.2.5 has a published prototype-pollution advisory (verify at prep time) | No dependencies, no install scripts → no findings |
 
 Rules for agents:
 - Vendored with `npm pack <name>@<version> --ignore-scripts --pack-destination targets/vendor`
-  and committed (small, MIT-licensed). Hashes in `catalog.lock.json`.
+  from a temporary preparation directory and committed (small, MIT-licensed). Hashes in
+  `catalog.lock.json`.
 - Before adding a real package, check on the host (metadata only): `npm view <name>@<version>
-  dependencies scripts --json`. It must have **no dependencies** and **no install lifecycle
+  dependencies scripts --json` from the same temporary directory. It must have **no dependencies** and **no install lifecycle
   scripts** (`preinstall`, `install`, `postinstall`). If the check fails, pick another version or
   package and record it in WORKLOG.
 - Do not assert specific advisory IDs or counts anywhere in docs or tests except via the

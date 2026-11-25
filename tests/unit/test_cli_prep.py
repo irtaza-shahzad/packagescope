@@ -21,11 +21,12 @@ def test_prep_targets_only_builds_and_is_idempotent(
     assert (tmp_repo / "targets" / "dist" / "datefmt-demo-1.1.0.tgz").read_bytes() == first
 
 
-def test_prep_without_targets_only_says_rest_is_phase_5(
-    tmp_repo: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    assert main(["--repo-root", str(tmp_repo), "prep"]) == EXIT_OK
-    assert "planned in Phase 5" in capsys.readouterr().err
+def test_prep_can_skip_network_steps(tmp_repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert (
+        main(["--repo-root", str(tmp_repo), "prep", "--skip-vendor", "--skip-advisories"])
+        == EXIT_OK
+    )
+    assert "targets/dist/datefmt-demo-1.1.0.tgz" in capsys.readouterr().out
 
 
 def test_bad_repo_root_is_environment_error(

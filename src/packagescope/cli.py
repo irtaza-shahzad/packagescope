@@ -9,10 +9,13 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from packagescope import __version__, config
+from packagescope.advisory.summary import load_summary
 from packagescope.analysis import compare
 from packagescope.analysis.policy import PolicyError
 from packagescope.catalog import CatalogError, IntegrityError, load_catalog, parse_spec
+from packagescope.prep.advisories import record_all
 from packagescope.prep.build_targets import build_controlled
+from packagescope.prep.vendor import PrepError, vendor_all
 from packagescope.report import console
 from packagescope.sandbox import doctor, runner
 from packagescope.sandbox.docker import DockerClient, DockerError
@@ -194,17 +197,28 @@ def _repo_root(args: argparse.Namespace) -> Path:
 
 def _cmd_prep(args: argparse.Namespace) -> int:
     repo_root = _repo_root(args)
-    built, lock_changed = build_controlled(repo_root, load_catalog(repo_root))
+    cat = load_catalog(repo_root)
+    built, lock_changed = build_controlled(repo_root, cat)
     for tarball in built:
         print(f"built   {tarball.path}  sha256 {tarball.sha256[:16]}")
     state = "updated" if lock_changed else "unchanged"
     print(f"lock    {config.LOCK_FILE.as_posix()} {state}")
     if not args.targets_only:
-        print(
-            "prep: vendoring real packages and recording advisories are not implemented yet "
-            "(planned in Phase 5)",
-            file=sys.stderr,
-        )
+        real = [target for target in cat.targets if target.kind == "real"]
+        if not args.skip_vendor:
+            for tarball in vendor_all(repo_root, real):
+                print(f"vendored {tarball.path}  sha256 {tarball.sha256[:16]}")
+        if not args.skip_advisories:
+            for spec in record_all(repo_root, real, refresh=args.refresh_advisories):
+                print(f"recorded npm audit for {spec}")
+    return EXIT_OK
+
+
+def _cmd_advisory(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    target = load_catalog(repo_root).resolve(args.spec)
+    for line in console.advisory_summary(target.spec, load_summary(repo_root, target)):
+        print(line)
     return EXIT_OK
 
 
@@ -381,6 +395,7 @@ def _cmd_env(args: argparse.Namespace) -> int:
 
 
 HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
+    "advisory": _cmd_advisory,
     "compare": _cmd_compare,
     "doctor": _cmd_doctor,
     "env": _cmd_env,
@@ -397,7 +412,7 @@ def _dispatch(args: argparse.Namespace) -> int:
     except (CatalogError, compare.CompareError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
-    except (config.RepoRootError, IntegrityError, DockerError, PolicyError) as exc:
+    except (config.RepoRootError, IntegrityError, DockerError, PolicyError, PrepError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ENVIRONMENT
 
