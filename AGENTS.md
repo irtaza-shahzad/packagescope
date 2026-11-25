@@ -100,7 +100,8 @@ If you only have budget for a quick task, still read 1, 3 and the relevant spec.
 | Python | 3.13.5 (`python`) | Project requires `>=3.11`; venv at `.venv/` |
 | Node / npm | v22.16.0 / 10.9.2 | Host Node is used **only** for `npm pack` / `npm audit` during prep |
 | Docker | Docker Desktop 29.5.3, WSL2 backend | Must be running for sandbox work |
-| Git | 2.43 | `gh` CLI is **not** installed |
+| Git | 2.43, Git Credential Manager | Remote `origin` = `github.com/irtaza-shahzad/packagescope` |
+| GitHub CLI | `gh` 2.105.0, authenticated | `%LOCALAPPDATA%\Programs\gh\bin` (user PATH); use for PRs |
 | Path | `D:\Projects\Semester-Work\Semester 7\Information Security\Project` | **Contains spaces** |
 
 ## 6. Command cheat sheet (PowerShell)

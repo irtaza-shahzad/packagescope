@@ -5,13 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-25 09:30 (UTC+5) by planning agent |
+| **Last updated** | 2026-11-25 09:50 (UTC+5) by planning agent |
+| **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 0 — Repository bootstrap and tooling** ([spec](phases/PHASE-0-bootstrap.md)) |
 | **Phase state** | Not started |
-| **Current branch** | — (repo not yet on GitHub) |
+| **Current branch / PR** | — (next: `phase/0-bootstrap`, draft PR after first commit) |
 | **Latest tag** | — |
 | **Days left to submission** | 4 (submission Sun 29 Nov) |
-| **Next action** | Owner: create the GitHub repo and push the docs. Agent: start Phase 0 task P0.1 |
+| **Next action** | Owner: merge PR `docs/repo-setup`. Agent: from updated `main`, create `phase/0-bootstrap` and start task P0.1 ([GIT-WORKFLOW](GIT-WORKFLOW.md) §4) |
 
 ## Milestones
 
@@ -64,8 +65,8 @@ Phase 0 — see [`phases/PHASE-0-bootstrap.md`](phases/PHASE-0-bootstrap.md)
 
 | # | Question | Default if no answer | Status |
 |---|---|---|---|
-| D1 | GitHub repo name/visibility | `packagescope`, private until submission | Open |
-| D2 | Workflow: branch per phase + owner merges, or commit directly to `main`? | Branch per phase | Open |
+| D1 | GitHub repo name/visibility | `packagescope`, private until submission | **Decided:** `irtaza-shahzad/packagescope`, private (25 Nov) |
+| D2 | Workflow: branch per phase + owner merges, or commit directly to `main`? | Branch per phase | **Decided:** all changes via PRs; commit after each task's checks; owner merges with merge commits ([GIT-WORKFLOW](GIT-WORKFLOW.md)) (25 Nov) |
 | D3 | License | MIT | Open |
 | D4 | Include an "AI assistance disclosure" section in the docs/report? | Yes (recommended for academic integrity) | Open |
 | D5 | If strace needs `seccomp=unconfined` on Docker Desktop, accept it for the sandbox only? | Ask at the time | Open |

@@ -21,5 +21,5 @@ Likelihood/Impact: L(ow) / M(edium) / H(igh). Agents: when a risk materializes, 
 | R-14 | Large traces slow down bind-mounted I/O on Windows | L | M | Selected syscalls only, `-s 256`; measure in Phase 1 | 1 | Open |
 | R-15 | XSS or Markdown injection in reports from untrusted package output | M | M | Jinja2 autoescape; Markdown code spans with backtick neutralization; tests with `<script>` payloads | 6 | Open |
 | R-16 | Accidental execution of a controlled payload on the host | L | H | Payload guard; never `npm install` targets on host; tarball builder doesn't run scripts; README warnings | 1 | Mitigated by design |
-| R-17 | Project folder is nested inside the parent "Information Security" git repo | H | L | Init a separate repo in `Project/` and add `Project/` to the parent repo's `.gitignore` (owner) | 0 | Open |
+| R-17 | Project folder is nested inside the parent "Information Security" git repo | H | L | Separate repo initialized in `Project/` (remote `irtaza-shahzad/packagescope`). Owner still to add `Project/` to the parent repo's `.gitignore` and untrack it there | 0 | Partly mitigated |
 | R-18 | Evaluator asks to scan an arbitrary package live | M | M | Explain scope (catalog-based, offline, dependency-free); show how to add a catalog entry (USAGE.md); optional rehearsal adding one dependency-free package | 8 | Open |
