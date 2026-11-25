@@ -1,6 +1,8 @@
 # Detection Rules, Completeness and Verdict
 
-Contract for `packagescope.analysis.{policy,rules,delivery,verdict}`. Implemented in Phase 3.
+Contract for `packagescope.analysis.{policy,rules,delivery,verdict}`. Implemented in Phase 3
+(the policy loader and observed-action aggregation already exist since Phase 2, because event
+normalization needs the endpoint labels).
 Rules are intentionally **simple and explainable** (proposal: "a small set of rules for
 sensitive-file access, network attempts and permitted programs").
 
@@ -75,8 +77,8 @@ up to the first 5 events, `process` = process of the first event.
 Details:
 - **PS-R1 failed opens** count because probing for credentials is itself suspicious; the finding
   records `succeeded: true/false` per evidence item.
-- **PS-R2 outcome** per evidence item: `connected` (`= 0`), `in_progress` (`EINPROGRESS`),
-  `failed:<ERRNO>`. The finding summary states attempts and outcomes; it never claims delivery.
+- **PS-R2 outcome** per evidence item: `connected` (`connect` = 0), `sent` (send with an
+  address returned ≥ 0), `in_progress` (`EINPROGRESS`), `failed:<ERRNO>`. The finding summary states attempts and outcomes; it never claims delivery.
 - **PS-R4** is the only rule that asserts delivery. Its finding includes: number of requests,
   methods/paths, body size, and `canary_delivered: true|false` (body contains the run's canary,
   checked after base64 decoding; also check URL-encoded and JSON-escaped forms).

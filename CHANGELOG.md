@@ -34,6 +34,14 @@ All notable changes to this project are documented here. Format:
   implemented, so it reports `INCONCLUSIVE` (exit 3).
 - Real strace fixtures for 1.0.0 and 1.1.0; Docker integration and end-to-end tests
   (`pytest --docker`).
+- strace parser and event model: every scan now writes `events.jsonl` (file, process and
+  network events attributed to the program that caused them, with the evidence line from the
+  raw trace) and `parse_stats.json`; `scan` prints event counts per phase.
+- Default policy file (`src/packagescope/policy/default_policy.toml`) with sensitive-file
+  patterns, program allowlists, endpoint labels and noise prefixes; `--policy` selects another
+  file and the manifest records the policy's path and SHA-256.
+- Observed-action aggregation (deduplicated per phase by signature) as input for rules and
+  version comparison.
 
 ### Security
 - The per-run canary is passed to the sandbox on stdin, so it never appears in any process

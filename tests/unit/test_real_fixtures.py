@@ -87,6 +87,17 @@ def test_malicious_fixture_network_and_exec_events():
     assert "/usr/bin/sh" in execs
 
 
+@pytest.mark.parametrize("version", ["1.0.0", "1.1.0"])
+def test_relative_time_is_monotonic_within_each_phase(version):
+    """T-P2-10 (FR-MON-04)"""
+    events = fixture_events(version)
+    for phase in ("install", "use"):
+        times = [e.t_rel_s for e in events if e.phase == phase]
+        assert times
+        assert times[0] >= 0
+        assert times == sorted(times)
+
+
 def test_observed_actions_on_fixtures():
     """T-P2-10"""
     policy = load_policy()

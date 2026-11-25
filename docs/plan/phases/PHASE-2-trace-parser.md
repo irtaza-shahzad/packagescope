@@ -19,9 +19,9 @@ and §7, ADR-0007, the real fixtures in `tests/fixtures/traces/`.
 
 ## Tasks
 
-- [ ] **P2.1 Models** in `models.py`: `SyscallRecord`, `ProcessInfo`, `Event`, `ParseStats`
+- [x] **P2.1 Models** in `models.py`: `SyscallRecord`, `ProcessInfo`, `Event`, `ParseStats`
   (dataclasses with `to_dict`/`from_dict`).
-- [ ] **P2.2 Line parser** `trace/parser.py`. Line shape with `-f -ttt -yy`:
+- [x] **P2.2 Line parser** `trace/parser.py`. Line shape with `-f -ttt -yy`:
   `<pid> <epoch> <syscall>(<args>) = <ret>[<annotation>] [<ERRNO> (<text>)]`. Handle:
   - normal complete lines;
   - `<pid> <ts> <syscall>(<partial args> <unfinished ...>` + later `<pid> <ts> <... <syscall> resumed><rest>) = <ret>` → merge into one record (evidence = start line);
@@ -31,27 +31,28 @@ and §7, ADR-0007, the real fixtures in `tests/fixtures/traces/`.
   - `-yy` fd annotations like `3</path>` and `5<TCP:[1.2.3.4:5->6.7.8.9:10]>`;
   - lines without pid prefix (first exec, if strace omits it) — treat as the root pid;
   - truncated/garbled last line → counted as `unparsed`, never raises.
-- [ ] **P2.3 Argument decoding** for the traced syscalls only: `execve`/`execveat` (path, argv
+- [x] **P2.3 Argument decoding** for the traced syscalls only: `execve`/`execveat` (path, argv
   array), `open`/`openat`/`openat2`/`creat` (path, flags), `connect`/`sendto`/`sendmsg` (sockaddr:
   `AF_INET` `sin_port=htons(N), sin_addr=inet_addr("x")`; `AF_INET6` `sin6_port`, `inet_pton(AF_INET6, "x", ...)`;
   `AF_UNIX`, `AF_NETLINK` recognised but non-network), `clone`/`clone3` (flags incl.
   `CLONE_THREAD`; child pid = return value), `fork`/`vfork`.
-- [ ] **P2.4 Process tree** `trace/process_tree.py`: root = first pid; on clone/fork return value
+- [x] **P2.4 Process tree** `trace/process_tree.py`: root = first pid; on clone/fork return value
   create child (inherit exe/argv; `tgid` = parent tgid if `CLONE_THREAD` else child pid); on
-  successful execve update exe/argv of that pid; a cwd is not tracked (relative `openat`
-  paths: resolve against `/sandbox/project` if `AT_FDCWD` and the path is relative, mark
-  `details.relative=true`).
-- [ ] **P2.5 Event builder** `trace/events.py`: classify (DATA-CONTRACTS §3 tables), set
+  successful execve update exe/argv of that pid; a cwd is not tracked by the tree (relative
+  paths are joined to the directory `-yy` prints for the dirfd, e.g.
+  `AT_FDCWD</sandbox/project/node_modules/x>`; without that annotation they stay as-is; both
+  cases mark `details.relative=true`).
+- [x] **P2.5 Event builder** `trace/events.py`: classify (DATA-CONTRACTS §3 tables), set
   `success`/`retval`/`errno`, `t_rel_s` from the phase start (`phases.log` `*_start`; fallback =
   first trace timestamp), ids `<phase>-<6-digit seq>`.
-- [ ] **P2.6 Normalizer** `trace/normalize.py`: endpoint labels (policy + collector IP from
+- [x] **P2.6 Normalizer** `trace/normalize.py`: endpoint labels (policy + collector IP from
   manifest), IPv6 formatting, path normalization (collapse `//`, strip run-specific tokens such
   as the run_id), signature builder `<category>:<action>:<target>`.
-- [ ] **P2.7 Observed-action aggregation** `analysis/observed.py` (DETECTION-RULES §7), with the
+- [x] **P2.7 Observed-action aggregation** `analysis/observed.py` (DETECTION-RULES §7), with the
   noise filter (Should; if cut, include only exec/network/sensitive).
-- [ ] **P2.8 Pipeline hook**: after a run, the runner writes `events.jsonl` and parse stats;
+- [x] **P2.8 Pipeline hook**: after a run, the runner writes `events.jsonl` and parse stats;
   `scan` prints counts (events per category per phase).
-- [ ] **P2.9** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P2.9** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 

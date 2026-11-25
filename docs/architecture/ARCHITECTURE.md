@@ -131,6 +131,7 @@ runs/<run_id>/
     collector/collector.jsonl
   manifest.json
   events.jsonl
+  parse_stats.json
   report.json  report.md  report.html
 ```
 

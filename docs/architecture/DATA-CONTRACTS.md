@@ -85,8 +85,9 @@ Scans refuse to run (exit 4) if the tarball's SHA-256 differs from the lock file
 }
 ```
 The canary is fake and per run; recording it is intentional (it proves delivery).
-`usage_script` is `null` when the package has no usage script; `policy` is `null` until Phase 3
-adds policy loading. `collector_ready: false` means the collector never reported READY (R-12);
+`usage_script` is `null` when the package has no usage script. `policy` is the policy file used
+for normalization and rules (path relative to the repository root when it lies inside it, else
+absolute) and its SHA-256; it has been filled since Phase 2. `collector_ready: false` means the collector never reported READY (R-12);
 analysis must then treat delivery evidence as unavailable. `sandbox_exit_code` is the `docker run`
 exit code (`null` if the watchdog fired); `sandbox_s` is the wall-clock time of the sandbox
 container. The runner also writes `sandbox.log` (docker run stdout/stderr) next to the manifest.
@@ -122,11 +123,27 @@ container. The runner also writes `sandbox.log` (docker run stdout/stderr) next 
 |---|---|
 | `category` | `file`, `process`, `network` |
 | `action` | file: `read` (no write flags), `write` (`O_WRONLY`/`O_RDWR`/`O_APPEND`/`O_TRUNC`), `create` (`O_CREAT` or `creat`); process: `exec`; network: `connect`, `send` |
-| `target` | file: absolute path (relative paths resolved against cwd when known, else kept as-is with `details.relative=true`); process: exe path; network: normalized endpoint `label:port` or `ip:port` (IPv6 as `[addr]:port`) |
-| `details` | file: `flags`; process: `argv`, `envp_count`; network: `family`, `address`, `port`, `protocol` (`tcp`/`udp`/`unknown` from `-yy`), `outcome` (`connected`/`in_progress`/`failed:<ERRNO>`) |
+| `target` | file: absolute, normalized path (`//` collapsed, `.`/`..` resolved lexically, run_id and canary replaced by `<run>`); a relative path is joined to the directory strace printed for the dirfd (`-yy` shows `AT_FDCWD</cwd>`), else kept as-is; process: exe path as passed to `execve`; network: normalized endpoint `label:port` or `ip:port` (IPv6 as `[addr]:port`, IPv4-mapped IPv6 shown as IPv4) |
+| `details` | file: `flags`, plus `relative: true`, `requested` (path as passed) and `cwd` (when known) for relative paths; process: `argv`, `envp_count`; network: `family`, `address`, `port`, `protocol` (`tcp`/`udp`/`unknown` from `-yy`), `outcome` (`connected`/`sent` for a successful `connect`/send, `in_progress`, `failed:<ERRNO>`) |
+| `process` | The program the pid was running **before** the call, so an `exec` event names the program that launched the new one (e.g. `/usr/bin/uname` exec'd by `node lib/setup.js`). `exe: null` before the trace root's first exec |
+| `success` / `retval` / `errno` | `success` = return value ≥ 0. `retval` is the raw strace value (`"-1"`, `"17"`, `"?"`), or `null` if the call never returned in the trace (process killed or trace cut) |
 | `evidence.raw` | For resumed calls: start line + `" ... "` + resumed line; `evidence.line` = start line |
 
 Syscalls that are not events (`clone*`, `fork`, `vfork`, signals, exits) feed only the process tree.
+`connect`/`sendto`/`sendmsg` are events only when they carry an `AF_INET`/`AF_INET6` address (a
+`sendto` on an already-connected socket has `NULL` and is covered by its `connect`).
+
+### 3a. Parse statistics — `runs/<run_id>/parse_stats.json`
+
+```json
+{"schema_version": "1.0",
+ "phases": {"install": {"lines": 2086, "parsed": 2058, "ignored": 28, "unparsed": 0,
+                        "unparsed_ratio": 0.0, "unparsed_samples": []}}}
+```
+One entry per phase that left a trace. `lines` counts non-empty lines; `ignored` = signal and
+exit lines; `unparsed` includes truncated/garbled lines and `<... resumed>` lines without a
+matching start; `unparsed_samples` holds up to 5 `"<line>: <text>"` strings. The scan report embeds
+the same object as `phases[].parse`.
 
 ## 4. Observed action
 
