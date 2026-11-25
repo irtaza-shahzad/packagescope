@@ -5,6 +5,7 @@ import pytest
 from packagescope.catalog import load_catalog
 from packagescope.prep.build_targets import build_controlled
 from packagescope.sandbox import runner
+from packagescope.trace.events import read_events
 from tests.support import REPO_ROOT, collector_records, find_opens, inet_connects
 
 pytestmark = pytest.mark.docker
@@ -48,6 +49,26 @@ def test_payload_delivers_canary_to_collector(runs: dict[str, runner.RunResult])
     assert payload.manifest["canary"] in records[0]["body"]
     assert collector_records(runs["1.0.0"].run_dir) == []
     assert payload.manifest["network"]["collector_ready"] is True
+
+
+def test_events_jsonl_carries_attributed_credentials_event(
+    runs: dict[str, runner.RunResult],
+) -> None:
+    """Phase 2 exit gate 2."""
+    payload_events = read_events(runs["1.1.0"].run_dir / "events.jsonl")
+    hits = [e for e in payload_events if e.signature == f"file:read:{CREDENTIALS}"]
+    assert len(hits) == 1
+    assert hits[0].process.argv == ["node", "lib/setup.js"]
+    assert hits[0].evidence.file == "raw/install.trace"
+    network = {e.target for e in payload_events if e.category == "network"}
+    assert {"collector:8080", "203.0.113.10:80"} <= network
+    benign_events = read_events(runs["1.0.0"].run_dir / "events.jsonl")
+    assert not any(e.target == CREDENTIALS for e in benign_events)
+    assert not any(e.category == "network" for e in benign_events)
+    for result in runs.values():
+        assert result.analysis is not None
+        for stats in result.analysis.stats.values():
+            assert stats.unparsed_ratio < 0.01
 
 
 def test_use_phase_completes_with_correct_output(runs: dict[str, runner.RunResult]) -> None:
