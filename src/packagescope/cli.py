@@ -11,7 +11,8 @@ from pathlib import Path
 from packagescope import __version__, config
 from packagescope.catalog import CatalogError, IntegrityError, load_catalog
 from packagescope.prep.build_targets import build_controlled
-from packagescope.sandbox.docker import DockerError
+from packagescope.sandbox import doctor
+from packagescope.sandbox.docker import DockerClient, DockerError
 
 EXIT_OK = 0
 EXIT_REVIEW_REQUIRED = 1
@@ -204,7 +205,63 @@ def _cmd_prep(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    try:
+        repo_root: Path | None = _repo_root(args)
+    except config.RepoRootError:
+        repo_root = None
+    checks = doctor.run_checks(DockerClient(), repo_root)
+    for check in checks:
+        print(check.line())
+    return doctor.exit_code(checks)
+
+
+def _ensure_network(client: DockerClient) -> str:
+    network = client.network_inspect(config.SANDBOX_NETWORK)
+    if network is None:
+        client.network_create_internal(config.SANDBOX_NETWORK)
+        return "created"
+    if network.get("Internal") is not True:
+        raise DockerError(
+            f"network {config.SANDBOX_NETWORK} exists but is not internal -> run "
+            "'packagescope env down' then 'packagescope env up'"
+        )
+    return "already present"
+
+
+def _cmd_env(args: argparse.Namespace) -> int:
+    client = DockerClient()
+    action = args.env_action
+    if action == "build":
+        context = _repo_root(args) / config.SANDBOX_CONTEXT
+        client.build(context, config.SANDBOX_IMAGE, no_cache=args.no_cache, stream=True)
+        print(f"image   {config.SANDBOX_IMAGE} {client.image_id(config.SANDBOX_IMAGE)}")
+    elif action == "up":
+        state = _ensure_network(client)
+        print(f"network {config.SANDBOX_NETWORK} (internal) {state}")
+    elif action == "down":
+        containers = client.list_containers(config.CONTAINER_PREFIX)
+        for name in containers:
+            client.rm_force(name)
+        client.network_remove(config.SANDBOX_NETWORK)
+        print(f"removed {len(containers)} container(s) and network {config.SANDBOX_NETWORK}")
+    elif action == "status":
+        image_id = client.image_id(config.SANDBOX_IMAGE)
+        network = client.network_inspect(config.SANDBOX_NETWORK)
+        if network is None:
+            network_state = "missing"
+        else:
+            network_state = "internal" if network.get("Internal") else "NOT internal"
+        containers = client.list_containers(config.CONTAINER_PREFIX)
+        print(f"image      {config.SANDBOX_IMAGE} {image_id or 'missing'}")
+        print(f"network    {config.SANDBOX_NETWORK} {network_state}")
+        print(f"containers {', '.join(containers) if containers else 'none'}")
+    return EXIT_OK
+
+
 HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
+    "doctor": _cmd_doctor,
+    "env": _cmd_env,
     "prep": _cmd_prep,
 }
 
