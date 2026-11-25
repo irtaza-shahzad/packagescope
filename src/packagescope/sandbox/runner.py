@@ -15,8 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from packagescope import __version__, catalog, config
+from packagescope.analysis.assess import Assessment, assess_run
 from packagescope.analysis.policy import load_policy
 from packagescope.catalog import Target
+from packagescope.report import builder
 from packagescope.sandbox.docker import DockerClient, DockerError, DockerTimeoutError
 from packagescope.trace import events as trace_events
 
@@ -143,6 +145,8 @@ class RunResult:
     run_dir: Path
     manifest: dict[str, Any]
     analysis: trace_events.TraceAnalysis | None = None
+    assessment: Assessment | None = None
+    report: dict[str, Any] | None = None
 
 
 def utc_now() -> datetime:
@@ -280,6 +284,7 @@ def run_scan(
     """Run the requested phases of `target` in a fresh sandbox, then write `manifest.json`,
     `events.jsonl` and `parse_stats.json`."""
     client = client or DockerClient()
+    t_total = time.monotonic()
     policy = load_policy(options.policy_path)
     sha256 = catalog.verify_tarball(repo_root, target)
     image_id = client.image_id(config.SANDBOX_IMAGE)
@@ -390,11 +395,25 @@ def run_scan(
         encoding="utf-8",
         newline="\n",
     )
+    t_analysis = time.monotonic()
     analysis = trace_events.analyze_run(
         run_dir, manifest, policy.endpoint_labels, phases=options.phases
     )
     trace_events.write_analysis(run_dir, analysis)
-    return RunResult(run_id, run_dir, manifest, analysis)
+    assessment = assess_run(run_dir, manifest, analysis, policy)
+    durations = {p.phase: p.duration_s for p in assessment.phases}
+    timing: dict[str, float | None] = {
+        "sandbox_s": sandbox_s,
+        "install_s": durations.get("install"),
+        "use_s": durations.get("use"),
+        "analysis_s": round(time.monotonic() - t_analysis, 3),
+        "total_s": round(time.monotonic() - t_total, 3),
+    }
+    report = builder.build_scan_report(
+        manifest, assessment, registry=target.registry, timing=timing
+    )
+    builder.write_report(run_dir, report)
+    return RunResult(run_id, run_dir, manifest, analysis, assessment, report)
 
 
 def phase_exit_code(run_dir: Path, phase: str) -> int | None:

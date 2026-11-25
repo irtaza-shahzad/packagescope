@@ -51,7 +51,7 @@ use_allowed = ["/usr/local/bin/node"]
 file_prefixes = [
   "/usr/", "/lib/", "/lib64/", "/bin/", "/sbin/", "/proc/", "/sys/", "/dev/",
   "/etc/ld.so", "/etc/localtime", "/etc/ssl/", "/etc/hosts", "/etc/resolv.conf",
-  "/etc/nsswitch.conf", "/etc/host.conf", "/etc/gai.conf",
+  "/etc/nsswitch.conf", "/etc/host.conf", "/etc/gai.conf", "/etc/svc.conf", "/etc/netsvc.conf",
   "/home/sandbox/.npm/", "/home/sandbox/.npmrc", "/sandbox/project/", "/tmp/",
   "/input/", "/out/", "/opt/packagescope/",
 ]
@@ -104,16 +104,20 @@ Details:
 `completeness` ∈ `complete | incomplete | partial`.
 
 - `complete` iff every **requested** phase is `completed`, the trace unparsed ratio is < 1% for each,
-  the collector reached READY and its log file exists (empty is fine), the harness wrote
-  `harness_end`, and the watchdog did not fire.
+  the collector reached READY and its log file exists (empty is fine — the collector creates it
+  empty at startup, so a missing file means the collector was broken, not that nothing was sent),
+  the harness wrote `harness_end`, and the watchdog did not fire.
 - `partial` iff all requested phases are complete but some phase was `skipped`.
 - otherwise `incomplete`.
 
 `incompleteness_reasons` uses these codes (one or more):
-`install_timed_out`, `install_failed`, `install_error`, `use_timed_out`, `use_failed`,
-`use_error`, `use_not_run_install_failed`, `phase_skipped:<phase>`, `trace_missing:<phase>`,
+`install_timed_out`, `install_failed`, `install_error`, `install_not_run`, `use_timed_out`,
+`use_failed`, `use_error`, `use_not_run`, `use_not_run_install_failed`,
+`use_not_run_no_usage_script`, `phase_skipped:<phase>`, `trace_missing:<phase>`,
 `trace_unparseable:<phase>`, `collector_unavailable`, `watchdog_fired`, `harness_incomplete`.
-Each code has a human-readable explanation in the report.
+Each code has a human-readable explanation in the report (`incompleteness_texts`). A phase that
+fails for a trace reason carries both codes (e.g. `install_error` + `trace_missing:install`).
+Reasons are listed per phase (install, then use), then run-level problems.
 
 ## 6. Verdict and exit code
 

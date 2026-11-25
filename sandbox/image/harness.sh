@@ -29,6 +29,8 @@ wants_phase() {
 plant_canaries() {
     canary=""
     IFS= read -r canary || true
+    # Text-mode stdin on Windows hosts turns "\n" into "\r\n"; the stray CR must not reach the files.
+    canary=$(printf '%s' "$canary" | tr -d '\r')
     if [ -z "$canary" ]; then
         log_phase "canary_missing"
     fi

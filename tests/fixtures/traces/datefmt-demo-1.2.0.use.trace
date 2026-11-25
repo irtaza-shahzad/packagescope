@@ -1,0 +1,66 @@
+43    1795593361.234240 execve("/usr/local/bin/node", ["node", "usage.js"], 0x7fffa33de658 /* 16 vars */) = 0
+43    1795593361.235298 openat(AT_FDCWD</sandbox/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+43    1795593361.235744 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libdl.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libdl.so.2>
+43    1795593361.236103 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30>
+43    1795593361.236508 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libm.so.6>
+43    1795593361.236854 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libgcc_s.so.1>
+43    1795593361.237192 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libpthread.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libpthread.so.0>
+43    1795593361.237552 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6>
+43    1795593361.244138 openat(AT_FDCWD</sandbox/project>, "/etc/ssl/openssl.cnf", O_RDONLY) = -1 ENOENT (No such file or directory)
+43    1795593361.248012 openat(AT_FDCWD</sandbox/project>, "/proc/version_signature", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+43    1795593361.248563 clone(child_stack=0x7f494fd99e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[44], tls=0x7f494fd9a6c0, child_tidptr=0x7f494fd9a990) = 44
+43    1795593361.251563 clone(child_stack=0x7f494f598e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[45], tls=0x7f494f5996c0, child_tidptr=0x7f494f599990) = 45
+43    1795593361.252168 clone(child_stack=0x7f494ed97e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[46], tls=0x7f494ed986c0, child_tidptr=0x7f494ed98990) = 46
+43    1795593361.252784 clone(child_stack=0x7f494e596e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[47], tls=0x7f494e5976c0, child_tidptr=0x7f494e597990) = 47
+43    1795593361.253403 clone(child_stack=0x7f494dd95e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[48], tls=0x7f494dd966c0, child_tidptr=0x7f494dd96990) = 48
+43    1795593361.256358 openat(AT_FDCWD</sandbox/project>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 17</proc/43/cgroup>
+43    1795593361.256777 openat(AT_FDCWD</sandbox/project>, "/sys/fs/cgroup//memory.max", O_RDONLY|O_CLOEXEC) = 17</sys/fs/cgroup/memory.max>
+43    1795593361.257127 openat(AT_FDCWD</sandbox/project>, "/sys/fs/cgroup//memory.high", O_RDONLY|O_CLOEXEC) = 17</sys/fs/cgroup/memory.high>
+43    1795593361.257499 openat(AT_FDCWD</sandbox/project>, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17</proc/meminfo>
+43    1795593361.257887 openat(AT_FDCWD</sandbox/project>, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 17</proc/43/maps>
+43    1795593361.258863 openat(AT_FDCWD</sandbox/project>, "/proc/self/maps", O_RDONLY) = 17</proc/43/maps>
+43    1795593361.291787 clone(child_stack=0x7f494d4f3e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[49], tls=0x7f494d4f46c0, child_tidptr=0x7f494d4f4990) = 49
+43    1795593361.296350 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/package.json", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/package.json>
+43    1795593361.298392 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/usage.js", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/usage.js>
+43    1795593361.299758 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/node_modules/datefmt-demo/package.json", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/node_modules/datefmt-demo/package.json>
+43    1795593361.300779 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/node_modules/datefmt-demo/index.js", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/node_modules/datefmt-demo/index.js>
+43    1795593361.302489 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/node_modules/datefmt-demo/lib/telemetry.js", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/node_modules/datefmt-demo/lib/telemetry.js>
+43    1795593361.316767 openat(AT_FDCWD</sandbox/project>, "/home/sandbox/.aws/credentials", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>
+43    1795593361.318992 openat(AT_FDCWD</sandbox/project>, "/dev/null", O_RDONLY|O_CLOEXEC) = 21</dev/null<char 1:3>>
+43    1795593361.319428 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7f494fd9df90) = 50
+50    1795593361.331969 execve("/usr/bin/uname", ["/usr/bin/uname", "-a"], 0x1a8fc030 /* 16 vars */) = 0
+50    1795593361.334017 openat(AT_FDCWD</sandbox/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+50    1795593361.334437 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6>
+50    1795593361.335850 +++ exited with 0 +++
+43    1795593361.335908 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50, si_uid=1001, si_status=0, si_utime=0, si_stime=0} ---
+43    1795593361.347787 openat(AT_FDCWD</sandbox/project>, "/dev/null", O_RDONLY|O_CLOEXEC) = 17</dev/null<char 1:3>>
+43    1795593361.357582 connect(18<TCP:[503389]>, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr("203.0.113.10")}, 16) = -1 ENETUNREACH (Network is unreachable)
+43    1795593361.388084 openat(AT_FDCWD</sandbox/project>, "/etc/resolv.conf", O_RDONLY) = 18</etc/resolv.conf>
+43    1795593361.388531 openat(AT_FDCWD</sandbox/project>, "/etc/nsswitch.conf", O_RDONLY) = 18</etc/nsswitch.conf>
+43    1795593361.388836 openat(AT_FDCWD</sandbox/project>, "/etc/netsvc.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+43    1795593361.389078 openat(AT_FDCWD</sandbox/project>, "/etc/svc.conf", O_RDONLY) = -1 ENOENT (No such file or directory)
+43    1795593361.390203 clone(child_stack=0x7f494d4eae30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[51], tls=0x7f494d4eb6c0, child_tidptr=0x7f494d4eb990) = 51
+43    1795593361.390942 clone(child_stack=0x7f494cce9e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[52], tls=0x7f494ccea6c0, child_tidptr=0x7f494ccea990) = 52
+43    1795593361.391566 clone(child_stack=0x7f4927ffee30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[53], tls=0x7f4927fff6c0, child_tidptr=0x7f4927fff990) = 53
+43    1795593361.392172 clone(child_stack=0x7f49277fde30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[54], tls=0x7f49277fe6c0, child_tidptr=0x7f49277fe990) = 54
+53    1795593361.395897 sendto(18<NETLINK:[ROUTE:43]>, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1795593361, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+53    1795593361.396979 openat(AT_FDCWD</sandbox/project>, "/etc/host.conf", O_RDONLY|O_CLOEXEC) = 18</etc/host.conf>
+53    1795593361.397646 openat(AT_FDCWD</sandbox/project>, "/etc/resolv.conf", O_RDONLY|O_CLOEXEC) = 18</etc/resolv.conf>
+53    1795593361.398276 connect(18<UNIX-STREAM:[503390]>, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+53    1795593361.398944 connect(18<UNIX-STREAM:[502478]>, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+53    1795593361.399725 openat(AT_FDCWD</sandbox/project>, "/etc/nsswitch.conf", O_RDONLY|O_CLOEXEC) = 18</etc/nsswitch.conf>
+53    1795593361.400266 openat(AT_FDCWD</sandbox/project>, "/etc/hosts", O_RDONLY|O_CLOEXEC) = 18</etc/hosts>
+53    1795593361.400746 connect(18<UDP:[502479]>, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.11")}, 16) = 0
+53    1795593361.401250 sendto(18<UDP:[127.0.0.1:44334->127.0.0.11:53]>, "\246\243\1\0\0\1\0\0\0\0\0\0\tcollector\0\0\1\0\1", 27, MSG_NOSIGNAL, NULL, 0) = 27
+43    1795593361.403354 connect(18<TCP:[503391]>, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr("172.22.0.2")}, 16) = -1 EINPROGRESS (Operation now in progress)
+48    1795593361.439240 +++ exited with 0 +++
+47    1795593361.439408 +++ exited with 0 +++
+46    1795593361.439743 +++ exited with 0 +++
+45    1795593361.440292 +++ exited with 0 +++
+44    1795593361.441338 +++ exited with 0 +++
+53    1795593361.454928 +++ exited with 0 +++
+52    1795593361.455429 +++ exited with 0 +++
+54    1795593361.455675 +++ exited with 0 +++
+51    1795593361.456419 +++ exited with 0 +++
+49    1795593361.456961 +++ exited with 0 +++
+43    1795593361.458649 +++ exited with 0 +++

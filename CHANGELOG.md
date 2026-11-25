@@ -42,6 +42,32 @@ All notable changes to this project are documented here. Format:
   file and the manifest records the policy's path and SHA-256.
 - Observed-action aggregation (deduplicated per phase by signature) as input for rules and
   version comparison.
+- Security rules PS-R1 (sensitive file access), PS-R2 (network attempt), PS-R3 (unexpected
+  program), PS-R4 (confirmed delivery to the local collector, with canary detection in raw,
+  URL-encoded and JSON-escaped bodies) and PS-R5 (sensitive read followed by network activity
+  in the same process), with deduplicated findings that cite trace and collector log lines.
+- Phase status, completeness and verdict: `scan` now ends with `REVIEW_REQUIRED` (exit 1),
+  `NO_VIOLATIONS_OBSERVED` (exit 0, only for a complete test) or `INCONCLUSIVE` (exit 3) and
+  lists the reasons for any incomplete test.
+- `report.json` per run (verdict, findings with evidence, observed actions, network attempts
+  versus deliveries, coverage, timing, disclaimer; advisories shown as unavailable until
+  Phase 5).
+- New console summary for `scan`; `--runs N` prints a consistency line; `-q` prints one line
+  per run.
+- `packagescope list` shows every catalog version with scenario, tarball and advisory status.
+- Controlled versions `datefmt-demo` 1.2.0 (use-time payload) and 1.3.0 (hangs when used),
+  and the `failure-crash.js` usage script for failure injection.
+
+### Changed
+- `scan` exit codes now follow the verdict instead of always returning 3.
+- The collector creates its log file empty at startup, so "no requests" and "collector
+  broken" can be told apart (rebuild the image with `packagescope env build`).
+- Noise list: `/etc/svc.conf` and `/etc/netsvc.conf` (resolver configuration probed by Node)
+  are no longer listed as notable observed actions.
+
+### Fixed
+- The canary written to the fake credential files no longer carries a trailing carriage return
+  when PackageScope runs on Windows.
 
 ### Security
 - The per-run canary is passed to the sandbox on stdin, so it never appears in any process

@@ -19,6 +19,18 @@
           "tarball": "targets/dist/datefmt-demo-1.1.0.tgz",
           "scenario": "S2",
           "notes": "Install-time payload (postinstall)"
+        },
+        "1.2.0": {
+          "source": "targets/controlled/datefmt-demo/1.2.0",
+          "tarball": "targets/dist/datefmt-demo-1.2.0.tgz",
+          "scenario": "S3",
+          "notes": "Use-time payload (on first format() call)"
+        },
+        "1.3.0": {
+          "source": "targets/controlled/datefmt-demo/1.3.0",
+          "tarball": "targets/dist/datefmt-demo-1.3.0.tgz",
+          "scenario": "S4",
+          "notes": "Hangs when used -> incomplete run"
         }
       }
     }

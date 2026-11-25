@@ -174,6 +174,68 @@ class Event:
 
 
 @dataclass
+class Finding:
+    """A rule violation deduplicated by (rule_id, phase, target) (DATA-CONTRACTS §5)."""
+
+    id: str
+    rule_id: str
+    rule_name: str
+    severity: str
+    phase: str
+    title: str
+    description: str
+    target: str
+    process: ProcessInfo | None
+    first_t_rel_s: float
+    count: int
+    event_ids: list[str]
+    evidence: list[dict[str, Any]]
+    extra: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def key(self) -> tuple[str, str, str]:
+        return (self.rule_id, self.phase, self.target)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "count": self.count,
+            "description": self.description,
+            "event_ids": list(self.event_ids),
+            "evidence": [dict(item) for item in self.evidence],
+            "extra": dict(self.extra),
+            "first_t_rel_s": self.first_t_rel_s,
+            "id": self.id,
+            "phase": self.phase,
+            "process": self.process.to_dict() if self.process is not None else None,
+            "rule_id": self.rule_id,
+            "rule_name": self.rule_name,
+            "severity": self.severity,
+            "target": self.target,
+            "title": self.title,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Finding:
+        process = data.get("process")
+        return cls(
+            id=str(data["id"]),
+            rule_id=str(data["rule_id"]),
+            rule_name=str(data["rule_name"]),
+            severity=str(data["severity"]),
+            phase=str(data["phase"]),
+            title=str(data["title"]),
+            description=str(data["description"]),
+            target=str(data["target"]),
+            process=ProcessInfo.from_dict(process) if process else None,
+            first_t_rel_s=float(data["first_t_rel_s"]),
+            count=int(data["count"]),
+            event_ids=list(data.get("event_ids") or []),
+            evidence=[dict(item) for item in data.get("evidence") or []],
+            extra=dict(data.get("extra") or {}),
+        )
+
+
+@dataclass
 class ParseStats:
     """Per-trace parse accounting. ``unparsed_ratio`` >= 1% makes a phase ``error``."""
 

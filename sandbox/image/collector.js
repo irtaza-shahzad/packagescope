@@ -43,6 +43,9 @@ const server = http.createServer((req, res) => {
 process.on("SIGTERM", () => process.exit(0));
 process.on("SIGINT", () => process.exit(0));
 
+// An empty log (rather than a missing one) is how analysis tells "no requests" from "collector broken".
+fs.closeSync(fs.openSync(OUT_FILE, "a"));
+
 server.listen(PORT, "0.0.0.0", () => {
   console.log("READY");
 });

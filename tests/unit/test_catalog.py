@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from packagescope import catalog, config
+from packagescope import catalog, cli, config
 from packagescope.catalog import CatalogError, IntegrityError
 from packagescope.prep.build_targets import build_controlled
 
@@ -16,6 +16,24 @@ from packagescope.prep.build_targets import build_controlled
 def test_invalid_specs_are_rejected(spec: str) -> None:
     with pytest.raises(CatalogError, match="expected name@MAJOR.MINOR.PATCH"):
         catalog.parse_spec(spec)
+
+
+@pytest.mark.parametrize(
+    "spec", ["../x@1.0.0", "x@1.0", "X@1.0.0", "datefmt-demo@9.9.9", "a@1.0.0;rm"]
+)
+def test_scan_rejects_bad_specs_with_usage_exit(spec: str, tmp_repo: Path, capsys) -> None:
+    """T-P3-17: rejected before any Docker call."""
+    code = cli.main(["--repo-root", str(tmp_repo), "scan", spec])
+    assert code == cli.EXIT_USAGE
+    err = capsys.readouterr().err
+    assert f"invalid package spec '{spec}'" in err
+    assert "packagescope list" in err
+
+
+@pytest.mark.parametrize("spec", ["datefmt-demo@1.0.0", "datefmt-demo@1.3.0"])
+def test_valid_specs_resolve(spec: str, tmp_repo: Path) -> None:
+    """T-P3-17"""
+    assert catalog.load_catalog(tmp_repo).resolve(spec).spec == spec
 
 
 def test_resolve_known_and_unknown(tmp_repo: Path) -> None:

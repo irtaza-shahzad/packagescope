@@ -94,8 +94,8 @@ Rules:
 POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures, not abort).
 
 1. `ulimit -f 409600`.
-2. Read the canary from the first line of stdin (log `canary_missing` to `phases.log` if empty)
-   and plant it:
+2. Read the canary from the first line of stdin, strip any `\r` (Windows text-mode pipes send
+   `\r\n`), log `canary_missing` to `phases.log` if empty, and plant it:
    - `$HOME/.aws/credentials`:
      ```
      [default]
@@ -169,6 +169,8 @@ Notes:
   {"ts": 1764061234.512, "method": "POST", "path": "/collect", "remote": "172.19.0.3",
    "headers": {"content-type": "application/json"}, "body_b64": "eyJ...", "body_len": 87, "truncated": false}
   ```
+- Creates `/out/collector.jsonl` empty before listening, so analysis can tell "no requests"
+  (empty file) from "collector broken" (no file → `collector_unavailable`).
 - Prints `READY` to stdout once listening. The runner polls `docker logs` for `READY` (max 10 s).
 - Exits 0 on SIGTERM (Node as PID 1 has no default handler, so `docker stop` would otherwise wait
   for the grace period). Output path can be overridden with `PS_COLLECTOR_OUT` (tests only).

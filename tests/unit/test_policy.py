@@ -6,7 +6,10 @@ import hashlib
 
 import pytest
 
+from packagescope.analysis.delivery import DeliveryResult
 from packagescope.analysis.policy import DEFAULT_POLICY_PATH, PolicyError, load_policy
+from packagescope.analysis.rules import evaluate
+from packagescope.models import Event, Evidence, ProcessInfo
 
 
 def test_default_policy_loads_with_hash_and_labels():
@@ -25,6 +28,60 @@ def test_sensitive_patterns_match_across_slashes_and_take_precedence():
     assert not policy.is_sensitive("/home/sandbox/.awsome")
     assert policy.is_noise("/usr/lib/x.so")
     assert not policy.is_noise("/etc/passwd")
+
+
+def test_hash_is_stable_and_custom_policy_is_honoured(tmp_path):
+    """T-P3-06"""
+    assert load_policy().sha256 == load_policy().sha256
+    custom = tmp_path / "custom.toml"
+    custom.write_text(
+        DEFAULT_POLICY_PATH.read_text(encoding="utf-8").replace(
+            'use_allowed = ["/usr/local/bin/node"]',
+            'use_allowed = ["/usr/local/bin/node", "/usr/bin/uname"]',
+        ),
+        encoding="utf-8",
+    )
+    policy = load_policy(custom)
+    assert policy.sha256 != load_policy().sha256
+    assert "/usr/bin/uname" in policy.allowed_programs("use")
+    assert "/usr/bin/uname" not in policy.allowed_programs("install")
+
+
+def test_custom_sensitive_pattern_changes_rule_results(tmp_path):
+    """T-P3-06: a custom policy drives PS-R1, and sensitive beats noise."""
+    custom = tmp_path / "custom.toml"
+    custom.write_text(
+        DEFAULT_POLICY_PATH.read_text(encoding="utf-8").replace(
+            '"/etc/shadow",', '"/etc/shadow",\n  "/tmp/secret-*",'
+        ),
+        encoding="utf-8",
+    )
+    policy = load_policy(custom)
+    assert policy.is_noise("/tmp/secret-token")
+    assert policy.is_sensitive("/tmp/secret-token")
+    assert not load_policy().is_sensitive("/tmp/secret-token")
+    event = Event(
+        id="install-000001",
+        phase="install",
+        category="file",
+        action="read",
+        syscall="openat",
+        ts=1.0,
+        t_rel_s=0.5,
+        pid=30,
+        tgid=30,
+        process=ProcessInfo(30, "/usr/local/bin/node", ["node", "x.js"]),
+        target="/tmp/secret-token",
+        signature="file:read:/tmp/secret-token",
+        success=True,
+        retval="5",
+        errno=None,
+        details={},
+        evidence=Evidence("raw/install.trace", 1, "raw"),
+    )
+    delivery = DeliveryResult(available=True)
+    assert [f.rule_id for f in evaluate([event], policy, delivery, {}).findings] == ["PS-R1"]
+    assert evaluate([event], load_policy(), delivery, {}).findings == []
 
 
 def test_manifest_entry_is_repo_relative(tmp_path):

@@ -21,29 +21,34 @@ spec validation), `TARGET-PACKAGES.md` §1–3, ADR-0004.
 
 ## Tasks
 
-- [ ] **P3.1 Use phase** in `harness.sh` (SANDBOX-SPEC §4 step 7) and runner; `--use-timeout`,
+- [x] **P3.1 Use phase** in `harness.sh` (SANDBOX-SPEC §4 step 7) and runner; `--use-timeout`,
   `--install-timeout`, `--usage` options.
-- [ ] **P3.2 Controlled versions** `datefmt-demo` 1.2.0 and 1.3.0; usage script
+- [x] **P3.2 Controlled versions** `datefmt-demo` 1.2.0 and 1.3.0; usage script
   `targets/usage/failure-crash.js`; catalog updated; `prep --targets-only` builds them.
-- [ ] **P3.3 Host watchdog** (FR-SBX-08) and guaranteed cleanup (FR-SBX-11).
-- [ ] **P3.4 Policy** `analysis/policy.py` + `policy/default_policy.toml` (DETECTION-RULES §2);
+- [x] **P3.3 Host watchdog** (FR-SBX-08) and guaranteed cleanup (FR-SBX-11).
+- [x] **P3.4 Policy** `analysis/policy.py` + `policy/default_policy.toml` (DETECTION-RULES §2);
   `--policy` option; hash into manifest.
-- [ ] **P3.5 Delivery analysis** `analysis/delivery.py`: parse `collector.jsonl`, decode
+- [x] **P3.5 Delivery analysis** `analysis/delivery.py`: parse `collector.jsonl`, decode
   `body_b64`, canary match (raw, URL-encoded, JSON-escaped), assign phase via `phases.log`.
-- [ ] **P3.6 Rules** `analysis/rules.py`: PS-R1..R4 (Must), PS-R5 (Should), deduplication and ID
+- [x] **P3.6 Rules** `analysis/rules.py`: PS-R1..R4 (Must), PS-R5 (Should), deduplication and ID
   assignment (DATA-CONTRACTS §5).
-- [ ] **P3.7 Verdict** `analysis/verdict.py`: phase statuses (DETECTION-RULES §4), completeness +
+- [x] **P3.7 Verdict** `analysis/verdict.py`: phase statuses (DETECTION-RULES §4), completeness +
   reasons (§5), verdict + exit code (§6), verdict texts.
-- [ ] **P3.8 Report JSON v1** `report/builder.py`: assemble `report.json` with all fields from
+- [x] **P3.8 Report JSON v1** `report/builder.py`: assemble `report.json` with all fields from
   DATA-CONTRACTS §7 (advisory section = `unavailable/not_recorded` placeholder until Phase 5;
   coverage, timing, stats, disclaimer included now).
-- [ ] **P3.9 CLI** `scan` (console summary format per CLI-SPEC, `--runs N` with a consistency
+- [x] **P3.9 CLI** `scan` (console summary format per CLI-SPEC, `--runs N` with a consistency
   line), `list`, spec validation (FR-CLI-02), exit codes.
-- [ ] **P3.10 Calibration** (DETECTION-RULES §8) on 1.0.0 ×3: zero findings. Record results.
-- [ ] **P3.11 Fixtures**: capture `use.trace` for 1.0.0 and 1.2.0 into `tests/fixtures/traces/`;
+- [x] **P3.10 Calibration** (DETECTION-RULES §8) on 1.0.0 ×3: zero findings. Record results.
+- [x] **P3.11 Fixtures**: capture `use.trace` for 1.0.0 and 1.2.0 into `tests/fixtures/traces/`;
   save one full `report.json` per scenario S1–S4 into `tests/fixtures/reports/` (for Phase 4/6
   tests).
-- [ ] **P3.12** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P3.12** Docs/STATUS/WORKLOG/CHANGELOG.
+
+Implementation notes: P3.1's harness/runner support and P3.4 already existed from Phases 1–2,
+so Phase 3 only verified them. The collector now creates an empty `collector.jsonl` at startup
+(a missing log means `collector_unavailable`). The fake Docker client used by the offline
+pipeline tests lives in `tests/fake_docker.py`.
 
 ## Required tests
 

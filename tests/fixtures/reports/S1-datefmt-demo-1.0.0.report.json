@@ -1,0 +1,180 @@
+{
+  "advisory": {
+    "advisories": [],
+    "counts": null,
+    "reason": "not_published",
+    "reason_text": "package is not published to the npm registry",
+    "status": "unavailable"
+  },
+  "completeness": "complete",
+  "coverage": {
+    "not_tested": [
+      "functions not called by the usage script",
+      "behaviour that depends on time, date, environment or inputs not present in this test",
+      "behaviour after the time limits",
+      "other operating systems and Node versions"
+    ],
+    "tested": [
+      "npm install of the package tarball with lifecycle scripts enabled",
+      "usage script targets/usage/datefmt-demo.js"
+    ]
+  },
+  "disclaimer": "PackageScope supports a decision to investigate or reject a package. It does not certify packages as safe. A result with no rule violations means only that no rule violation was observed in this completed test of the exercised functions.",
+  "exit_code": 0,
+  "findings": [],
+  "generated_at": "2026-11-25T07:58:08Z",
+  "headline": "No rule violations observed in this completed test.",
+  "incompleteness_reasons": [],
+  "incompleteness_texts": {},
+  "manifest_file": "manifest.json",
+  "network": {
+    "attempts": [],
+    "collector_available": true,
+    "deliveries": []
+  },
+  "observed_actions": [
+    {
+      "action": "read",
+      "category": "file",
+      "count": 1,
+      "event_ids": [
+        "install-000592"
+      ],
+      "first_t_rel_s": 3.4921,
+      "phase": "install",
+      "processes": [
+        "node /usr/local/bin/npm install --offline --no-audit --no-fund /input/package.tgz"
+      ],
+      "rule_ids": [],
+      "signature": "file:read:/etc/netsvc.conf",
+      "success_count": 0,
+      "target": "/etc/netsvc.conf"
+    },
+    {
+      "action": "read",
+      "category": "file",
+      "count": 1,
+      "event_ids": [
+        "install-000593"
+      ],
+      "first_t_rel_s": 3.4939,
+      "phase": "install",
+      "processes": [
+        "node /usr/local/bin/npm install --offline --no-audit --no-fund /input/package.tgz"
+      ],
+      "rule_ids": [],
+      "signature": "file:read:/etc/svc.conf",
+      "success_count": 0,
+      "target": "/etc/svc.conf"
+    },
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "install-000005"
+      ],
+      "first_t_rel_s": 0.3374,
+      "phase": "install",
+      "processes": [
+        "npm install --offline --no-audit --no-fund /input/package.tgz"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/node",
+      "success_count": 1,
+      "target": "/usr/local/bin/node"
+    },
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "install-000001"
+      ],
+      "first_t_rel_s": 0.3256,
+      "phase": "install",
+      "processes": [
+        "pid 21"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/npm",
+      "success_count": 1,
+      "target": "/usr/local/bin/npm"
+    },
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "use-000001"
+      ],
+      "first_t_rel_s": 0.0217,
+      "phase": "use",
+      "processes": [
+        "pid 42"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/node",
+      "success_count": 1,
+      "target": "/usr/local/bin/node"
+    }
+  ],
+  "package": {
+    "kind": "controlled",
+    "name": "datefmt-demo",
+    "version": "1.0.0"
+  },
+  "phases": [
+    {
+      "duration_s": 6.542,
+      "exit_code": 0,
+      "parse": {
+        "ignored": 12,
+        "lines": 1990,
+        "parsed": 1978,
+        "unparsed": 0,
+        "unparsed_ratio": 0.0,
+        "unparsed_samples": []
+      },
+      "phase": "install",
+      "status": "completed",
+      "trace_file": "raw/install.trace"
+    },
+    {
+      "duration_s": 0.141,
+      "exit_code": 0,
+      "parse": {
+        "ignored": 7,
+        "lines": 33,
+        "parsed": 26,
+        "unparsed": 0,
+        "unparsed_ratio": 0.0,
+        "unparsed_samples": []
+      },
+      "phase": "use",
+      "status": "completed",
+      "trace_file": "raw/use.trace"
+    }
+  ],
+  "report_type": "scan",
+  "run_id": "20261125T075752Z-datefmt-demo-1.0.0-2852",
+  "schema_version": "1.0",
+  "stats": {
+    "events": 1977,
+    "findings_by_severity": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "observed_actions": 5
+  },
+  "timing": {
+    "analysis_s": 0.742,
+    "install_s": 6.542,
+    "sandbox_s": 10.397,
+    "total_s": 16.288,
+    "use_s": 0.141
+  },
+  "verdict": "NO_VIOLATIONS_OBSERVED",
+  "verdict_text": "No rule violations observed in this completed test. This is not a certification that the package is safe."
+}
