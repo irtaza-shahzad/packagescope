@@ -26,7 +26,7 @@ Binding rules for anyone (human or agent) working on PackageScope. Violations ar
 | Least privilege | UID 1001, `--cap-drop ALL`, `--security-opt no-new-privileges`, no `--privileged` |
 | Resource limits | `--memory 512m --memory-swap 512m --cpus 1 --pids-limit 256`, `ulimit -f`, timeouts, watchdog |
 | Minimal host exposure | Only `<run>/input` (ro copies) and `<run>/raw` mounted; never repo, home, Docker socket |
-| Fake secrets only | Per-run random canary; env var unset before package code runs |
+| Fake secrets only | Per-run random canary, passed on stdin (never in any process environment) and only written to the planted files |
 | Disposable | `--rm`; cleanup in `finally`; `env down` removes leftovers |
 
 Weakening any of these requires an ADR and the owner's approval (e.g. strace fallback flags).

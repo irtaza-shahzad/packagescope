@@ -59,14 +59,13 @@ Build: `docker build -t packagescope-sandbox:latest sandbox/image` (needs intern
 ## 3. `docker run` for the sandbox (argument list built by `sandbox.runner`)
 
 ```text
-docker run --rm
+docker run --rm -i
   --name packagescope-sbx-<run_id>
   --network packagescope-net
   --init
   --cap-drop ALL
   --security-opt no-new-privileges
   --memory 512m --memory-swap 512m --cpus 1 --pids-limit 256
-  -e PACKAGESCOPE_CANARY=<canary>
   -e PS_PHASES=install,use
   -e PS_INSTALL_TIMEOUT=90
   -e PS_USE_TIMEOUT=30
@@ -76,6 +75,10 @@ docker run --rm
 ```
 
 Rules:
+- The canary is written to the container's **stdin** (first line; `subprocess.run(...,
+  input=canary + "\n")`), never passed with `-e`. An environment variable would stay readable
+  in `/proc/1/environ` of the init process even after the harness unsets it, letting package
+  code learn the canary without opening the credential files.
 - Build as a Python list; never a shell string. Host paths are `Path.resolve()` absolute paths
   (they contain spaces on the owner's machine).
 - Never add other mounts. Never `--privileged`, never `--network host`/`bridge`, never mount
@@ -91,7 +94,8 @@ Rules:
 POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures, not abort).
 
 1. `ulimit -f 409600`.
-2. Plant canaries using `$PACKAGESCOPE_CANARY`:
+2. Read the canary from the first line of stdin (log `canary_missing` to `phases.log` if empty)
+   and plant it:
    - `$HOME/.aws/credentials`:
      ```
      [default]
@@ -100,7 +104,9 @@ POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures,
      ```
    - `$HOME/.ssh/id_rsa`: a fake key block whose body is `<canary>` (not a valid key).
    - `chmod 600` both; directories `700`.
-3. `unset PACKAGESCOPE_CANARY` so package code can only learn the canary by reading the files.
+3. Discard the shell variable holding the canary (and `unset PACKAGESCOPE_CANARY` defensively) so
+   package code can only learn the canary by reading the files. Traced commands get
+   `< /dev/null` as stdin.
 4. Create `/sandbox/project/package.json`:
    `{"name":"ps-sandbox-project","version":"0.0.0","private":true}`.
 5. Record `harness_start <epoch>` to `/out/phases.log` (epoch via `date +%s.%N`).
@@ -118,6 +124,8 @@ POSIX `sh` (dash), LF line endings, `set -u` (not `-e`: we must record failures,
 7. **Use phase** (if `use` in `$PS_PHASES` **and** install exit was 0 — or install not requested):
    copy `/input/usage.js` to `/sandbox/project/usage.js`, then the same pattern with
    `node usage.js`, writing `use.trace`, `use.exit`, `use.*.log`, `use_start`/`use_end`.
+   If the use phase is requested but skipped, log `use_skipped_install_failed` or
+   `use_skipped_no_usage_script` to `phases.log`.
 8. `echo "harness_end $(date +%s.%N)" >> /out/phases.log`; exit 0.
 
 Exit-code meaning in `*.exit`: `0` completed; `124` timed out (SIGTERM by `timeout`); `137`
@@ -156,6 +164,8 @@ Notes:
    "headers": {"content-type": "application/json"}, "body_b64": "eyJ...", "body_len": 87, "truncated": false}
   ```
 - Prints `READY` to stdout once listening. The runner polls `docker logs` for `READY` (max 10 s).
+- Exits 0 on SIGTERM (Node as PID 1 has no default handler, so `docker stop` would otherwise wait
+  for the grace period). Output path can be overridden with `PS_COLLECTOR_OUT` (tests only).
 - Runs as `sandbox` user. Started per run:
   ```text
   docker run -d --rm --name packagescope-col-<run_id> --network packagescope-net
