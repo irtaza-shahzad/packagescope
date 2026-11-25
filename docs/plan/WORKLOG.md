@@ -112,3 +112,42 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** none new. Files written on Windows have CRLF in the working copy until git renormalises them; T-P0-05 will catch this for `sandbox/` in Phase 1.
 
 **Next step:** Owner verifies and merges PR #3; agent starts Phase 1 on `phase/1-sandbox`.
+
+### 2026-11-25 10:50 (UTC+5) — Phase 1 — Phase 1 agent
+
+**Goal of session:** Merge Phase 0 (owner instruction in chat) and complete Phase 1 to gate review.
+
+**Done:**
+- Merged PR #3 (merge commit `cbab1d2`) on the owner's instruction; branched `phase/1-sandbox`; draft [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4).
+- Started Docker Desktop (was not running).
+- P1.1 image (`node:22-bookworm-slim` + strace), harness (install + use phases, per-phase exit files, `use_skipped_*` markers), collector (64 KiB body cap, SIGTERM handler).
+- P1.2 `DockerClient` (list args, timeouts, daemon-down -> `DockerUnavailableError` with remediation text).
+- P1.3 `env build|up|down|status`, `doctor` (docker, image, network internal, strace probe with the real hardening flags, tarball hashes, advisories, Python, jinja2).
+- P1.4 `datefmt-demo` 1.0.0 / 1.1.0 (payload exactly as TARGET-PACKAGES §1.3), catalog, usage script.
+- P1.5 deterministic `tarfile` builder (CRLF normalised to LF for text files so hashes do not depend on checkout settings), catalog loader + spec validation, lock file rewritten only when hashes change, `prep --targets-only`.
+- P1.6 runner + `scan` (run dir, canary, collector READY wait, watchdog, cleanup in `finally`, `manifest.json`, `sandbox.log`).
+- P1.7 first-detection helper + integration/e2e tests; P1.8 fixtures; P1.9 ADR-0001 log.
+
+**Commits:** `ebd5daf` P1.1, `56ee763` P1.2, `0ded82a` P1.4, `06442c9` P1.5, `8049eba` P1.3, `aeacedc` P1.6, `b49709f` P1.7, `b46bd34` + `a8783cb` P1.8, `1744bd8` P1.9, plus this docs commit.
+
+**Files changed:** `sandbox/image/*`, `src/packagescope/{config,catalog,cli}.py`, `src/packagescope/sandbox/{docker,runner,doctor}.py`, `src/packagescope/prep/build_targets.py`, `targets/**`, `tests/**`, `.gitattributes`, docs listed under decisions.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `96 files already formatted`
+- `pytest -q` -> `87 passed, 16 skipped`
+- `pytest --docker -q` -> `102 passed, 1 skipped in 97.76s` (skip = no npm command builders yet, Phase 5)
+- Reviewer verification (agent run): `doctor` exit 0 (2 WARN: no real packages / advisories yet); `prep --targets-only` twice -> same SHA-256, lock unchanged; `scan 1.0.0` -> 0 credential matches, 0 collector requests; `scan 1.1.0` -> 1 credential match, 1 collector request; no `packagescope-*` containers left
+- CI green on Python 3.11 and 3.13, including `test_committed_lock_matches_sources` (tarball hashes identical on Linux CI and Windows)
+
+**Decisions / spec changes:**
+- **Canary on stdin, not `-e`:** an env var stays readable in `/proc/1/environ` of the `--init` process even after the harness unsets it, so a package could learn the canary without opening the credential files. Now `docker run -i` + first stdin line; T-P1-09 asserts the canary is absent from every readable `/proc/<pid>/environ`. Updated SANDBOX-SPEC §3/§4, SAFETY-POLICY, REQUIREMENTS FR-SBX-05, ARCHITECTURE.
+- **strace `--seccomp-bpf` + trace written in the container then copied to `/out`:** same events, install 17.6 s -> 6-9 s end to end (bench: 11.9 s -> 2.9 s). Measurements in the ADR-0001 amendment; SANDBOX-SPEC §4/§5 updated; THREAT-MODEL T5 mentions the trace directory.
+- **No strace fallback needed** (D5 fallback unused): works with `--cap-drop ALL` + `no-new-privileges` + default seccomp.
+- Manifest gains `network.collector_ready`, `sandbox_exit_code`, `sandbox_s`; `usage_script`/`policy` may be `null` (DATA-CONTRACTS §2).
+- `scan` exits 3 and prints `INCONCLUSIVE` until Phases 2-3 add analysis (never a clean exit 0 without analysis).
+- Run files (`manifest.json`, `sandbox.log`) written with LF; `.gitattributes` gains `*.log text eol=lf`.
+- Fixtures: `tests/fixtures/traces/datefmt-demo-{1.0.0,1.1.0}.{install,use}.trace` (437 KB / 452 KB / 4.8 KB / 4.8 KB), matching `.manifest.json` and `.phases.log`, `tests/fixtures/collector/datefmt-demo-1.1.0.collector.jsonl`.
+
+**Open issues / risks:** R-01 closed, R-02 verified for install (re-check use phase in Phase 3), R-05 and R-12 mitigated. Trace tampering by same-UID package code remains a documented limitation (THREAT-MODEL T5). The sandbox image on this machine was built from the final harness (`sha256:1c8f43a0befa`); rebuild with `packagescope env build` after any change under `sandbox/image/`.
+
+**Next step:** Owner verifies and merges PR #4, tags `v0.1.0`; agent starts Phase 2 (trace parser) using the committed fixtures.

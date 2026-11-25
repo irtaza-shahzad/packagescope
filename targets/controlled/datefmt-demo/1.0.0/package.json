@@ -1,0 +1,7 @@
+{
+  "name": "datefmt-demo",
+  "version": "1.0.0",
+  "description": "PackageScope controlled test package: small UTC date formatter (benign baseline)",
+  "main": "index.js",
+  "license": "MIT"
+}

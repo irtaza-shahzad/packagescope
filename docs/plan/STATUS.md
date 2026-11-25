@@ -5,21 +5,21 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-25 10:10 (UTC+5) by Phase 0 agent |
+| **Last updated** | 2026-11-25 10:50 (UTC+5) by Phase 1 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 0 — Repository bootstrap and tooling** ([spec](phases/PHASE-0-bootstrap.md)) |
+| **Current phase** | **Phase 1 — Sandbox environment and first detection** ([spec](phases/PHASE-1-sandbox.md)) |
 | **Phase state** | Gate review |
-| **Current branch / PR** | `phase/0-bootstrap` / [PR #3](https://github.com/irtaza-shahzad/packagescope/pull/3) (ready for review) |
-| **Latest tag** | — |
+| **Current branch / PR** | `phase/1-sandbox` / [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4) (ready for review) |
+| **Latest tag** | — (`v0.1.0` after PR #4 is merged) |
 | **Days left to submission** | 4 (submission Sun 29 Nov) |
-| **Next action** | Owner: run the Phase 0 reviewer verification and merge PR #3 (merge commit). Agent: then branch `phase/1-sandbox` from updated `main` and start P1.1 |
+| **Next action** | Owner: run the Phase 1 reviewer verification (Docker Desktop running) and merge PR #4 (merge commit); then tag `v0.1.0` on `main`. Agent: branch `phase/2-trace-parser` from updated `main` and start P2.1 |
 
 ## Milestones
 
 | ID | Name | Target | Status | Tag |
 |---|---|---|---|---|
-| M0 | Skeleton | D1 ~11:00 | Gate review (PR #3) | — |
-| M1 | First detection | D1 night | Not started | v0.1.0 |
+| M0 | Skeleton | D1 ~11:00 | Done (PR #3 merged 25 Nov 10:06) | — |
+| M1 | First detection | D1 night | Gate review (PR #4) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Not started | v0.2.0 |
 | M3 | Feature complete | D3 night | Not started | v0.3.0 |
 | M4 | Evaluated | D4 ~13:00 | Not started | v0.9.0 |
@@ -32,8 +32,8 @@ verifying) → `Done` (owner approved) / `Blocked`.
 
 | Phase | Name | State | Gate passed | Owner approved | Notes |
 |---|---|---|---|---|---|
-| 0 | Bootstrap | Gate review | ☑ | ☐ | [PR #3](https://github.com/irtaza-shahzad/packagescope/pull/3); CI green |
-| 1 | Sandbox + first detection | Not started | ☐ | ☐ | |
+| 0 | Bootstrap | Done | ☑ | ☑ | [PR #3](https://github.com/irtaza-shahzad/packagescope/pull/3) merged (owner approved in chat) |
+| 1 | Sandbox + first detection | Gate review | ☑ | ☐ | [PR #4](https://github.com/irtaza-shahzad/packagescope/pull/4); no strace fallback needed |
 | 2 | Trace parser | Not started | ☐ | ☐ | |
 | 3 | Rules + verdict + use phase | Not started | ☐ | ☐ | |
 | 4 | Compare | Not started | ☐ | ☐ | |
@@ -44,16 +44,19 @@ verifying) → `Done` (owner approved) / `Blocked`.
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 0 — see [`phases/PHASE-0-bootstrap.md`](phases/PHASE-0-bootstrap.md)
+Phase 1 — see [`phases/PHASE-1-sandbox.md`](phases/PHASE-1-sandbox.md)
 
-- [x] P0.1 `pyproject.toml`, package skeleton, version 0.1.0.dev0
-- [x] P0.2 Directory skeleton per REPOSITORY-LAYOUT
-- [x] P0.3 CLI skeleton with all subcommands (stubs) + `--version`
-- [x] P0.4 `tests/conftest.py` with `--docker` option; smoke tests
-- [x] P0.5 ruff config; CI workflow
-- [x] P0.6 `scripts/setup.ps1`
-- [x] P0.7 README quick start check; STATUS / WORKLOG / CHANGELOG updated
-- [x] Gate: all Phase 0 tests and checks pass; evidence in WORKLOG (owner verification pending)
+- [x] P1.1 Sandbox image, harness, collector
+- [x] P1.2 Docker wrapper
+- [x] P1.3 `env build|up|down|status`, `doctor`
+- [x] P1.4 Controlled `datefmt-demo` 1.0.0 / 1.1.0, catalog, usage script
+- [x] P1.5 Deterministic builder, `prep --targets-only`, lock file
+- [x] P1.6 Runner + `scan` (install and use phases; prints INCONCLUSIVE, exit 3, until analysis exists)
+- [x] P1.7 First-detection helper (test-only, `tests/support.py`)
+- [x] P1.8 Real fixtures (traces, manifests, phases logs, collector sample)
+- [x] P1.9 ADR-0001 verification log
+- [x] P1.10 Docs (SANDBOX-SPEC, DATA-CONTRACTS, SAFETY-POLICY, THREAT-MODEL, RISKS, STATUS, WORKLOG, CHANGELOG)
+- [x] Gate: all tests pass (`pytest` 87 passed / 16 skipped; `pytest --docker` 102 passed / 1 skipped); benign install has 0 AF_INET connects; strace works without fallback; fixtures + ADR log committed (owner verification pending)
 
 ## Blockers
 

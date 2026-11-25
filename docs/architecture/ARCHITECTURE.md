@@ -98,7 +98,7 @@ sequenceDiagram
   D->>C: start, print READY
   CLI->>D: docker run --rm sandbox (limits, internal net, mounts input:ro, raw)
   D->>S: harness.sh
-  S->>S: plant canaries, unset canary env
+  S->>S: read canary from stdin, plant canaries
   S->>S: install phase: strace npm install --offline /input/package.tgz
   S-->>C: (malicious versions) HTTP POST
   S->>S: use phase: strace node usage.js

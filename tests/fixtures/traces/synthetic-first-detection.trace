@@ -1,0 +1,6 @@
+30    1795584370.636236 openat(AT_FDCWD</sandbox/project>, "/home/sandbox/.aws/credentials", O_RDONLY|O_CLOEXEC) = 17</home/sandbox/.aws/credentials>
+31    1795584370.700000 openat(AT_FDCWD, "/home/sandbox/.aws/credentials.bak", O_RDONLY <unfinished ...>
+32    1795584370.700100 open("/home/sandbox/.aws/credentials", O_RDONLY <unfinished ...>
+30    1795584370.717833 connect(18<TCP:[52155]>, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr("203.0.113.10")}, 16) = -1 ENETUNREACH (Network is unreachable)
+38    1795584370.806792 connect(18<UNIX-STREAM:[52156]>, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+30    1795584370.900000 execve("/usr/bin/cat", ["cat", "/home/sandbox/.aws/credentials"], 0x7ffd /* 9 vars */) = 0

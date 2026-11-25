@@ -73,16 +73,23 @@ Scans refuse to run (exit 4) if the tarball's SHA-256 differs from the lock file
   },
   "limits": {"install_timeout_s": 90, "use_timeout_s": 30, "watchdog_s": 180,
              "memory": "512m", "cpus": 1.0, "pids_limit": 256, "file_size_blocks": 409600},
-  "network": {"name": "packagescope-net", "internal": true, "collector_ip": "172.19.0.2"},
+  "network": {"name": "packagescope-net", "internal": true, "collector_ip": "172.19.0.2", "collector_ready": true},
   "docker_run_args": ["run", "--rm", "..."],
   "policy": {"path": "src/packagescope/policy/default_policy.toml", "sha256": "..."},
   "canary": "PSCANARY-20261125T101500Z-datefmt-demo-1.1.0-a3f9-1f2e3d4c5b6a7980",
   "started_at": "2026-11-25T10:15:00Z",
   "finished_at": "2026-11-25T10:15:21Z",
+  "sandbox_exit_code": 0,
+  "sandbox_s": 9.4,
   "watchdog_fired": false
 }
 ```
 The canary is fake and per run; recording it is intentional (it proves delivery).
+`usage_script` is `null` when the package has no usage script; `policy` is `null` until Phase 3
+adds policy loading. `collector_ready: false` means the collector never reported READY (R-12);
+analysis must then treat delivery evidence as unavailable. `sandbox_exit_code` is the `docker run`
+exit code (`null` if the watchdog fired); `sandbox_s` is the wall-clock time of the sandbox
+container. The runner also writes `sandbox.log` (docker run stdout/stderr) next to the manifest.
 `node/npm/strace` versions are captured once per image (`docker run --rm --entrypoint sh image -c
 "node -v; npm -v; strace -V"`) and cached by image ID.
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "packages": [
+    {
+      "name": "datefmt-demo",
+      "kind": "controlled",
+      "registry": false,
+      "description": "Controlled date-formatting test package with benign and malicious versions",
+      "usage_script": "targets/usage/datefmt-demo.js",
+      "versions": {
+        "1.0.0": {
+          "source": "targets/controlled/datefmt-demo/1.0.0",
+          "tarball": "targets/dist/datefmt-demo-1.0.0.tgz",
+          "scenario": "S1",
+          "notes": "Benign baseline"
+        },
+        "1.1.0": {
+          "source": "targets/controlled/datefmt-demo/1.1.0",
+          "tarball": "targets/dist/datefmt-demo-1.1.0.tgz",
+          "scenario": "S2",
+          "notes": "Install-time payload (postinstall)"
+        }
+      }
+    }
+  ]
+}
