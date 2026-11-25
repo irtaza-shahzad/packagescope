@@ -64,7 +64,7 @@ def test_all_good_exits_0(tmp_repo: Path) -> None:
     checks = doctor.run_checks(fake, tmp_repo)  # type: ignore[arg-type]
     assert doctor.exit_code(checks) == 0
     assert not [c for c in checks if c.status == doctor.FAIL]
-    assert any("controlled tarballs present and match lock (2)" in c.message for c in checks)
+    assert any("controlled tarballs present and match lock (4)" in c.message for c in checks)
     probe = fake.runs[0]
     assert "--cap-drop" in probe
     assert probe[probe.index("--network") + 1] == config.SANDBOX_NETWORK

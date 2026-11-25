@@ -61,7 +61,12 @@ def test_crlf_sources_produce_the_same_tarball(tmp_path: Path) -> None:
 def test_build_controlled_writes_dist_and_lock(tmp_repo: Path) -> None:
     built, changed = build_controlled(tmp_repo, catalog.load_catalog(tmp_repo))
     assert changed
-    assert [b.spec for b in built] == ["datefmt-demo@1.0.0", "datefmt-demo@1.1.0"]
+    assert [b.spec for b in built] == [
+        "datefmt-demo@1.0.0",
+        "datefmt-demo@1.1.0",
+        "datefmt-demo@1.2.0",
+        "datefmt-demo@1.3.0",
+    ]
     lock = json.loads((tmp_repo / "targets" / "catalog.lock.json").read_text(encoding="utf-8"))
     for tarball in built:
         assert (tmp_repo / tarball.path).is_file()

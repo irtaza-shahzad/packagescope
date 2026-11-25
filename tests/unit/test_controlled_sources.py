@@ -43,3 +43,5 @@ def test_only_install_payload_version_has_postinstall() -> None:
 
     assert scripts("1.0.0") == {}
     assert scripts("1.1.0") == {"postinstall": "node lib/setup.js"}
+    assert scripts("1.2.0") == {}
+    assert scripts("1.3.0") == {}
