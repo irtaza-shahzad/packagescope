@@ -269,3 +269,33 @@ Every agent session ends with an entry (AGENTS.md §9).
 - Phase 4 changed no sandbox image files, so no `env build` is needed.
 
 **Next step:** Owner verifies and merges PR #7; agent starts Phase 5 (advisories + real packages) on `phase/5-advisories`.
+
+### 2026-11-26 00:54 (UTC+5) — Phase 5 — Phase 5 agent
+
+**Goal of session:** Merge approved Phase 4 and complete Phase 5 advisory integration and real-package scans to gate review.
+
+**Done:**
+- Merged [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) as merge commit `5352dc8` on the owner's instruction; no tag because M3 ends after Phase 6. Branched `phase/5-advisories` from updated `main`, pushed it, and opened draft [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8).
+- P5.1–P5.8: vetted lodash and minimist metadata, vendored four hash-locked tarballs, recorded four raw npm audit snapshots from temporary lockfile-only projects, built the offline summarizer and `advisory` CLI command, integrated advisory summaries into scans/comparisons, added usage scripts and fixtures, and made `doctor` verify usable snapshots.
+- P5.10: updated contracts, target-package description, README, phase checklist, status and changelog. Optional P5.9 (`--fail-on-advisories`) deferred; advisories remain separate from the behaviour verdict.
+- Real-package R1–R4 Docker scans each completed with zero findings. The lodash comparison had no action differences or behaviour findings and reported two resolved advisory IDs.
+
+**Commits:** `55e33df` implementation (P5.1–P5.8), plus this documentation/gate commit.
+
+**Files changed:** `src/packagescope/{prep,advisory,analysis,report,sandbox,cli}.py`, `targets/{catalog.json,catalog.lock.json,vendor,advisories,usage}`, `tests/{unit,e2e,fixtures/audit}`, `docs/architecture/{DATA-CONTRACTS,TARGET-PACKAGES}.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-5-advisories}.md`, `README.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):**
+- `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `144 files already formatted`
+- `pytest -q` -> `262 passed, 31 skipped in 15.87s` (Level A, fresh external temp path)
+- `pytest --docker tests/integration tests/e2e -q` -> `31 passed in 445.31s (0:07:25)` (Level B; one session)
+- `pytest --docker -q` -> `293 passed in 302.54s (0:05:02)` (Level C; one session)
+- `packagescope doctor` -> all ten checks PASS, exit 0 (including vendored hashes and four advisory snapshots).
+- `packagescope compare lodash@4.17.20 lodash@4.17.21` -> both scans `NO_VIOLATIONS_OBSERVED`, zero findings and complete; `No differences in observed actions.`; advisory delta 0 new / 2 resolved; exit 0.
+
+**Recorded advisory snapshot (npm 10.9.2, 25 Nov 2026 UTC):** `lodash@4.17.20`: one high vulnerable package, four advisory objects; `lodash@4.17.21`: one high vulnerable package, two advisory objects; `minimist@1.2.5`: one critical vulnerable package, one advisory object; `minimist@1.2.8`: zero vulnerable packages and advisories. These are copied from committed raw audit files. The newer lodash version is not advisory-free in this snapshot; the target-package spec was corrected.
+
+**Decisions / spec changes:** DATA-CONTRACTS §6 now permits deriving a GHSA ID from a GitHub advisory URL when npm omits `via.ghsa`; §8 leaves advisory delta lists empty when either snapshot is unavailable. No sandbox flags or verdict rules changed. Phase 5 explicitly authorizes the read-only `npm view` metadata check (also listed in SAFETY-POLICY §1.3); the automatic approval review initially rejected it based on AGENTS.md's shorter list, then permitted it when the exact Phase 5 and safety-policy clauses were supplied. The Windows `npm.cmd` launcher is resolved from PATH; npm's version is read from its installed package metadata without another host npm command.
+
+**Open issues / risks:** None blocking Phase 5. `--fail-on-advisories` remains an optional deferred feature. The first pytest attempt used another account's temp directory and failed at fixture setup; rerunning with a fresh external temp directory passed. Default Docker pipe access was denied by the tool sandbox, so Docker tests ran with elevated sandbox permission.
+
+**Next step:** Owner reviews PR #8 and runs Phase 5 reviewer verification, then merges with a merge commit. Phase 6 starts only after owner approval; no milestone tag is due at Phase 5.

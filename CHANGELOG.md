@@ -64,6 +64,11 @@ All notable changes to this project are documented here. Format:
   either run is incomplete. The console summary and `-q` line show the same information.
 - Lifecycle-script diff in comparisons (`preinstall`, `install`, `postinstall`, `prepare`, ...),
   read from each tarball's `package.json` on the host without extracting or running anything.
+- Four real, dependency-free package versions (lodash 4.17.20/4.17.21 and minimist
+  1.2.5/1.2.8), vetted with registry metadata and vendored as hash-locked tarballs.
+- Recorded `npm audit` snapshots prepared in temporary lockfile-only projects, an offline
+  `packagescope advisory` command, and advisory summaries in scans and comparisons. Missing,
+  malformed and unpublished results are labelled unavailable.
 
 ### Changed
 - `scan` exit codes now follow the verdict instead of always returning 3.
@@ -71,6 +76,8 @@ All notable changes to this project are documented here. Format:
   broken" can be told apart (rebuild the image with `packagescope env build`).
 - Noise list: `/etc/svc.conf` and `/etc/netsvc.conf` (resolver configuration probed by Node)
   are no longer listed as notable observed actions.
+- `packagescope prep` now vendors real packages and records audit data; `packagescope doctor`
+  checks that all four vendored hashes and advisory snapshots are usable.
 
 ### Fixed
 - The canary written to the fake credential files no longer carries a trailing carriage return
