@@ -12,6 +12,7 @@ from packagescope import __version__, config
 from packagescope.analysis.policy import PolicyError
 from packagescope.catalog import CatalogError, IntegrityError, load_catalog
 from packagescope.prep.build_targets import build_controlled
+from packagescope.report import console
 from packagescope.sandbox import doctor, runner
 from packagescope.sandbox.docker import DockerClient, DockerError
 
@@ -224,36 +225,6 @@ def _parse_phases(value: str) -> list[str]:
     return [p for p in runner.PHASES if p in phases]
 
 
-def _phase_line(run_dir: Path, phase: str, requested: list[str]) -> str:
-    if phase not in requested:
-        return "not requested"
-    code = runner.phase_exit_code(run_dir, phase)
-    if code is None:
-        return "did not run"
-    meaning = {0: "completed", 124: "timed out", 137: "killed after timeout"}.get(code, "failed")
-    return f"exit {code} ({meaning})"
-
-
-def _event_lines(result: runner.RunResult) -> list[str]:
-    analysis = result.analysis
-    if analysis is None:
-        return ["Events:     not analysed"]
-    counts = analysis.counts()
-    lines: list[str] = []
-    for phase in runner.PHASES:
-        label = f"Events {phase}:".ljust(16)
-        if phase not in counts:
-            lines.append(f"{label}no trace")
-            continue
-        c = counts[phase]
-        stats = analysis.stats[phase]
-        lines.append(
-            f"{label}file {c['file']}, network {c['network']}, process {c['process']}"
-            f"  (trace: {stats.lines} lines, {stats.unparsed} unparsed)"
-        )
-    return lines
-
-
 def _display_path(path: Path) -> str:
     try:
         return str(path.relative_to(Path.cwd()))
@@ -270,6 +241,7 @@ def _cmd_scan(args: argparse.Namespace) -> int:
         raise CatalogError(f"usage script not found: {args.usage}")
     policy_path = Path(args.policy).resolve() if args.policy else None
     client = DockerClient()
+    reports: list[dict] = []
     for index in range(1, args.runs + 1):
         options = runner.RunOptions(
             phases=phases,
@@ -281,25 +253,47 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             policy_path=policy_path,
         )
         result = runner.run_scan(repo_root, target, options, client)
-        collector_file = result.run_dir / "raw" / "collector" / "collector.jsonl"
-        requests = (
-            len(collector_file.read_text(encoding="utf-8").splitlines())
-            if collector_file.is_file()
-            else 0
-        )
-        manifest = result.manifest
-        print(f"PackageScope scan: {target.spec}  (run {result.run_id})")
-        print(f"Install:    {_phase_line(result.run_dir, 'install', phases)}")
-        print(f"Use:        {_phase_line(result.run_dir, 'use', phases)}")
-        print(f"Collector:  {requests} request(s) received")
-        for line in _event_lines(result):
+        if result.report is None:
+            raise DockerError(f"run {result.run_id} produced no report")
+        report = result.report
+        reports.append(report)
+        report_path = _display_path(result.run_dir / "report.json")
+        if args.quiet:
+            print(console.quiet_line(target.spec, report, report_path))
+            continue
+        if index > 1:
+            print()
+        for line in console.scan_summary(target.spec, report, report_path):
             print(line)
-        if manifest["watchdog_fired"]:
-            print("Watchdog:   FIRED - sandbox was killed")
-        print("Verdict:    INCONCLUSIVE (security rules arrive in Phase 3)")
-        print(f"Run dir:    {_display_path(result.run_dir)}")
-        print(f"Time:       {manifest['sandbox_s']} s (sandbox)")
-    return EXIT_INCONCLUSIVE
+    if len(reports) > 1 and not args.quiet:
+        print()
+        print(console.consistency_line(reports))
+    return console.combined_exit_code([r["exit_code"] for r in reports])
+
+
+def _cmd_list(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    rows = []
+    for target in load_catalog(repo_root).targets:
+        if not target.registry:
+            advisory = "not published"
+        elif target.advisory and (repo_root / target.advisory).is_file():
+            advisory = "recorded"
+        else:
+            advisory = "not recorded"
+        rows.append(
+            {
+                "package": target.name,
+                "version": target.version,
+                "kind": target.kind,
+                "scenario": target.scenario or "-",
+                "tarball": "yes" if (repo_root / target.tarball).is_file() else "no",
+                "advisory": advisory,
+            }
+        )
+    for line in console.list_table(rows):
+        print(line)
+    return EXIT_OK
 
 
 def _cmd_env(args: argparse.Namespace) -> int:
@@ -335,6 +329,7 @@ def _cmd_env(args: argparse.Namespace) -> int:
 HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "doctor": _cmd_doctor,
     "env": _cmd_env,
+    "list": _cmd_list,
     "prep": _cmd_prep,
     "scan": _cmd_scan,
 }
