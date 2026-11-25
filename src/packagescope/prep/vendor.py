@@ -6,6 +6,7 @@ import json
 import logging
 import shutil
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -44,9 +45,9 @@ def _npm(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
         raise PrepError(f"npm command failed: {args[1]}: {exc}") from exc
 
 
-def check_metadata(target: Target, repo_root: Path) -> None:
+def check_metadata(target: Target, prep_dir: Path) -> None:
     """Reject dependencies and install hooks before downloading a registry tarball."""
-    result = _npm(["npm", "view", target.spec, "dependencies", "scripts", "--json"], repo_root)
+    result = _npm(["npm", "view", target.spec, "dependencies", "scripts", "--json"], prep_dir)
     if result.returncode != 0:
         raise PrepError(f"npm view failed for {target.spec}: {result.stderr.strip()}")
     try:
@@ -72,13 +73,22 @@ def vendor_target(repo_root: Path, target: Target) -> VendoredTarball:
     """Check metadata, pack with scripts disabled, and return the tarball hash."""
     if target.kind != "real" or not target.registry:
         raise PrepError(f"cannot vendor non-registry target {target.spec}")
-    check_metadata(target, repo_root)
     destination = (repo_root / target.tarball).parent
     destination.mkdir(parents=True, exist_ok=True)
-    result = _npm(
-        ["npm", "pack", target.spec, "--ignore-scripts", "--pack-destination", str(destination)],
-        repo_root,
-    )
+    with tempfile.TemporaryDirectory(prefix="packagescope-vendor-") as directory:
+        prep_dir = Path(directory)
+        check_metadata(target, prep_dir)
+        result = _npm(
+            [
+                "npm",
+                "pack",
+                target.spec,
+                "--ignore-scripts",
+                "--pack-destination",
+                str(destination),
+            ],
+            prep_dir,
+        )
     if result.returncode != 0:
         raise PrepError(f"npm pack failed for {target.spec}: {result.stderr.strip()}")
     path = repo_root / target.tarball

@@ -21,6 +21,7 @@ def test_vendor_checks_metadata_and_disables_scripts(
     monkeypatch.setattr(vendor.shutil, "which", lambda _: "npm.cmd")
 
     def run(args: list[str], *, cwd: Path, **_kwargs: object) -> subprocess.CompletedProcess[str]:
+        assert cwd.is_dir()
         calls.append((args, cwd))
         if args[1] == "view":
             return subprocess.CompletedProcess(args, 0, json.dumps({"scripts": {"test": "x"}}), "")
@@ -34,7 +35,8 @@ def test_vendor_checks_metadata_and_disables_scripts(
     assert [args[1] for args, _ in calls] == ["view", "pack"]
     assert calls[0][0][2:] == [target.spec, "dependencies", "scripts", "--json"]
     assert "--ignore-scripts" in calls[1][0]
-    assert all(cwd == tmp_repo for _, cwd in calls)
+    assert len({cwd for _, cwd in calls}) == 1
+    assert all(cwd != tmp_repo and cwd.name.startswith("packagescope-vendor-") for _, cwd in calls)
 
 
 @pytest.mark.parametrize(
