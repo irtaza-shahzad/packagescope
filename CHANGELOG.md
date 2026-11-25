@@ -57,6 +57,13 @@ All notable changes to this project are documented here. Format:
 - `packagescope list` shows every catalog version with scenario, tarball and advisory status.
 - Controlled versions `datefmt-demo` 1.2.0 (use-time payload) and 1.3.0 (hangs when used),
   and the `failure-crash.js` usage script for failure injection.
+- `packagescope compare <old> <new>`: scans both versions (or reuses `--old-run/--new-run`
+  directories) and writes `comparison.json` with added, removed and phase-changed actions,
+  new/resolved/persisting findings, the verdict change, an advisory delta (filled in Phase 5)
+  and a one-sentence headline. The comparison is inconclusive, never "no differences", when
+  either run is incomplete. The console summary and `-q` line show the same information.
+- Lifecycle-script diff in comparisons (`preinstall`, `install`, `postinstall`, `prepare`, ...),
+  read from each tarball's `package.json` on the host without extracting or running anything.
 
 ### Changed
 - `scan` exit codes now follow the verdict instead of always returning 3.
@@ -68,6 +75,9 @@ All notable changes to this project are documented here. Format:
 ### Fixed
 - The canary written to the fake credential files no longer carries a trailing carriage return
   when PackageScope runs on Windows.
+- A scan now refuses to start (exit 4) while another container is attached to the sandbox
+  network. Two concurrent scans made the name `collector` resolve to both collectors, so a
+  payload could deliver to the other run's collector and PS-R4 evidence was lost.
 
 ### Security
 - The per-run canary is passed to the sandbox on stdin, so it never appears in any process
