@@ -49,7 +49,7 @@ Phase 6 — see [`phases/PHASE-6-reports.md`](phases/PHASE-6-reports.md)
 - [x] P6.1 Finalize JSON builders, deterministic ordering, schemas and tests
 - [x] P6.2 Markdown scan rendering and escaping
 - [x] P6.3 Standalone HTML scan rendering and escaping
-- [ ] P6.4 Comparison rendering in Markdown and HTML
+- [x] P6.4 Comparison rendering in Markdown and HTML
 - [ ] P6.5 `packagescope report <dir>` offline re-render command
 - [ ] P6.6 Console output polish and report links
 - [ ] P6.7 Fallback sample outputs for S1–S4 and C1–C3

@@ -23,6 +23,16 @@ def _advisory_url(value: Any) -> str | None:
     return value
 
 
+def _relative_link(value: Any) -> str | None:
+    """Keep comparison links local even if a saved JSON file was edited."""
+    if not isinstance(value, str) or value.startswith("//") or "\\" in value:
+        return None
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc:
+        return None
+    return value
+
+
 def _environment() -> Environment:
     environment = Environment(
         loader=FileSystemLoader(TEMPLATE_DIR),
@@ -31,6 +41,7 @@ def _environment() -> Environment:
         lstrip_blocks=True,
     )
     environment.filters["advisory_url"] = _advisory_url
+    environment.filters["relative_link"] = _relative_link
     return environment
 
 

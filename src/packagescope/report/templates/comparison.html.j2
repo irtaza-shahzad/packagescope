@@ -37,12 +37,15 @@ tr:nth-child(even){background:#f8fafb}code{font:.9em ui-monospace,SFMono-Regular
 <h2>Advisory delta</h2><div class="scroll"><table><thead><tr><th>Side</th><th>Status</th><th>Counts</th></tr></thead><tbody>
 {% for side in ['old','new'] %}<tr><td>{{ side }}</td><td>{{ comparison.advisory_delta[side].status }}</td><td><code>{{ comparison.advisory_delta[side].counts }}</code></td></tr>{% endfor %}
 </tbody></table></div>
-<h3>New advisories</h3>{% if comparison.advisory_delta.new_advisories %}<ul>{% for item in comparison.advisory_delta.new_advisories %}<li>{{ item }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
-<h3>Resolved advisories</h3>{% if comparison.advisory_delta.resolved_advisories %}<ul>{% for item in comparison.advisory_delta.resolved_advisories %}<li>{{ item }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+{% for key,title in [('new_advisories','New advisories'),('resolved_advisories','Resolved advisories')] %}
+<h3>{{ title }}</h3>{% set items = comparison.advisory_delta[key] %}
+{% if items %}<div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Advisory</th><th>Package</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.ghsa or item.source_id }}</td><td class="severity-{{ item.severity|lower }}">{{ item.severity }}</td><td>{{ item.title }}</td><td>{{ item.package }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>None recorded.</p>{% endif %}{% endfor %}
 <h2>Lifecycle scripts</h2><p>Old: {{ comparison.lifecycle_scripts.old|join(', ') if comparison.lifecycle_scripts.old is not none else 'unavailable' }}</p>
 <p>New: {{ comparison.lifecycle_scripts.new|join(', ') if comparison.lifecycle_scripts.new is not none else 'unavailable' }}</p>
 <h2>Scan reports</h2><ul>
-{% for side in ['old','new'] %}<li>{{ side|title }}: {% if links.get(side) %}<a href="{{ links[side] }}" rel="noreferrer">Scan report</a>{% else %}<code>{{ comparison[side].run_dir }}</code>{% endif %}</li>{% endfor %}
+{% for side in ['old','new'] %}<li>{{ side|title }}: {% if links.get(side)|relative_link %}<a href="{{ links[side]|urlencode }}" rel="noreferrer">Scan report</a>{% else %}<code>{{ comparison[side].run_dir }}</code>{% endif %}</li>{% endfor %}
 </ul>
 <h2>Disclaimer</h2><p class="disclaimer">Observed differences cover only the exercised functions and completed phases. PackageScope does not certify packages as safe.</p>
 </main></body></html>

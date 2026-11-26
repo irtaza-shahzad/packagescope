@@ -31,7 +31,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
   Severity colours, verdict banner (red REVIEW_REQUIRED, amber INCONCLUSIVE, green-grey
   NO_VIOLATIONS_OBSERVED with the disclaimer right under it), timeline table, collapsible evidence
   via `<details>` (no JS needed).
-- [ ] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
+- [x] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
   findings delta, advisory delta, links (relative paths) to both scan reports.
 - [ ] **P6.5** `packagescope report <dir> [--format]` re-render command.
 - [ ] **P6.6** Console output polish (CLI-SPEC example).

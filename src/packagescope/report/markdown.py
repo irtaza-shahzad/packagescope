@@ -6,7 +6,7 @@ import logging
 import re
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 logger = logging.getLogger(__name__)
 BACKTICKS = re.compile(r"`+")
@@ -487,7 +487,23 @@ def render_comparison(comparison: dict[str, Any], links: dict[str, str] | None =
     ):
         lines.extend(["", "### " + heading, ""])
         items = delta.get(key) or []
-        lines.extend(["- " + code(item) for item in items] if items else ["None recorded."])
+        if items:
+            lines.extend(
+                _table(
+                    ("ID", "Severity", "Advisory", "Package"),
+                    [
+                        (
+                            item.get("ghsa") or item.get("source_id"),
+                            item.get("severity"),
+                            item.get("title"),
+                            item.get("package"),
+                        )
+                        for item in items
+                    ],
+                )
+            )
+        else:
+            lines.append("None recorded.")
     lifecycle = comparison.get("lifecycle_scripts") or {}
     lines.extend(["", "## Lifecycle scripts", ""])
     for side in ("old", "new"):
@@ -503,7 +519,12 @@ def render_comparison(comparison: dict[str, Any], links: dict[str, str] | None =
     lines.extend(["## Scan reports", ""])
     for side in ("old", "new"):
         target = (links or {}).get(side)
-        if target:
+        if (
+            target
+            and not urlsplit(target).scheme
+            and not target.startswith("//")
+            and "\\" not in target
+        ):
             lines.append(f"- {side.title()}: [scan report](<{quote(target, safe='/._-')}>)")
         else:
             lines.append("- " + side.title() + " run: " + code(comparison[side]["run_dir"]))
