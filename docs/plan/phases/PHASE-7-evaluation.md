@@ -38,7 +38,7 @@ AGENTS.md rule 7 (integrity).
 - [x] **P7.7** Refresh `docs/demo/fallback/` from the final run.
 - [x] **P7.8** Fill the results sections of `docs/security/SECURITY-ANALYSIS.md` from
   `metrics.json` (numbers copied exactly, with the file path cited).
-- [ ] **P7.9** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P7.9** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 

@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 16:59 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-26 17:06 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
-| **Phase state** | In progress |
-| **Current branch / PR** | `phase/7-evaluation` / [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
+| **Phase state** | Gate review |
+| **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Finish Phase 7 docs and run the full gate before PR #11 review. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. |
+| **Next action** | Owner: review [Phase 7 PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11), run its reviewer verification, and merge with a merge commit if approved. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) is green and awaits the owner's merge decision; merge it first to keep `main` green on Windows. After the Phase 7 merge, tag `v0.9.0` on `main`, then start Phase 8. |
 
 ## Milestones
 
@@ -22,7 +22,7 @@
 | M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
-| M4 | Evaluated | D4 ~13:00 | Not started | v0.9.0 |
+| M4 | Evaluated | D4 ~13:00 | Gate review (PR #11) | v0.9.0 |
 | M5 | Release | D4 night | Not started | v1.0.0 |
 
 ## Phases
@@ -39,7 +39,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | In progress | ☐ | ☐ | [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
+| 7 | Evaluation | Gate review | ☑ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): ten target checks met, full Docker gate passed |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
@@ -54,8 +54,8 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 - [x] P7.6 Investigate misses without changing ground truth (no misses)
 - [x] P7.7 Refresh demo fallback from final runs
 - [x] P7.8 Fill Security Analysis from committed metrics
-- [ ] P7.9 Docs, status, worklog and changelog
-- [ ] Gate: tests, targets or honest misses, final results and analysis
+- [x] P7.9 Docs, status, worklog and changelog
+- [x] Gate: tests, targets or honest misses, final results and analysis
 
 ## Blockers
 

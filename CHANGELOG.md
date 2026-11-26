@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- Phase 7 evaluation gate results: five repeats of every scenario, ten measured targets met, and
+  a complete Docker test suite with 326 passed and 1 skipped.
 - Security Analysis results grounded in the committed five-repeat evaluation metrics and trace evidence.
 - Refreshed offline demo reports generated from the accepted evaluation evidence.
 - Five-repeat evaluation evidence with all scenario reports, measured metrics and representative
