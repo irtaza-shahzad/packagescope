@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-27 03:27 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-27 03:32 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
-| **Phase state** | Gate review; owner authorized merge if clean |
-| **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
-| **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
+| **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
+| **Phase state** | In progress |
+| **Current branch / PR** | `phase/8-release` / draft PR pending first task commit |
+| **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
 | **Days left to submission** | 2 (submission Sun 29 Nov) |
-| **Next action** | Agent: merge green [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) with a merge commit under the owner's explicit chat approval, tag `v0.9.0` on `main`, then start Phase 8 from updated `main`. |
+| **Next action** | Agent: commit P8.1 setup guide, open a draft Phase 8 PR, then write P8.2 usage guide and continue the release checklist. |
 
 ## Milestones
 
@@ -22,7 +22,7 @@
 | M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
-| M4 | Evaluated | D4 ~13:00 | Gate review (PR #11) | v0.9.0 |
+| M4 | Evaluated | D4 ~13:00 | Done (PR #11 merged 27 Nov) | v0.9.0 |
 | M5 | Release | D4 night | Not started | v1.0.0 |
 
 ## Phases
@@ -39,23 +39,25 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | Gate review | ☑ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): final correction passed full Docker gate and remote CI |
-| 8 | Docs, demo, release | Not started | ☐ | ☐ | |
+| 7 | Evaluation | Done | ☑ | ☑ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) merged as `353699f` (owner authorized in chat); tag `v0.9.0` |
+| 8 | Docs, demo, release | In progress | ☐ | ☐ | `phase/8-release` |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
+Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
-- [x] P7.1 Freeze scenarios and ground truth before the first evaluation run
-- [x] P7.2 Scenario runner with repeated scans and comparison reuse
-- [x] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
-- [x] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
-- [x] P7.5 Full five-repeat evaluation and committed final results
-- [x] P7.6 Investigate misses without changing ground truth (no misses)
-- [x] P7.7 Refresh demo fallback from final runs
-- [x] P7.8 Fill Security Analysis from committed metrics
-- [x] P7.9 Docs, status, worklog and changelog
-- [x] Gate: full Docker suite passed after the output-spec correction
+- [x] P8.1 Setup guide
+- [ ] P8.2 Usage guide
+- [ ] P8.3 As-built architecture
+- [ ] P8.4 Security Analysis discussion
+- [ ] P8.5 PowerShell demo helper
+- [ ] P8.6 Fallback refresh
+- [ ] P8.7 Fresh-clone and offline rehearsals
+- [ ] P8.8 Release hygiene
+- [ ] P8.9 Traceability statuses
+- [ ] P8.10 Submission package
+- [ ] P8.11 Final status, worklog and tag after owner approval
+- [ ] Gate: release tests, rehearsals, docs and submission checks
 
 ## Blockers
 

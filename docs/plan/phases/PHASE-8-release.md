@@ -21,7 +21,7 @@ reliably on the owner's laptop, online or offline, with a fallback.
 
 ## Tasks
 
-- [ ] **P8.1 `docs/guides/SETUP.md`** — prerequisites (Windows 10/11, Docker Desktop + WSL2,
+- [x] **P8.1 `docs/guides/SETUP.md`** — prerequisites (Windows 10/11, Docker Desktop + WSL2,
   Python ≥ 3.11, Node/npm only for prep), clone, `scripts/setup.ps1`, `env build`, `prep`,
   `doctor`, troubleshooting table (Docker not running, execution policy, CRLF, strace permission,
   ports), offline operation notes.

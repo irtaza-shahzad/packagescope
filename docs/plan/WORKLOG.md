@@ -604,3 +604,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** None in the Phase 7 gate. M4 tag must be pushed after the merge.
 
 **Next step:** Commit/push this gate record, update PR #11's Level C line, merge with a merge commit, tag M4, and start Phase 8.
+### 2026-11-27 03:32 (UTC+5) — Phase 7 merge and Phase 8 setup guide — Phase 8 agent
+
+**Goal of session:** Merge clean Phase 7 under the owner's approval, tag M4 and begin release documentation.
+
+**Done:** Final PR #11 review found two presentation gaps and corrected them in `959290e`: the CLI now prints metrics and the scenario summary shows expected and observed findings. Fresh Level B and C passed, remote CI was green, and the owner had explicitly authorized a clean merge. Merged [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) as `353699f`, fast-forwarded `main`, pushed annotated M4 tag `v0.9.0`, and created/pushed `phase/8-release` from that mainline. Wrote the Windows setup guide and corrected `scripts/setup.ps1` to explain that activation must be run separately in the calling terminal.
+
+**Files changed:** `docs/guides/SETUP.md`, `scripts/setup.ps1`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`. Prior Phase 7 correction touched CLI, output renderer, smoke test and final summary.
+
+**Commits made:** `959290e` Phase 7 presentation fix, `6d77f4f` Phase 7 gate record, `353699f` PR #11 merge; this entry accompanies P8.1.
+
+**Tests / checks run (paste summary lines):** Phase 7 corrected Level B `32 passed in 322.57s`; Level C `326 passed, 1 skipped in 317.62s`; all five GitHub checks green. P8.1 Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 19.41s`.
+
+**Decisions / spec changes:** The M4 tag follows ROADMAP and the Phase 7 exit milestone. Setup guide keeps host package execution forbidden and explains the internal Docker network. No architecture or safety flag changed.
+
+**Open issues / risks:** Phase 8 remaining tasks include usage and architecture docs, demo script, rehearsals, release hygiene and submission package. The setup guide has not yet been verified in a fresh clone; that is P8.7.
+
+**Next step:** Commit/push P8.1, open the draft Phase 8 PR, then implement P8.2 usage guide.
