@@ -22,7 +22,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 
 - [x] **P6.1** Finalize `report.json` / `comparison.json` builders; deterministic ordering;
   `schemas/report.schema.json` and `schemas/comparison.schema.json` *(Should)*.
-- [ ] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
+- [x] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
   inline code spans using a fence longer than any backtick run in the value; evidence in fenced
   blocks (fence length chosen the same way). Tables escape `|`.
 - [ ] **P6.3** `report/html.py` + `templates/report.html.j2`, `comparison.html.j2`:

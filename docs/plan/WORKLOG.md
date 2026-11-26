@@ -336,3 +336,19 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** None for P6.1. Phase 6 Markdown/HTML rendering and fallback outputs remain.
 
 **Next step:** Commit/push P6.1, open the draft Phase 6 PR, then implement P6.2.
+
+### 2026-11-26 — Phase 6 Markdown report checkpoint — Phase 6 agent
+
+**Goal of session:** Publish the first Phase 6 task and render scan evidence in Markdown.
+
+**Done:** Pushed P6.1 as `4b08604` and opened draft [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9). P6.2 renders the scan contract's section order, separates attempted connections from confirmed deliveries, includes raw evidence locations and coverage, and marks incomplete runs explicitly. Dynamic backtick fences and table escaping keep package text inside Markdown data cells. Added the reviewed S2 golden output.
+
+**Files changed:** `src/packagescope/report/markdown.py`, `tests/unit/test_{markdown,never_clean}.py`, `tests/fixtures/reports/S2.report.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `155 files already formatted`; `pytest -q` -> `282 passed, 31 skipped in 29.22s`. Focused Markdown tests: `6 passed`.
+
+**Decisions / spec changes:** No contract field or verdict changes. The readable report distinguishes absent findings on a completed test from absent findings after an incomplete test.
+
+**Open issues / risks:** HTML, comparison rendering, CLI wiring and fallback samples remain on this phase branch.
+
+**Next step:** Commit/push P6.2, then finish P6.3–P6.7 and run the full gate.

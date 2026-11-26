@@ -9,10 +9,10 @@
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 6 — reports** ([spec](phases/PHASE-6-reports.md)) |
 | **Phase state** | In progress |
-| **Current branch / PR** | `phase/6-reports` / PR pending first task commit |
+| **Current branch / PR** | `phase/6-reports` / [draft PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) |
 | **Latest tag** | `v0.2.0` (M2, on `main` at `fad8c46`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit P6.1 and open a draft PR, then implement P6.2 Markdown rendering. M3 tag follows owner merge of Phase 6. |
+| **Next action** | Agent: commit P6.2 Markdown rendering, then finish HTML and comparison rendering. M3 tag follows owner merge of Phase 6. |
 
 ## Milestones
 
@@ -38,7 +38,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 3 | Rules + verdict + use phase | Done | ☑ | ☑ | [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6) merged (owner approved in chat); tag `v0.2.0` |
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
-| 6 | Reports | In progress | ☐ | ☐ | `phase/6-reports` |
+| 6 | Reports | In progress | ☐ | ☐ | [draft PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) |
 | 7 | Evaluation | Not started | ☐ | ☐ | |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
@@ -47,7 +47,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 Phase 6 — see [`phases/PHASE-6-reports.md`](phases/PHASE-6-reports.md)
 
 - [x] P6.1 Finalize JSON builders, deterministic ordering, schemas and tests
-- [ ] P6.2 Markdown scan rendering and escaping
+- [x] P6.2 Markdown scan rendering and escaping
 - [ ] P6.3 Standalone HTML scan rendering and escaping
 - [ ] P6.4 Comparison rendering in Markdown and HTML
 - [ ] P6.5 `packagescope report <dir>` offline re-render command
