@@ -34,7 +34,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 - [x] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
   findings delta, advisory delta, links (relative paths) to both scan reports.
 - [x] **P6.5** `packagescope report <dir> [--format]` re-render command.
-- [ ] **P6.6** Console output polish (CLI-SPEC example).
+- [x] **P6.6** Console output polish (CLI-SPEC example).
 - [ ] **P6.7** Generate sample outputs for S1–S4, C1–C3 and commit them to
   `docs/demo/fallback/` (initial version; refreshed in Phase 8).
 - [ ] **P6.8** Docs/STATUS/WORKLOG/CHANGELOG.
