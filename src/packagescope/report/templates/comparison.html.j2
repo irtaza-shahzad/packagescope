@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackageScope comparison - {{ comparison.package }} {{ comparison.old.version }} to {{ comparison.new.version }}</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18212c;background:#f4f6f8}*{box-sizing:border-box}
+body{margin:0}main{max-width:1120px;margin:auto;padding:2rem 1.2rem 5rem}h1{font-size:2rem;margin-bottom:.2rem}
+h2{margin-top:2.5rem;border-bottom:1px solid #ccd5de;padding-bottom:.3rem}h3{margin-top:1.5rem}
+.meta{color:#536579}.banner{padding:1.2rem 1.4rem;border:2px solid #8a3030;border-radius:.5rem;background:#ffeded}
+.banner.inconclusive{border-color:#a76b16;background:#fff3d8}.banner.conclusive{border-color:#607461;background:#e9f0e9}
+.headline{font-size:1.25rem;font-weight:650}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;border-bottom:1px solid #d5dce4;padding:.45rem .55rem;vertical-align:top}th{background:#e9edf2}
+tr:nth-child(even){background:#f8fafb}code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid #b8c5d1;border-radius:1rem;padding:.1rem .55rem;white-space:nowrap}
+.severity-high,.severity-critical{color:#9c1c1c;font-weight:700}.severity-medium,.severity-moderate{color:#8c5700;font-weight:700}
+.disclaimer{border-left:4px solid #607461;padding:.3rem 1rem;background:#eef1f4}
+</style></head><body><main>
+<h1>PackageScope comparison - {{ comparison.package }} {{ comparison.old.version }} to {{ comparison.new.version }}</h1>
+<p class="meta">Generated <time>{{ comparison.generated_at }}</time></p>
+<div class="banner {{ comparison.comparison_status }}"><strong>Status: {{ comparison.comparison_status }}</strong>
+{% for reason in comparison.inconclusive_reasons %}<p>Reason: <code>{{ reason }}</code></p>{% endfor %}
+{% for warning in comparison.warnings %}<p>Warning: <code>{{ warning }}</code></p>{% endfor %}</div>
+<p class="headline">{{ comparison.headline }}</p>
+<h2>Verdict change</h2><p><strong>{{ comparison.verdict_change['from'] }}</strong> → <strong>{{ comparison.verdict_change.to }}</strong></p>
+{% for key,title in [('added','Added actions'),('phase_changed','Phase-changed actions'),('removed','Removed actions'),('not_observed_incomplete','Not observed because the new run was incomplete')] %}
+<h2>{{ title }}</h2>
+{% set items = comparison.changes[key] %}
+{% if items %}<div class="scroll"><table><thead><tr><th>Action</th><th>Old phases</th><th>New phases</th><th>Rules</th></tr></thead><tbody>
+{% for item in items %}<tr><td><code>{{ item.signature }}</code></td><td>{% for phase in item.old_phases or [] %}<span class="badge">{{ phase }}</span>{% endfor %}</td><td>{% for phase in item.new_phases or [] %}<span class="badge">{{ phase }}</span>{% endfor %}</td><td>{{ item.rule_ids|join(', ') }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>None observed.</p>{% endif %}
+{% endfor %}
+<h2>Findings delta</h2>
+{% for key,title in [('new','New'),('resolved','Resolved'),('persisting','Persisting'),('not_observed_incomplete','Not observed because the new run was incomplete')] %}
+<h3>{{ title }}</h3>{% set items = comparison.findings_delta[key] %}
+{% if items %}<div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Phase</th><th>Target</th><th>Title</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td class="severity-{{ item.severity|lower }}">{{ item.severity }}</td><td>{{ item.rule_id }}</td><td><span class="badge">{{ item.phase }}</span></td><td><code>{{ item.target }}</code></td><td>{{ item.title }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>None.</p>{% endif %}{% endfor %}
+<h2>Advisory delta</h2><div class="scroll"><table><thead><tr><th>Side</th><th>Status</th><th>Counts</th></tr></thead><tbody>
+{% for side in ['old','new'] %}<tr><td>{{ side }}</td><td>{{ comparison.advisory_delta[side].status }}</td><td><code>{{ comparison.advisory_delta[side].counts }}</code></td></tr>{% endfor %}
+</tbody></table></div>
+{% for key,title in [('new_advisories','New advisories'),('resolved_advisories','Resolved advisories')] %}
+<h3>{{ title }}</h3>{% set items = comparison.advisory_delta[key] %}
+{% if items %}<div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Advisory</th><th>Package</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.ghsa or item.source_id }}</td><td class="severity-{{ item.severity|lower }}">{{ item.severity }}</td><td>{{ item.title }}</td><td>{{ item.package }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>None recorded.</p>{% endif %}{% endfor %}
+<h2>Lifecycle scripts</h2><p>Old: {{ comparison.lifecycle_scripts.old|join(', ') if comparison.lifecycle_scripts.old is not none else 'unavailable' }}</p>
+<p>New: {{ comparison.lifecycle_scripts.new|join(', ') if comparison.lifecycle_scripts.new is not none else 'unavailable' }}</p>
+<h2>Scan reports</h2><ul>
+{% for side in ['old','new'] %}<li>{{ side|title }}: {% if links.get(side)|relative_link %}<a href="{{ links[side]|urlencode }}" rel="noreferrer">Scan report</a>{% else %}<code>{{ comparison[side].run_dir }}</code>{% endif %}</li>{% endfor %}
+</ul>
+<h2>Disclaimer</h2><p class="disclaimer">Observed differences cover only the exercised functions and completed phases. PackageScope does not certify packages as safe.</p>
+</main></body></html>

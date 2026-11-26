@@ -16,7 +16,7 @@ from packagescope.catalog import CatalogError, IntegrityError, load_catalog, par
 from packagescope.prep.advisories import record_all
 from packagescope.prep.build_targets import build_controlled
 from packagescope.prep.vendor import PrepError, vendor_all
-from packagescope.report import console
+from packagescope.report import console, files
 from packagescope.sandbox import doctor, runner
 from packagescope.sandbox.docker import DockerClient, DockerError
 
@@ -263,6 +263,7 @@ def _run_options(args: argparse.Namespace, repeat_index: int = 1) -> runner.RunO
 
 
 def _cmd_scan(args: argparse.Namespace) -> int:
+    formats = files.parse_formats(args.format)
     repo_root = _repo_root(args)
     target = load_catalog(repo_root).resolve(args.spec)
     _run_options(args)
@@ -275,7 +276,15 @@ def _cmd_scan(args: argparse.Namespace) -> int:
             raise DockerError(f"run {result.run_id} produced no report")
         report = result.report
         reports.append(report)
-        report_path = _display_path(result.run_dir / "report.json")
+        files.render_directory(result.run_dir, formats, repo_root)
+        preferred = (
+            "report.html"
+            if "html" in formats
+            else "report.md"
+            if "md" in formats
+            else "report.json"
+        )
+        report_path = _display_path(result.run_dir / preferred)
         if args.quiet:
             print(console.quiet_line(target.spec, report, report_path))
             continue
@@ -308,13 +317,22 @@ def _compare_side(
     result = runner.run_scan(repo_root, target, _run_options(args), client or DockerClient())
     if result.report is None:
         raise DockerError(f"run {result.run_id} produced no report")
+    files.render_directory(result.run_dir, files.parse_formats(args.format), repo_root)
     if not args.quiet:
-        report_path = _display_path(result.run_dir / "report.json")
+        preferred = (
+            "report.html"
+            if "html" in files.parse_formats(args.format)
+            else "report.md"
+            if "md" in files.parse_formats(args.format)
+            else "report.json"
+        )
+        report_path = _display_path(result.run_dir / preferred)
         print(console.quiet_line(spec, result.report, report_path))
     return compare.ScanResult(result.run_dir, result.report, result.manifest)
 
 
 def _cmd_compare(args: argparse.Namespace) -> int:
+    formats = files.parse_formats(args.format)
     repo_root = _repo_root(args)
     old_name, _ = parse_spec(args.old_spec)
     new_name, _ = parse_spec(args.new_spec)
@@ -330,13 +348,28 @@ def _cmd_compare(args: argparse.Namespace) -> int:
     out = Path(args.out) if Path(args.out).is_absolute() else repo_root / args.out
     name = compare.comparison_dir_name(new.name, old.version, new.version)
     path = compare.write_comparison(out / name, comparison)
-    report_path = _display_path(path)
+    files.render_directory(path.parent, formats, repo_root)
+    preferred = (
+        "comparison.html"
+        if "html" in formats
+        else "comparison.md"
+        if "md" in formats
+        else "comparison.json"
+    )
+    report_path = _display_path(path.parent / preferred)
     if args.quiet:
         print(console.compare_quiet_line(comparison, report_path))
     else:
         for line in console.compare_summary(comparison, report_path):
             print(line)
     return int(comparison["exit_code"])
+
+
+def _cmd_report(args: argparse.Namespace) -> int:
+    formats = files.parse_formats(args.format)
+    for path in files.render_directory(Path(args.dir), formats):
+        print(f"wrote {_display_path(path)}")
+    return EXIT_OK
 
 
 def _cmd_list(args: argparse.Namespace) -> int:
@@ -401,6 +434,7 @@ HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "env": _cmd_env,
     "list": _cmd_list,
     "prep": _cmd_prep,
+    "report": _cmd_report,
     "scan": _cmd_scan,
 }
 
@@ -409,7 +443,7 @@ def _dispatch(args: argparse.Namespace) -> int:
     handler = HANDLERS.get(args.command, _not_implemented)
     try:
         return handler(args)
-    except (CatalogError, compare.CompareError) as exc:
+    except (CatalogError, compare.CompareError, files.ReportError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
     except (config.RepoRootError, IntegrityError, DockerError, PolicyError, PrepError) as exc:

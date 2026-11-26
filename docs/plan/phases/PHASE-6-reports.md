@@ -20,24 +20,24 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 
 ## Tasks
 
-- [ ] **P6.1** Finalize `report.json` / `comparison.json` builders; deterministic ordering;
+- [x] **P6.1** Finalize `report.json` / `comparison.json` builders; deterministic ordering;
   `schemas/report.schema.json` and `schemas/comparison.schema.json` *(Should)*.
-- [ ] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
+- [x] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
   inline code spans using a fence longer than any backtick run in the value; evidence in fenced
   blocks (fence length chosen the same way). Tables escape `|`.
-- [ ] **P6.3** `report/html.py` + `templates/report.html.j2`, `comparison.html.j2`:
+- [x] **P6.3** `report/html.py` + `templates/report.html.j2`, `comparison.html.j2`:
   Jinja2 `Environment(autoescape=True)`; single file; inline CSS; **no JavaScript, no external
   URLs** (advisory links are plain `<a href>` with `rel="noreferrer"`, they are not fetched).
   Severity colours, verdict banner (red REVIEW_REQUIRED, amber INCONCLUSIVE, green-grey
   NO_VIOLATIONS_OBSERVED with the disclaimer right under it), timeline table, collapsible evidence
   via `<details>` (no JS needed).
-- [ ] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
+- [x] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
   findings delta, advisory delta, links (relative paths) to both scan reports.
-- [ ] **P6.5** `packagescope report <dir> [--format]` re-render command.
-- [ ] **P6.6** Console output polish (CLI-SPEC example).
-- [ ] **P6.7** Generate sample outputs for S1–S4, C1–C3 and commit them to
+- [x] **P6.5** `packagescope report <dir> [--format]` re-render command.
+- [x] **P6.6** Console output polish (CLI-SPEC example).
+- [x] **P6.7** Generate sample outputs for S1–S4, C1–C3 and commit them to
   `docs/demo/fallback/` (initial version; refreshed in Phase 8).
-- [ ] **P6.8** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P6.8** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 

@@ -320,3 +320,85 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** The optional P5.9 flag remains deferred. No blocking issue found in the PR review.
 
 **Next step:** Merge PR #8 with a merge commit after its updated CI passes, then branch Phase 6 from updated `main`.
+
+### 2026-11-26 01:16 (UTC+5) — Phase 6 checkpoint — Phase 6 agent
+
+**Goal of session:** Merge reviewed Phase 5 and start report formats on the Phase 6 branch.
+
+**Done:** Merged [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) as merge commit `10910c5` after the host-prep correction, 293 full Docker tests and green CI. No tag is due until M3 after Phase 6. Branched and pushed `phase/6-reports` from updated `main`. P6.1 adds JSON Schemas for scan and comparison reports, validates all committed report fixtures, rejects missing required fields, and tests that the scan builder produces byte-identical JSON from fixed inputs. Existing JSON builders needed no contract change.
+
+**Files changed:** `schemas/{report,comparison}.schema.json`, `tests/unit/test_{report_schema,report_determinism}.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `146 files already formatted`; `pytest -q` -> `266 passed, 31 skipped in 15.69s`.
+
+**Decisions / spec changes:** Schemas implement DATA-CONTRACTS §7–8 and enforce `NO_VIOLATIONS_OBSERVED` only for complete scans with exit 0. No schema field names or verdict rules changed.
+
+**Open issues / risks:** None for P6.1. Phase 6 Markdown/HTML rendering and fallback outputs remain.
+
+**Next step:** Commit/push P6.1, open the draft Phase 6 PR, then implement P6.2.
+
+### 2026-11-26 — Phase 6 Markdown report checkpoint — Phase 6 agent
+
+**Goal of session:** Publish the first Phase 6 task and render scan evidence in Markdown.
+
+**Done:** Pushed P6.1 as `4b08604` and opened draft [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9). P6.2 renders the scan contract's section order, separates attempted connections from confirmed deliveries, includes raw evidence locations and coverage, and marks incomplete runs explicitly. Dynamic backtick fences and table escaping keep package text inside Markdown data cells. Added the reviewed S2 golden output.
+
+**Files changed:** `src/packagescope/report/markdown.py`, `tests/unit/test_{markdown,never_clean}.py`, `tests/fixtures/reports/S2.report.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `155 files already formatted`; `pytest -q` -> `282 passed, 31 skipped in 29.22s`. Focused Markdown tests: `6 passed`.
+
+**Decisions / spec changes:** No contract field or verdict changes. The readable report distinguishes absent findings on a completed test from absent findings after an incomplete test.
+
+**Open issues / risks:** HTML, comparison rendering, CLI wiring and fallback samples remain on this phase branch.
+
+**Next step:** Commit/push P6.2, then finish P6.3–P6.7 and run the full gate.
+
+### 2026-11-26 15:36 (UTC+5) — Phase 6 readable formats and CLI — Phase 6 agent
+
+**Goal of session:** Finish standalone report renderers and integrate readable formats into CLI workflows.
+
+**Done:** Pushed P6.2 `98b3097`, P6.3 `a96aff3`, and P6.4 `282f0ad` to draft PR #9. Scan HTML escapes package-controlled text, keeps CSS inline and presents evidence in native details blocks. Comparison Markdown/HTML separates added, phase-changed, removed and not-observed actions, findings and advisories. P6.5 adds offline `packagescope report <dir>`, validates format lists, writes MD/HTML by default from scans and comparisons, and points console output to HTML.
+
+**Files changed:** `src/packagescope/{cli.py,report/{markdown,html,files}.py,report/templates}`, `tests/unit/test_{html,comparison_render,report_cli,compare_cli,scan_pipeline}.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `155 files already formatted`; `pytest -q` -> `282 passed, 31 skipped in 16.34s`; `pytest --docker -q tests/integration tests/e2e` -> `31 passed in 301.62s (0:05:01)` (one Docker session). Focused rendering/CLI tests: `29 passed`.
+
+**Decisions / spec changes:** CLI-SPEC already specified default `json,md,html`, HTML console links, and offline re-rendering. Existing CLI tests now assert HTML paths and actual MD/HTML artifacts in line with that contract. No sandbox policy or verdict logic changed.
+
+**Open issues / risks:** Fallback samples, final console polish, full Docker gate and owner visual review remain.
+
+**Next step:** Commit/push P6.5, complete P6.6–P6.8, and prepare PR #9 for owner review.
+
+### 2026-11-26 15:49 (UTC+5) — Phase 6 fallback bundle — Phase 6 agent
+
+**Goal of session:** Produce real, offline demo fallback reports for the Phase 6 gate.
+
+**Done:** Pushed P6.5 `27699ef` and P6.6 `e170195`. Ran S1–S4 scans sequentially in Docker, then C1–C3 comparisons from those saved runs. Copied four scan JSON/MD/HTML reports plus manifests and three comparison JSON/MD/HTML reports to `docs/demo/fallback/`. The 14 readable files remained byte-identical after offline re-rendering; all comparison links resolve within the copied bundle. Added a test for this property. S1 was complete with zero findings; S2 and S3 were complete with seven findings each; S4 timed out in use and remained `INCONCLUSIVE` with zero recorded findings. C1–C3 exited 1 due to new findings in the compared versions.
+
+**Files changed:** `docs/demo/fallback/` (26 files including index), `src/packagescope/report/files.py`, `tests/unit/test_fallback_reports.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `283 passed, 31 skipped in 17.23s`; full `pytest --docker -q` -> `314 passed in 282.95s (0:04:42)` (one Docker session). Offline fallback regeneration: `rendered_files=14 changed=0`.
+
+**Decisions / spec changes:** Fallback samples keep the original run directory names so comparison links remain relative and offline re-rendering is byte-identical. Raw traces remain in ignored `runs/fallback-source/`; raw evidence lines are embedded in reports. No ground truth or evaluation threshold changed.
+
+**Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is still required by the Phase 6 gate; final documentation and PR checklist remain.
+
+**Next step:** Commit/push P6.7, finish P6.8, then present PR #9 and the three HTML reports for owner review.
+
+### 2026-11-26 15:52 (UTC+5) — Phase 6 gate handoff — Phase 6 agent
+
+**Goal of session:** Finish Phase 6 documentation and prepare the owner review handoff.
+
+**Done:** Pushed P6.7 `1dc0459`. Updated the root README with report formats and the offline re-render command, and indexed the generated fallback bundle. P6.1–P6.8 are complete. The technical gate passed; the owner must still open S2, S4 and C1 HTML and confirm the two-minute usability check before approving Phase 6. PR #9 is being prepared for review; Phase 7 has not started.
+
+**Files changed:** `README.md`, `docs/README.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md` (earlier Phase 6 task commits contain the renderer and sample changes).
+
+**Commits made:** `4b08604` P6.1, `98b3097` P6.2, `a96aff3` P6.3, `282f0ad` P6.4, `27699ef` P6.5, `e170195` P6.6, `1dc0459` P6.7; this documentation handoff is P6.8.
+
+**Tests / checks run (paste summary lines):** Fresh Level A before P6.8: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `283 passed, 31 skipped in 18.16s`. Latest full Level C: `pytest --docker -q` -> `314 passed in 282.95s (0:04:42)`.
+
+**Decisions / spec changes:** README and documentation index now describe the implemented report command and existing fallback reports. No contract, safety flag, ground truth or threshold changed.
+
+**Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is pending. Headless Chrome failed to render a screenshot in this tool sandbox (GPU process unusable), and the desktop helper was unavailable; structural, escaping, offline re-render and full Docker tests passed. This does not replace the owner usability check.
+
+**Next step:** Commit/push P6.8, wait for PR #9 CI, mark it ready, and ask the owner to inspect the three HTML reports. After owner approval and merge, tag M3 on `main`; only then start Phase 7.

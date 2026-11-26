@@ -240,6 +240,8 @@ def compare_summary(comparison: dict[str, Any], report_path: str) -> list[str]:
             f"vulnerable package(s); {len(advisory.get('new_advisories') or [])} new, "
             f"{len(advisory.get('resolved_advisories') or [])} resolved"
         )
+    else:
+        lines.append(f"{_label('Advisories')}UNAVAILABLE for one or both versions; delta unknown")
     scripts = comparison.get("lifecycle_scripts") or {}
     if scripts.get("old") is not None and scripts.get("new") is not None:
         added = sorted(set(scripts["new"]) - set(scripts["old"]))

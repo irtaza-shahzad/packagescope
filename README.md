@@ -73,7 +73,13 @@ packagescope env build
 packagescope prep
 packagescope advisory lodash@4.17.20   # reads the recorded audit snapshot offline
 packagescope compare datefmt-demo@1.0.0 datefmt-demo@1.1.0
+packagescope scan datefmt-demo@1.3.0 --use-timeout 10
+packagescope report runs\YOUR-RUN-ID --format md,html  # replace with the printed run directory
 ```
+
+`scan` and `compare` write JSON, Markdown and standalone HTML by default; `--format json`
+keeps only the JSON output. Start with `report.html` or `comparison.html` in the printed run
+directory. The [fallback report set](docs/demo/fallback/README.md) has S1–S4 and C1–C3 examples.
 
 ## For AI coding agents
 

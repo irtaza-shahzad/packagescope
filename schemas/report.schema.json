@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://packagescope.invalid/schemas/report.schema.json",
+  "title": "PackageScope scan report",
+  "type": "object",
+  "required": [
+    "schema_version", "report_type", "generated_at", "run_id", "package", "verdict",
+    "verdict_text", "completeness", "incompleteness_reasons", "incompleteness_texts",
+    "exit_code", "headline", "phases", "findings", "observed_actions", "network",
+    "advisory", "coverage", "timing", "stats", "manifest_file", "disclaimer"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_type": {"const": "scan"},
+    "generated_at": {"type": "string"},
+    "run_id": {"type": "string"},
+    "package": {
+      "type": "object",
+      "required": ["name", "version", "kind"],
+      "properties": {
+        "name": {"type": "string"}, "version": {"type": "string"},
+        "kind": {"enum": ["controlled", "real"]}
+      }
+    },
+    "verdict": {"enum": ["REVIEW_REQUIRED", "NO_VIOLATIONS_OBSERVED", "INCONCLUSIVE"]},
+    "verdict_text": {"type": "string"},
+    "completeness": {"enum": ["complete", "partial", "incomplete"]},
+    "incompleteness_reasons": {"type": "array", "items": {"type": "string"}},
+    "incompleteness_texts": {"type": "object", "additionalProperties": {"type": "string"}},
+    "exit_code": {"enum": [0, 1, 3]},
+    "headline": {"type": "string"},
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["phase", "status", "exit_code", "duration_s", "trace_file", "parse"],
+        "properties": {
+          "phase": {"enum": ["install", "use"]},
+          "status": {"type": "string"},
+          "exit_code": {"type": ["integer", "null"]},
+          "duration_s": {"type": ["number", "null"]},
+          "trace_file": {"type": ["string", "null"]},
+          "parse": {"type": "object"}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rule_id", "severity", "phase", "title", "description", "target", "first_t_rel_s", "count", "event_ids", "evidence", "extra"],
+        "properties": {
+          "id": {"type": "string"}, "rule_id": {"type": "string"},
+          "severity": {"enum": ["high", "medium", "low"]},
+          "phase": {"enum": ["install", "use", "unknown"]},
+          "target": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "object", "required": ["file", "line", "raw", "outcome"]}}
+        }
+      }
+    },
+    "observed_actions": {"type": "array", "items": {"type": "object", "required": ["signature", "phase", "category", "action", "target"]}},
+    "network": {"type": "object", "required": ["attempts", "deliveries", "collector_available"]},
+    "advisory": {"type": "object", "required": ["status", "counts", "advisories"]},
+    "coverage": {"type": "object", "required": ["tested", "not_tested"]},
+    "timing": {"type": "object", "required": ["sandbox_s", "install_s", "use_s", "analysis_s", "total_s"]},
+    "stats": {"type": "object", "required": ["events", "observed_actions", "findings_by_severity"]},
+    "manifest_file": {"const": "manifest.json"},
+    "disclaimer": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"verdict": {"const": "NO_VIOLATIONS_OBSERVED"}}},
+     "then": {"properties": {"completeness": {"const": "complete"}, "exit_code": {"const": 0}}}},
+    {"if": {"properties": {"verdict": {"const": "INCONCLUSIVE"}}},
+     "then": {"properties": {"exit_code": {"const": 3}}}},
+    {"if": {"properties": {"verdict": {"const": "REVIEW_REQUIRED"}}},
+     "then": {"properties": {"exit_code": {"const": 1}}}}
+  ]
+}

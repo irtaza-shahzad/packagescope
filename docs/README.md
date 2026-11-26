@@ -70,6 +70,7 @@ current phase file points to.
 | Document | Purpose |
 |---|---|
 | [`demo/DEMO-SCRIPT.md`](demo/DEMO-SCRIPT.md) | Step-by-step in-class demo with fallback plan |
+| [`demo/fallback/README.md`](demo/fallback/README.md) | Initial offline S1–S4 and C1–C3 report set; refresh in Phase 8 |
 | [`demo/VIVA-QA.md`](demo/VIVA-QA.md) | Likely evaluator questions with prepared answers |
 | [`deliverables/SUBMISSION-CHECKLIST.md`](deliverables/SUBMISSION-CHECKLIST.md) | Everything that must exist before submitting on 29 Nov |
 | [`GLOSSARY.md`](GLOSSARY.md) | Terms used across the project |
@@ -80,4 +81,3 @@ current phase file points to.
 |---|---|---|
 | `guides/SETUP.md` | Phase 8 | Installation and preparation instructions (course deliverable: "instructions on how to run") |
 | `guides/USAGE.md` | Phase 8 | How to scan, compare, evaluate, read reports |
-| `demo/fallback/` | Phase 7–8 | Pre-generated reports to show if live demo fails |

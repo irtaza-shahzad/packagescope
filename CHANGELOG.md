@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format:
 ## [Unreleased]
 
 ### Added
+- Markdown scan reports with phase timeline, separated network attempts and deliveries,
+  finding evidence, coverage, and reproducibility details.
+- Standalone HTML scan reports with escaped package text, inline styling and collapsible evidence.
+- Markdown and HTML version comparisons showing action, finding and advisory changes with
+  phase labels and links to both scan reports.
+- `packagescope report <dir>` regenerates readable formats from saved JSON without rerunning
+  the sandbox; `scan` and `compare` write Markdown and HTML by default.
+- Comparison console summaries state when an advisory delta is unknown because a recorded
+  audit result is unavailable.
+- Offline fallback reports for S1–S4 and C1–C3 with saved JSON, Markdown, HTML and scan manifests.
 - Project plan and documentation set: PRD, scope decisions, requirements and traceability,
   architecture and specifications, ADR-0001..0007, roadmap, status tracker, work log, risk
   register, phase files 0–8, test strategy, evaluation plan, threat model, safety policy,
@@ -66,6 +76,8 @@ All notable changes to this project are documented here. Format:
   read from each tarball's `package.json` on the host without extracting or running anything.
 - Four real, dependency-free package versions (lodash 4.17.20/4.17.21 and minimist
   1.2.5/1.2.8), vetted with registry metadata and vendored as hash-locked tarballs.
+- JSON Schemas for scan and comparison reports, including required fields and the rule that a
+  `NO_VIOLATIONS_OBSERVED` report must have a complete test and exit code 0.
 - Recorded `npm audit` snapshots prepared in temporary lockfile-only projects, an offline
   `packagescope advisory` command, and advisory summaries in scans and comparisons. Missing,
   malformed and unpublished results are labelled unavailable.
