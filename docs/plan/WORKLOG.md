@@ -368,3 +368,19 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fallback samples, final console polish, full Docker gate and owner visual review remain.
 
 **Next step:** Commit/push P6.5, complete P6.6–P6.8, and prepare PR #9 for owner review.
+
+### 2026-11-26 15:49 (UTC+5) — Phase 6 fallback bundle — Phase 6 agent
+
+**Goal of session:** Produce real, offline demo fallback reports for the Phase 6 gate.
+
+**Done:** Pushed P6.5 `27699ef` and P6.6 `e170195`. Ran S1–S4 scans sequentially in Docker, then C1–C3 comparisons from those saved runs. Copied four scan JSON/MD/HTML reports plus manifests and three comparison JSON/MD/HTML reports to `docs/demo/fallback/`. The 14 readable files remained byte-identical after offline re-rendering; all comparison links resolve within the copied bundle. Added a test for this property. S1 was complete with zero findings; S2 and S3 were complete with seven findings each; S4 timed out in use and remained `INCONCLUSIVE` with zero recorded findings. C1–C3 exited 1 due to new findings in the compared versions.
+
+**Files changed:** `docs/demo/fallback/` (26 files including index), `src/packagescope/report/files.py`, `tests/unit/test_fallback_reports.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `283 passed, 31 skipped in 17.23s`; full `pytest --docker -q` -> `314 passed in 282.95s (0:04:42)` (one Docker session). Offline fallback regeneration: `rendered_files=14 changed=0`.
+
+**Decisions / spec changes:** Fallback samples keep the original run directory names so comparison links remain relative and offline re-rendering is byte-identical. Raw traces remain in ignored `runs/fallback-source/`; raw evidence lines are embedded in reports. No ground truth or evaluation threshold changed.
+
+**Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is still required by the Phase 6 gate; final documentation and PR checklist remain.
+
+**Next step:** Commit/push P6.7, finish P6.8, then present PR #9 and the three HTML reports for owner review.

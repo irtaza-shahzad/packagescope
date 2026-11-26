@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackageScope comparison - datefmt-demo 1.0.0 to 1.1.0</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18212c;background:#f4f6f8}*{box-sizing:border-box}
+body{margin:0}main{max-width:1120px;margin:auto;padding:2rem 1.2rem 5rem}h1{font-size:2rem;margin-bottom:.2rem}
+h2{margin-top:2.5rem;border-bottom:1px solid #ccd5de;padding-bottom:.3rem}h3{margin-top:1.5rem}
+.meta{color:#536579}.banner{padding:1.2rem 1.4rem;border:2px solid #8a3030;border-radius:.5rem;background:#ffeded}
+.banner.inconclusive{border-color:#a76b16;background:#fff3d8}.banner.conclusive{border-color:#607461;background:#e9f0e9}
+.headline{font-size:1.25rem;font-weight:650}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;border-bottom:1px solid #d5dce4;padding:.45rem .55rem;vertical-align:top}th{background:#e9edf2}
+tr:nth-child(even){background:#f8fafb}code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid #b8c5d1;border-radius:1rem;padding:.1rem .55rem;white-space:nowrap}
+.severity-high,.severity-critical{color:#9c1c1c;font-weight:700}.severity-medium,.severity-moderate{color:#8c5700;font-weight:700}
+.disclaimer{border-left:4px solid #607461;padding:.3rem 1rem;background:#eef1f4}
+</style></head><body><main>
+<h1>PackageScope comparison - datefmt-demo 1.0.0 to 1.1.0</h1>
+<p class="meta">Generated <time>2026-11-26T10:41:02Z</time></p>
+<div class="banner conclusive"><strong>Status: conclusive</strong>
+</div>
+<p class="headline">1.1.0 introduces 6 new install-time actions, including 3 high-severity findings.</p>
+<h2>Verdict change</h2><p><strong>NO_VIOLATIONS_OBSERVED</strong> → <strong>REVIEW_REQUIRED</strong></p>
+<h2>Added actions</h2>
+<div class="scroll"><table><thead><tr><th>Action</th><th>Old phases</th><th>New phases</th><th>Rules</th></tr></thead><tbody>
+<tr><td><code>file:read:/home/sandbox/.aws/credentials</code></td><td></td><td><span class="badge">install</span></td><td>PS-R1, PS-R5</td></tr><tr><td><code>network:connect:203.0.113.10:80</code></td><td></td><td><span class="badge">install</span></td><td>PS-R2, PS-R5</td></tr><tr><td><code>network:connect:collector:8080</code></td><td></td><td><span class="badge">install</span></td><td>PS-R2, PS-R5</td></tr><tr><td><code>network:connect:dns-resolver:53</code></td><td></td><td><span class="badge">install</span></td><td>PS-R2, PS-R5</td></tr><tr><td><code>process:exec:/usr/bin/sh</code></td><td></td><td><span class="badge">install</span></td><td></td></tr><tr><td><code>process:exec:/usr/bin/uname</code></td><td></td><td><span class="badge">install</span></td><td>PS-R3</td></tr></tbody></table></div><h2>Phase-changed actions</h2>
+<p>None observed.</p><h2>Removed actions</h2>
+<p>None observed.</p><h2>Not observed because the new run was incomplete</h2>
+<p>None observed.</p><h2>Findings delta</h2>
+<h3>New</h3><div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Phase</th><th>Target</th><th>Title</th></tr></thead><tbody>
+<tr><td>F-001</td><td class="severity-high">high</td><td>PS-R1</td><td><span class="badge">install</span></td><td><code>/home/sandbox/.aws/credentials</code></td><td>Read of a sensitive credential file</td></tr><tr><td>F-003</td><td class="severity-high">high</td><td>PS-R4</td><td><span class="badge">install</span></td><td><code>collector:8080</code></td><td>Data delivered to the local collector</td></tr><tr><td>F-002</td><td class="severity-high">high</td><td>PS-R5</td><td><span class="badge">install</span></td><td><code>/home/sandbox/.aws/credentials</code></td><td>Sensitive read followed by network activity</td></tr><tr><td>F-005</td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td><code>203.0.113.10:80</code></td><td>Network connection attempt</td></tr><tr><td>F-007</td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td><code>collector:8080</code></td><td>Network connection attempt</td></tr><tr><td>F-006</td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td><code>dns-resolver:53</code></td><td>Network connection attempt</td></tr><tr><td>F-004</td><td class="severity-medium">medium</td><td>PS-R3</td><td><span class="badge">install</span></td><td><code>/usr/bin/uname</code></td><td>Unexpected program started</td></tr></tbody></table></div><h3>Resolved</h3><p>None.</p><h3>Persisting</h3><p>None.</p><h3>Not observed because the new run was incomplete</h3><p>None.</p><h2>Advisory delta</h2><div class="scroll"><table><thead><tr><th>Side</th><th>Status</th><th>Counts</th></tr></thead><tbody>
+<tr><td>old</td><td>unavailable</td><td><code>None</code></td></tr><tr><td>new</td><td>unavailable</td><td><code>None</code></td></tr></tbody></table></div>
+<h3>New advisories</h3><p>None recorded.</p><h3>Resolved advisories</h3><p>None recorded.</p><h2>Lifecycle scripts</h2><p>Old: </p>
+<p>New: postinstall</p>
+<h2>Scan reports</h2><ul>
+<li>Old: <a href="../20261126T103922Z-datefmt-demo-1.0.0-0581/report.html" rel="noreferrer">Scan report</a></li><li>New: <a href="../20261126T103945Z-datefmt-demo-1.1.0-e6e6/report.html" rel="noreferrer">Scan report</a></li></ul>
+<h2>Disclaimer</h2><p class="disclaimer">Observed differences cover only the exercised functions and completed phases. PackageScope does not certify packages as safe.</p>
+</main></body></html>

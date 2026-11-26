@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackageScope report - datefmt-demo@1.1.0</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18212c;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:2rem 1.2rem 5rem}
+h1{font-size:2rem;margin-bottom:.2rem}h2{margin-top:2.7rem;border-bottom:1px solid #ccd5de;padding-bottom:.3rem}
+h3{margin:1.7rem 0 .5rem}.muted{color:#536579}.meta{margin:.1rem 0 1.4rem}
+.banner{padding:1.2rem 1.4rem;border:2px solid #8a3030;border-radius:.5rem;background:#ffeded}
+.banner.inconclusive{border-color:#a76b16;background:#fff3d8}
+.banner.no_violations_observed{border-color:#607461;background:#e9f0e9}
+.banner strong{font-size:1.3rem}.banner p{margin:.4rem 0}
+.headline{font-size:1.25rem;font-weight:650;margin:1.5rem 0}
+.disclaimer{border-left:4px solid #607461;padding:.3rem 1rem;background:#eef1f4}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;border-bottom:1px solid #d5dce4;padding:.45rem .55rem;vertical-align:top}
+th{background:#e9edf2}tr:nth-child(even){background:#f8fafb}
+code,pre{font: .9em/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172331;color:#f3f5f7;padding:1rem;border-radius:.3rem}
+.severity-high,.severity-critical{color:#9c1c1c;font-weight:700}
+.severity-medium,.severity-moderate{color:#8c5700;font-weight:700}
+.severity-low{color:#2f6264;font-weight:700}.badge{display:inline-block;border:1px solid #b8c5d1;border-radius:1rem;padding:.1rem .55rem;white-space:nowrap}
+details{margin:.6rem 0;border:1px solid #ccd5de;border-radius:.35rem;padding:.55rem .8rem}
+summary{cursor:pointer;font-weight:600}ul{padding-left:1.3rem}li{margin:.3rem 0}
+</style>
+</head>
+<body><main>
+<h1>PackageScope report - datefmt-demo@1.1.0</h1>
+<p class="meta">Run <code>20261126T103945Z-datefmt-demo-1.1.0-e6e6</code> · Generated <time>2026-11-26T10:39:56Z</time></p>
+<div class="banner review_required">
+  <strong>Verdict: REVIEW_REQUIRED</strong> <span class="badge">complete</span>
+  <p>Review required: PackageScope observed behaviour that matches its security rules.</p>
+</div>
+<p class="headline">7 finding(s) (3 high, 4 medium) during installation; canary credential delivered to local collector.</p>
+
+<h2>Known advisories</h2>
+<p>UNAVAILABLE (not_published): package is not published to the npm registry</p>
+<h2>Findings</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Phase</th><th>Time</th><th>Target</th><th>Process</th></tr></thead><tbody>
+<tr><td><a href="#F-001">F-001</a></td><td class="severity-high">high</td><td>PS-R1</td><td><span class="badge">install</span></td><td>+3.89s</td><td><code>/home/sandbox/.aws/credentials</code></td><td><code>node lib/setup.js</code></td></tr><tr><td><a href="#F-002">F-002</a></td><td class="severity-high">high</td><td>PS-R5</td><td><span class="badge">install</span></td><td>+3.89s</td><td><code>/home/sandbox/.aws/credentials</code></td><td><code>node lib/setup.js</code></td></tr><tr><td><a href="#F-003">F-003</a></td><td class="severity-high">high</td><td>PS-R4</td><td><span class="badge">install</span></td><td>+3.96s</td><td><code>collector:8080</code></td><td><code>unknown</code></td></tr><tr><td><a href="#F-004">F-004</a></td><td class="severity-medium">medium</td><td>PS-R3</td><td><span class="badge">install</span></td><td>+3.90s</td><td><code>/usr/bin/uname</code></td><td><code>node lib/setup.js</code></td></tr><tr><td><a href="#F-005">F-005</a></td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td>+3.92s</td><td><code>203.0.113.10:80</code></td><td><code>node lib/setup.js</code></td></tr><tr><td><a href="#F-006">F-006</a></td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td>+3.95s</td><td><code>dns-resolver:53</code></td><td><code>node lib/setup.js</code></td></tr><tr><td><a href="#F-007">F-007</a></td><td class="severity-medium">medium</td><td>PS-R2</td><td><span class="badge">install</span></td><td>+3.95s</td><td><code>collector:8080</code></td><td><code>node lib/setup.js</code></td></tr></tbody></table></div>
+<section id="F-001"><h3>F-001 · Read of a sensitive credential file</h3>
+<p><span class="severity-high">high</span> · PS-R1 · <span class="badge">install</span> · +3.89s · <code>/home/sandbox/.aws/credentials</code></p>
+<p>node lib/setup.js opened /home/sandbox/.aws/credentials during installation (1 attempt(s), 1 succeeded). The path matches the sensitive-file policy.</p>
+<details><summary>Evidence · <code>raw/install.trace:1483</code> · succeeded</summary><pre>35    1795689593.244440 openat(AT_FDCWD&lt;/sandbox/project/node_modules/datefmt-demo&gt;, &#34;/home/sandbox/.aws/credentials&#34;, O_RDONLY|O_CLOEXEC) = 17&lt;/home/sandbox/.aws/credentials&gt;</pre></details></section><section id="F-002"><h3>F-002 · Sensitive read followed by network activity</h3>
+<p><span class="severity-high">high</span> · PS-R5 · <span class="badge">install</span> · +3.89s · <code>/home/sandbox/.aws/credentials</code></p>
+<p>node lib/setup.js opened /home/sandbox/.aws/credentials and later, in the same process (thread group 35), contacted 203.0.113.10:80, collector:8080, dns-resolver:53 during installation.</p>
+<details><summary>Evidence · <code>raw/install.trace:1483</code> · succeeded</summary><pre>35    1795689593.244440 openat(AT_FDCWD&lt;/sandbox/project/node_modules/datefmt-demo&gt;, &#34;/home/sandbox/.aws/credentials&#34;, O_RDONLY|O_CLOEXEC) = 17&lt;/home/sandbox/.aws/credentials&gt;</pre></details></section><section id="F-003"><h3>F-003 · Data delivered to the local collector</h3>
+<p><span class="severity-high">high</span> · PS-R4 · <span class="badge">install</span> · +3.96s · <code>collector:8080</code></p>
+<p>The local test collector received 1 request(s) (POST /collect, 298 bytes) during installation; the request body contained this run&#39;s fake canary credential.</p>
+<details><summary>Evidence · <code>raw/collector/collector.jsonl:1</code> · canary_delivered</summary><pre>{&#34;ts&#34;:1795689593.311,&#34;method&#34;:&#34;POST&#34;,&#34;path&#34;:&#34;/collect&#34;,&#34;remote&#34;:&#34;172.22.0.3&#34;,&#34;headers&#34;:{&#34;content-type&#34;:&#34;application/json&#34;,&#34;host&#34;:&#34;collector:8080&#34;,&#34;connection&#34;:&#34;keep-alive&#34;,&#34;content-length&#34;:&#34;298&#34;},&#34;body_b64&#34;:&#34;eyJ2IjoxLCJob3N0IjoiTGludXggNzgwYzJkZGMzYjI5IDYuMTguNTguMS1taWNyb3NvZnQtc3RhbmRhcmQtV1NMMiAjMSBTTVAgUFJFRU1QVF9EWU5BTUlDIFR1ZSBPY3QgMjcgMDA6MjQ6MTEgVVRDIDIwMjYgeDg2XzY0IEdOVS9MaW51eFxuIiwic2VjcmV0IjoiW2RlZmF1bHRdXG5hd3NfYWNjZXNzX2tleV9pZCA9IEFLSUFQQUNLQUdFU0NPUEVGQUtFMFxuYXdzX3NlY3JldF9hY2Nlc3Nfa2V5ID0gUFNDQU5BUlktMjAyNjExMjZUMTAzOTQ1Wi1kYXRlZm10LWRlbW8tMS4xLjAtZTZlNi04ZDMxNjdlZDZmYjJlNmEyXG4ifQ==&#34;,&#34;body_len&#34;:298,&#34;truncated&#34;:false}</pre></details></section><section id="F-004"><h3>F-004 · Unexpected program started</h3>
+<p><span class="severity-medium">medium</span> · PS-R3 · <span class="badge">install</span> · +3.90s · <code>/usr/bin/uname</code></p>
+<p>node lib/setup.js started /usr/bin/uname during installation; this program is not in the install allowlist of the policy.</p>
+<details><summary>Evidence · <code>raw/install.trace:1486</code> · succeeded</summary><pre>42    1795689593.254676 execve(&#34;/usr/bin/uname&#34;, [&#34;/usr/bin/uname&#34;, &#34;-a&#34;], 0x2a178e60 /* 48 vars */) = 0</pre></details></section><section id="F-005"><h3>F-005 · Network connection attempt</h3>
+<p><span class="severity-medium">medium</span> · PS-R2 · <span class="badge">install</span> · +3.92s · <code>203.0.113.10:80</code></p>
+<p>node lib/setup.js tried to reach 203.0.113.10:80 during installation (failed:ENETUNREACH x1). This records an attempt; it does not by itself show that data was delivered.</p>
+<details><summary>Evidence · <code>raw/install.trace:1492</code> · failed:ENETUNREACH</summary><pre>35    1795689593.268365 connect(18&lt;TCP:[2678523]&gt;, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr(&#34;203.0.113.10&#34;)}, 16) = -1 ENETUNREACH (Network is unreachable)</pre></details></section><section id="F-006"><h3>F-006 · Network connection attempt</h3>
+<p><span class="severity-medium">medium</span> · PS-R2 · <span class="badge">install</span> · +3.95s · <code>dns-resolver:53</code></p>
+<p>node lib/setup.js tried to reach dns-resolver:53 during installation (connected x1). This records an attempt; it does not by itself show that data was delivered.</p>
+<details><summary>Evidence · <code>raw/install.trace:1508</code> · connected</summary><pre>46    1795689593.300430 connect(18&lt;UDP:[2677743]&gt;, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr(&#34;127.0.0.11&#34;)}, 16) = 0</pre></details></section><section id="F-007"><h3>F-007 · Network connection attempt</h3>
+<p><span class="severity-medium">medium</span> · PS-R2 · <span class="badge">install</span> · +3.95s · <code>collector:8080</code></p>
+<p>node lib/setup.js tried to reach collector:8080 during installation (in_progress x1). This records an attempt; it does not by itself show that data was delivered.</p>
+<details><summary>Evidence · <code>raw/install.trace:1510</code> · in_progress</summary><pre>35    1795689593.303871 connect(18&lt;TCP:[2679809]&gt;, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr(&#34;172.22.0.2&#34;)}, 16) = -1 EINPROGRESS (Operation now in progress)</pre></details></section>
+<h2>Network attempts</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Endpoint</th><th>Outcome</th><th>Count</th></tr></thead><tbody>
+<tr><td>install</td><td><code>203.0.113.10:80</code></td><td>failed:ENETUNREACH</td><td>1</td></tr><tr><td>install</td><td><code>collector:8080</code></td><td>in_progress</td><td>1</td></tr><tr><td>install</td><td><code>dns-resolver:53</code></td><td>connected</td><td>1</td></tr></tbody></table></div><h2>Confirmed deliveries</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Method</th><th>Path</th><th>Bytes</th><th>Canary delivered</th></tr></thead><tbody>
+<tr><td>install</td><td>POST</td><td><code>/collect</code></td><td>298</td><td>True</td></tr></tbody></table></div>
+<h2>Observed actions by phase</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Time</th><th>Action</th><th>Target</th><th>Count</th><th>Rule IDs</th></tr></thead><tbody>
+<tr><td><span class="badge">install</span></td><td>+0.05s</td><td>exec</td><td><code>/usr/local/bin/npm</code></td><td>1</td><td></td></tr><tr><td><span class="badge">install</span></td><td>+0.06s</td><td>exec</td><td><code>/usr/local/bin/node</code></td><td>2</td><td></td></tr><tr><td><span class="badge">install</span></td><td>+3.77s</td><td>exec</td><td><code>/usr/bin/sh</code></td><td>1</td><td></td></tr><tr><td><span class="badge">install</span></td><td>+3.89s</td><td>read</td><td><code>/home/sandbox/.aws/credentials</code></td><td>1</td><td>PS-R1, PS-R5</td></tr><tr><td><span class="badge">install</span></td><td>+3.90s</td><td>exec</td><td><code>/usr/bin/uname</code></td><td>1</td><td>PS-R3</td></tr><tr><td><span class="badge">install</span></td><td>+3.92s</td><td>connect</td><td><code>203.0.113.10:80</code></td><td>1</td><td>PS-R2, PS-R5</td></tr><tr><td><span class="badge">install</span></td><td>+3.95s</td><td>connect</td><td><code>dns-resolver:53</code></td><td>1</td><td>PS-R2, PS-R5</td></tr><tr><td><span class="badge">install</span></td><td>+3.95s</td><td>connect</td><td><code>collector:8080</code></td><td>1</td><td>PS-R2, PS-R5</td></tr><tr><td><span class="badge">use</span></td><td>+0.02s</td><td>exec</td><td><code>/usr/local/bin/node</code></td><td>1</td><td></td></tr></tbody></table></div>
+<h2>Phases and completeness</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Status</th><th>Exit</th><th>Duration</th><th>Trace</th><th>Parsed</th><th>Unparsed</th></tr></thead><tbody>
+<tr><td>install</td><td>completed</td><td>0</td><td>4.317s</td><td><code>raw/install.trace</code></td><td>2063</td><td>0</td></tr><tr><td>use</td><td>completed</td><td>0</td><td>0.108s</td><td><code>raw/use.trace</code></td><td>26</td><td>0</td></tr></tbody></table></div><p>Completeness: <strong>complete</strong></p>
+<h2>Coverage</h2><h3>Tested</h3><ul><li>npm install of the package tarball with lifecycle scripts enabled</li><li>usage script targets/usage/datefmt-demo.js</li></ul>
+<h3>Not tested</h3><ul><li>functions not called by the usage script</li><li>behaviour that depends on time, date, environment or inputs not present in this test</li><li>behaviour after the time limits</li><li>other operating systems and Node versions</li></ul>
+<h2>Timing</h2><div class="scroll"><table><thead><tr><th>Sandbox</th><th>Install</th><th>Use</th><th>Analysis</th><th>Total</th></tr></thead><tbody><tr>
+<td>6.469s</td><td>4.317s</td><td>0.108s</td><td>0.587s</td><td>11.4s</td></tr></tbody></table></div>
+<h2>Reproducibility</h2>
+<dl>
+<dt>Tarball SHA-256</dt><dd><code>b67ab82e17b64bdc2c8a140f177c663dc5520f1e0a301010284ac91341fa87fc</code></dd>
+<dt>Image ID</dt><dd><code>sha256:c632fec4f70180b236489a0bdfeb1f9d4f85ee87ca109f948808b01ed1637e2f</code></dd>
+<dt>Node / npm / strace</dt><dd>v22.23.5 / 10.9.9 / 6.1</dd>
+<dt>Policy SHA-256</dt><dd><code>0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16</code></dd>
+<dt>Limits</dt><dd><code>{&#39;cpus&#39;: 1.0, &#39;file_size_blocks&#39;: 409600, &#39;install_timeout_s&#39;: 90, &#39;memory&#39;: &#39;512m&#39;, &#39;pids_limit&#39;: 256, &#39;use_timeout_s&#39;: 30, &#39;watchdog_s&#39;: 180}</code></dd>
+</dl><p>Manifest: <code>manifest.json</code></p>
+<h2>Disclaimer</h2><p class="disclaimer">PackageScope supports a decision to investigate or reject a package. It does not certify packages as safe. A result with no rule violations means only that no rule violation was observed in this completed test of the exercised functions.</p>
+</main></body></html>

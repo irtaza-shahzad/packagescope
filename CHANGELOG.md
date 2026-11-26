@@ -15,6 +15,7 @@ All notable changes to this project are documented here. Format:
   the sandbox; `scan` and `compare` write Markdown and HTML by default.
 - Comparison console summaries state when an advisory delta is unknown because a recorded
   audit result is unavailable.
+- Offline fallback reports for S1–S4 and C1–C3 with saved JSON, Markdown, HTML and scan manifests.
 - Project plan and documentation set: PRD, scope decisions, requirements and traceability,
   architecture and specifications, ADR-0001..0007, roadmap, status tracker, work log, risk
   register, phase files 0–8, test strategy, evaluation plan, threat model, safety policy,

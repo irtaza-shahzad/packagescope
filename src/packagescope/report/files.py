@@ -44,6 +44,8 @@ def _comparison_links(
         stored = Path(report[side]["run_dir"])
         if stored.is_absolute():
             scan_dir = stored
+        elif (directory.parent / stored.name).is_dir():
+            scan_dir = directory.parent / stored.name
         elif repo_root is not None:
             scan_dir = repo_root / stored
         elif stored.parts and stored.parts[0] == directory.parent.name:
