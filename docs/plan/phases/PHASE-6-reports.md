@@ -33,7 +33,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
   via `<details>` (no JS needed).
 - [x] **P6.4** Comparison rendering: added / phase-changed / removed tables with phase badges,
   findings delta, advisory delta, links (relative paths) to both scan reports.
-- [ ] **P6.5** `packagescope report <dir> [--format]` re-render command.
+- [x] **P6.5** `packagescope report <dir> [--format]` re-render command.
 - [ ] **P6.6** Console output polish (CLI-SPEC example).
 - [ ] **P6.7** Generate sample outputs for S1–S4, C1–C3 and commit them to
   `docs/demo/fallback/` (initial version; refreshed in Phase 8).

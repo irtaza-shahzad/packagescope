@@ -102,7 +102,9 @@ def test_scan_prints_summary_and_exits_by_verdict(built_repo, tmp_path, monkeypa
     assert "Findings:     0" in out
     assert "Phases:       install completed" in out
     assert "0 unparsed" in out
-    assert "report.json" in out
+    assert "report.html" in out
+    assert list(tmp_path.glob("*/report.html"))
+    assert list(tmp_path.glob("*/report.md"))
     assert out.isascii()
     assert "safe" not in out.lower()
 

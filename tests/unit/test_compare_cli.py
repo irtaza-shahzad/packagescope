@@ -60,7 +60,9 @@ def test_reused_run_dirs_write_comparison_and_summary(tmp_repo, tmp_path, dirs, 
     assert "PackageScope compare: datefmt-demo 1.0.0 -> 1.1.0" in text
     assert "Verdict:      NO_VIOLATIONS_OBSERVED -> REVIEW_REQUIRED" in text
     assert "Headline:     1.1.0 introduces" in text
-    assert "comparison.json" in text
+    assert "comparison.html" in text
+    assert written.with_suffix(".html").is_file()
+    assert written.with_suffix(".md").is_file()
     assert text.isascii()
 
 

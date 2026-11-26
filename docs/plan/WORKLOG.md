@@ -352,3 +352,19 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** HTML, comparison rendering, CLI wiring and fallback samples remain on this phase branch.
 
 **Next step:** Commit/push P6.2, then finish P6.3–P6.7 and run the full gate.
+
+### 2026-11-26 15:36 (UTC+5) — Phase 6 readable formats and CLI — Phase 6 agent
+
+**Goal of session:** Finish standalone report renderers and integrate readable formats into CLI workflows.
+
+**Done:** Pushed P6.2 `98b3097`, P6.3 `a96aff3`, and P6.4 `282f0ad` to draft PR #9. Scan HTML escapes package-controlled text, keeps CSS inline and presents evidence in native details blocks. Comparison Markdown/HTML separates added, phase-changed, removed and not-observed actions, findings and advisories. P6.5 adds offline `packagescope report <dir>`, validates format lists, writes MD/HTML by default from scans and comparisons, and points console output to HTML.
+
+**Files changed:** `src/packagescope/{cli.py,report/{markdown,html,files}.py,report/templates}`, `tests/unit/test_{html,comparison_render,report_cli,compare_cli,scan_pipeline}.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `155 files already formatted`; `pytest -q` -> `282 passed, 31 skipped in 16.34s`; `pytest --docker -q tests/integration tests/e2e` -> `31 passed in 301.62s (0:05:01)` (one Docker session). Focused rendering/CLI tests: `29 passed`.
+
+**Decisions / spec changes:** CLI-SPEC already specified default `json,md,html`, HTML console links, and offline re-rendering. Existing CLI tests now assert HTML paths and actual MD/HTML artifacts in line with that contract. No sandbox policy or verdict logic changed.
+
+**Open issues / risks:** Fallback samples, final console polish, full Docker gate and owner visual review remain.
+
+**Next step:** Commit/push P6.5, complete P6.6–P6.8, and prepare PR #9 for owner review.

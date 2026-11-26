@@ -11,6 +11,8 @@ All notable changes to this project are documented here. Format:
 - Standalone HTML scan reports with escaped package text, inline styling and collapsible evidence.
 - Markdown and HTML version comparisons showing action, finding and advisory changes with
   phase labels and links to both scan reports.
+- `packagescope report <dir>` regenerates readable formats from saved JSON without rerunning
+  the sandbox; `scan` and `compare` write Markdown and HTML by default.
 - Project plan and documentation set: PRD, scope decisions, requirements and traceability,
   architecture and specifications, ADR-0001..0007, roadmap, status tracker, work log, risk
   register, phase files 0–8, test strategy, evaluation plan, threat model, safety policy,
