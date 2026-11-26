@@ -10,6 +10,7 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- Security Analysis results grounded in the committed five-repeat evaluation metrics and trace evidence.
 - Refreshed offline demo reports generated from the accepted evaluation evidence.
 - Five-repeat evaluation evidence with all scenario reports, measured metrics and representative
   S2/S3 raw traces under `evaluation/results/final/`.

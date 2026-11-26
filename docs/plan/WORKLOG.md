@@ -519,3 +519,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fix PR #10 awaits owner merge. Security Analysis and the final Phase 7 gate remain.
 
 **Next step:** Run Level A, commit/push the fallback refresh, then fill the analysis directly from the committed metrics.
+### 2026-11-26 16:59 (UTC+5) — Phase 7 Security Analysis results — Phase 7 agent
+
+**Goal of session:** Fill the course Security Analysis results with verifiable evaluation measurements.
+
+**Done:** Filled the summary, approach, experimental setup, and results §§5.1–5.9 from `evaluation/results/final/metrics.json`, reports and retained S2/S3 raw traces. The analysis covers detection per expected finding, the use-phase miss of install-only review, false alarms, incomplete handling, repeated-run consistency, network attempts versus confirmed collector delivery, recorded audit accuracy, comparison correctness and the complete timing table. Left the Phase 8 discussion sections for that phase.
+
+**Files changed:** `docs/security/SECURITY-ANALYSIS.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.7 `0151e3a`; this entry accompanies P7.8.
+
+**Tests / checks run (paste summary lines):** Evidence check: timing table byte-identical to committed summary; all ten target checks met; no broken local evidence links. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.42s`.
+
+**Decisions / spec changes:** No evaluation numbers, thresholds or ground truth were altered. The measured tool version is reported as `0.1.0.dev0`; release versioning remains a Phase 8 matter.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Phase 8 discussion paragraphs remain intentionally unfinished; Phase 7 final gate and PR review remain.
+
+**Next step:** Run Level A, commit/push analysis, finish P7.9, run Level C and prepare PR #11 for owner review.
