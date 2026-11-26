@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- Evaluation metrics for frozen finding expectations, incomplete runs, repeated-run consistency,
+  timing, recorded advisory accuracy, and separate network attempts and deliveries.
 - Frozen Phase 7 scenario matrix and finding ground truth, committed before evaluation runs.
 - Sequential evaluation scenario runner that reuses each repeat's scans for comparisons and
   archives per-scenario JSON reports without changing frozen inputs.

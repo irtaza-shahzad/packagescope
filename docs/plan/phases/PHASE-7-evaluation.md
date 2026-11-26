@@ -25,7 +25,7 @@ AGENTS.md rule 7 (integrity).
   WORKLOG.
 - [x] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
   `use_timeout_s` for S4), collect report paths, timing, verdicts.
-- [ ] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
+- [x] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
   handling, consistency, timing stats, audit accuracy, attempt-vs-delivery table (EVALUATION-PLAN §4).
 - [ ] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
   (one row per run: scenario, repeat, verdict, completeness, findings, signature hash, timings).

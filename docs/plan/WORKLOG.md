@@ -451,3 +451,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fix PR #10 awaits owner merge. Metrics, output summaries and the five-repeat run remain.
 
 **Next step:** Commit/push P7.2, then implement metrics and output files before the first evaluation run.
+### 2026-11-26 16:30 (UTC+5) — Phase 7 metrics — Phase 7 agent
+
+**Goal of session:** Compute Phase 7 measures from archived reports without changing frozen evaluation inputs.
+
+**Done:** Added detection and false-alarm counts, unexpected findings, incomplete-run handling, verdict/finding/action consistency, timing statistics, independent recorded-audit comparison, comparison assertion checks, and network attempt/delivery summaries. Synthetic tests cover identities, optional rules, wrong clean verdicts, consistency changes and audit mismatches. Ground truth and thresholds remain unchanged.
+
+**Files changed:** `src/packagescope/evaluation/metrics.py`, `tests/unit/test_metrics.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.1 `2706489`, P7.2 `a3723c1`; this entry accompanies P7.3.
+
+**Tests / checks run (paste summary lines):** Focused metrics tests: `7 passed`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `168 files already formatted`; `pytest -q` -> `294 passed, 31 skipped in 21.37s`.
+
+**Decisions / spec changes:** Metrics treat C4's empty `must_add` and `must_remove` lists as exact zero and compare recorded advisory summaries directly with the committed raw npm audit JSON. No spec, ground truth, target or safety setting changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. P7.4 output files and the full repeated evaluation remain.
+
+**Next step:** Commit/push P7.3, implement P7.4 CLI and outputs, then perform Docker smoke and the five-repeat evaluation sequentially.
