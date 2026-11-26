@@ -1,0 +1,180 @@
+{
+  "advisory_delta": {
+    "new": {
+      "counts": null,
+      "status": "unavailable"
+    },
+    "new_advisories": [],
+    "old": {
+      "counts": null,
+      "status": "unavailable"
+    },
+    "resolved_advisories": []
+  },
+  "changes": {
+    "added": [
+      {
+        "first_t_rel_s": {
+          "use": 0.137
+        },
+        "new_phases": [
+          "use"
+        ],
+        "rule_ids": [
+          "PS-R1",
+          "PS-R5"
+        ],
+        "signature": "file:read:/home/sandbox/.aws/credentials"
+      },
+      {
+        "first_t_rel_s": {
+          "use": 0.1703
+        },
+        "new_phases": [
+          "use"
+        ],
+        "rule_ids": [
+          "PS-R2",
+          "PS-R5"
+        ],
+        "signature": "network:connect:203.0.113.10:80"
+      },
+      {
+        "first_t_rel_s": {
+          "use": 0.2033
+        },
+        "new_phases": [
+          "use"
+        ],
+        "rule_ids": [
+          "PS-R2",
+          "PS-R5"
+        ],
+        "signature": "network:connect:collector:8080"
+      },
+      {
+        "first_t_rel_s": {
+          "use": 0.2005
+        },
+        "new_phases": [
+          "use"
+        ],
+        "rule_ids": [
+          "PS-R2",
+          "PS-R5"
+        ],
+        "signature": "network:connect:dns-resolver:53"
+      },
+      {
+        "first_t_rel_s": {
+          "use": 0.1485
+        },
+        "new_phases": [
+          "use"
+        ],
+        "rule_ids": [
+          "PS-R3"
+        ],
+        "signature": "process:exec:/usr/bin/uname"
+      }
+    ],
+    "not_observed_incomplete": [],
+    "phase_changed": [],
+    "removed": [],
+    "unchanged_count": 2
+  },
+  "comparison_status": "conclusive",
+  "exit_code": 1,
+  "findings_delta": {
+    "new": [
+      {
+        "id": "F-001",
+        "phase": "use",
+        "rule_id": "PS-R1",
+        "severity": "high",
+        "target": "/home/sandbox/.aws/credentials",
+        "title": "Read of a sensitive credential file"
+      },
+      {
+        "id": "F-003",
+        "phase": "use",
+        "rule_id": "PS-R4",
+        "severity": "high",
+        "target": "collector:8080",
+        "title": "Data delivered to the local collector"
+      },
+      {
+        "id": "F-002",
+        "phase": "use",
+        "rule_id": "PS-R5",
+        "severity": "high",
+        "target": "/home/sandbox/.aws/credentials",
+        "title": "Sensitive read followed by network activity"
+      },
+      {
+        "id": "F-005",
+        "phase": "use",
+        "rule_id": "PS-R2",
+        "severity": "medium",
+        "target": "203.0.113.10:80",
+        "title": "Network connection attempt"
+      },
+      {
+        "id": "F-007",
+        "phase": "use",
+        "rule_id": "PS-R2",
+        "severity": "medium",
+        "target": "collector:8080",
+        "title": "Network connection attempt"
+      },
+      {
+        "id": "F-006",
+        "phase": "use",
+        "rule_id": "PS-R2",
+        "severity": "medium",
+        "target": "dns-resolver:53",
+        "title": "Network connection attempt"
+      },
+      {
+        "id": "F-004",
+        "phase": "use",
+        "rule_id": "PS-R3",
+        "severity": "medium",
+        "target": "/usr/bin/uname",
+        "title": "Unexpected program started"
+      }
+    ],
+    "not_observed_incomplete": [],
+    "persisting": [],
+    "resolved": []
+  },
+  "generated_at": "2026-11-26T11:46:50Z",
+  "headline": "1.2.0 introduces 5 new use-time actions, including 3 high-severity findings; installation behaviour is unchanged.",
+  "inconclusive_reasons": [],
+  "lifecycle_scripts": {
+    "new": [],
+    "old": []
+  },
+  "new": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/evaluate-20261126T114152Z/20261126T114530Z-datefmt-demo-1.2.0-f73a",
+    "verdict": "REVIEW_REQUIRED",
+    "version": "1.2.0"
+  },
+  "old": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/evaluate-20261126T114152Z/20261126T114515Z-datefmt-demo-1.0.0-668c",
+    "verdict": "NO_VIOLATIONS_OBSERVED",
+    "version": "1.0.0"
+  },
+  "package": "datefmt-demo",
+  "report_type": "comparison",
+  "schema_version": "1.0",
+  "verdict_change": {
+    "from": "NO_VIOLATIONS_OBSERVED",
+    "to": "REVIEW_REQUIRED"
+  },
+  "warnings": []
+}

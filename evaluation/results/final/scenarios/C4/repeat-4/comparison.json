@@ -1,0 +1,91 @@
+{
+  "advisory_delta": {
+    "new": {
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 1
+      },
+      "status": "available"
+    },
+    "new_advisories": [],
+    "old": {
+      "counts": {
+        "critical": 0,
+        "high": 1,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 1
+      },
+      "status": "available"
+    },
+    "resolved_advisories": [
+      {
+        "ghsa": "GHSA-29mw-wpgm-hmr9",
+        "package": "lodash",
+        "range": ">=4.0.0 <4.17.21",
+        "severity": "moderate",
+        "source_id": 1108258,
+        "title": "Regular Expression Denial of Service (ReDoS) in lodash",
+        "url": "https://github.com/advisories/GHSA-29mw-wpgm-hmr9"
+      },
+      {
+        "ghsa": "GHSA-35jh-r3h4-6jhm",
+        "package": "lodash",
+        "range": "<4.17.21",
+        "severity": "high",
+        "source_id": 1106913,
+        "title": "Command Injection in lodash",
+        "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm"
+      }
+    ]
+  },
+  "changes": {
+    "added": [],
+    "not_observed_incomplete": [],
+    "phase_changed": [],
+    "removed": [],
+    "unchanged_count": 2
+  },
+  "comparison_status": "conclusive",
+  "exit_code": 0,
+  "findings_delta": {
+    "new": [],
+    "not_observed_incomplete": [],
+    "persisting": [],
+    "resolved": []
+  },
+  "generated_at": "2026-11-26T11:48:30Z",
+  "headline": "No differences in observed actions.",
+  "inconclusive_reasons": [],
+  "lifecycle_scripts": {
+    "new": [],
+    "old": []
+  },
+  "new": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/evaluate-20261126T114152Z/20261126T114756Z-lodash-4.17.21-4c1e",
+    "verdict": "NO_VIOLATIONS_OBSERVED",
+    "version": "4.17.21"
+  },
+  "old": {
+    "completeness": "complete",
+    "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+    "run_dir": "runs/evaluate-20261126T114152Z/20261126T114741Z-lodash-4.17.20-b221",
+    "verdict": "NO_VIOLATIONS_OBSERVED",
+    "version": "4.17.20"
+  },
+  "package": "lodash",
+  "report_type": "comparison",
+  "schema_version": "1.0",
+  "verdict_change": {
+    "from": "NO_VIOLATIONS_OBSERVED",
+    "to": "NO_VIOLATIONS_OBSERVED"
+  },
+  "warnings": []
+}

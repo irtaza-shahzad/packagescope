@@ -485,3 +485,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fix PR #10 awaits owner merge. The full five-repeat run, miss investigation and Security Analysis remain.
 
 **Next step:** Commit/push P7.4, run the frozen five-repeat evaluation without concurrent scans, and inspect the measured targets.
+### 2026-11-26 16:53 (UTC+5) — Phase 7 accepted evaluation — Phase 7 agent
+
+**Goal of session:** Run and archive the five-repeat frozen evaluation.
+
+**Done:** `packagescope doctor` passed all ten checks. `packagescope evaluate --runs 5` ran every scan sequentially and produced 13 scenarios × 5 reports plus support evidence in `evaluation/results/20261126T114152Z/`. Copied all 113 generated files byte-identically to `evaluation/results/final/` and added the first S2/S3 raw install/use traces and collector evidence. Every target check in `metrics.json` is met: detection 1.0, false alarms 0, unexpected findings 0, incomplete handling 10/10, consistency 13/13, audit accuracy 4/4, comparison correctness 20/20 and S3 install findings 0. The conditional miss-investigation task required no correction. Frozen scenario and ground-truth SHA-256 values still match P7.1.
+
+**Files changed:** `evaluation/results/final/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.4 `c7a857a`; this entry accompanies P7.5/P7.6.
+
+**Tests / checks run (paste summary lines):** `packagescope doctor` -> ten `[PASS]` checks. `packagescope evaluate --runs 5` -> exit 0; ten target checks `met`. Byte comparison -> `113 source files copied byte-identically; mismatches=[]`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 17.35s`.
+
+**Decisions / spec changes:** Accepted the first complete five-repeat evaluation; no expectation, threshold, scenario or policy changed after the freeze. Retained representative raw trace evidence in final results.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Demo fallback refresh and Security Analysis remain.
+
+**Next step:** Run Level A, commit/push results, then refresh fallback and fill the analysis from committed metrics.

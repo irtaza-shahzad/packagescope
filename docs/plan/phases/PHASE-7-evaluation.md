@@ -29,11 +29,12 @@ AGENTS.md rule 7 (integrity).
   handling, consistency, timing stats, audit accuracy, attempt-vs-delivery table (EVALUATION-PLAN §4).
 - [x] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
   (one row per run: scenario, repeat, verdict, completeness, findings, signature hash, timings).
-- [ ] **P7.5** Full run: `packagescope evaluate --runs 5`. Copy the accepted result directory to
+- [x] **P7.5** Full run: `packagescope evaluate --runs 5`. Copy the accepted result directory to
   `evaluation/results/final/` and commit it (include the per-scenario `report.json` files; raw
   traces optional if large — keep at least one S2 and S3 raw trace).
-- [ ] **P7.6** If a target is missed: investigate, fix the **tool** (not the ground truth), re-run;
+- [x] **P7.6** If a target is missed: investigate, fix the **tool** (not the ground truth), re-run;
   if still missed, document honestly in `SECURITY-ANALYSIS.md` §5 and STATUS.
+  No target was missed in the frozen five-repeat evaluation; no correction was needed.
 - [ ] **P7.7** Refresh `docs/demo/fallback/` from the final run.
 - [ ] **P7.8** Fill the results sections of `docs/security/SECURITY-ANALYSIS.md` from
   `metrics.json` (numbers copied exactly, with the file path cited).

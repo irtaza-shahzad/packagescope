@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- Five-repeat evaluation evidence with all scenario reports, measured metrics and representative
+  S2/S3 raw traces under `evaluation/results/final/`.
 - `packagescope evaluate` runs the frozen scenarios and writes JSON metrics, a Markdown summary,
   a per-run CSV and archived report evidence, with explicit target checks.
 - Evaluation metrics for frozen finding expectations, incomplete runs, repeated-run consistency,
