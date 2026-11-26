@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 17:06 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-26 17:30 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
 | **Phase state** | Gate review |
 | **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Owner: review [Phase 7 PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11), run its reviewer verification, and merge with a merge commit if approved. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) is green and awaits the owner's merge decision; merge it first to keep `main` green on Windows. After the Phase 7 merge, tag `v0.9.0` on `main`, then start Phase 8. |
+| **Next action** | Owner: review [Phase 7 PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11), run its reviewer verification, and merge with a merge commit if approved. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) is merged into `main`. After the Phase 7 merge, tag `v0.9.0` on `main`, then start Phase 8. |
 
 ## Milestones
 
@@ -61,7 +61,7 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| 2026-11-26 | Windows checkout of fallback HTML breaks byte-identical re-rendering on `main` | Added LF rule and regression test; Level A and full Docker suite pass on [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) | Owner merge decision; Phase 7 branch contains the fix |
+| — | None; [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) merged as `b976074` on 26 Nov | — | — |
 
 ## Decisions needed from the owner
 

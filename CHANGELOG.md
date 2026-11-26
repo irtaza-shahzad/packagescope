@@ -7,7 +7,7 @@ All notable changes to this project are documented here. Format:
 
 ### Fixed
 - Check out generated fallback HTML with LF line endings on Windows so offline re-rendering
-  reproduces the committed files byte for byte.
+  reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
 - Phase 7 evaluation gate results: five repeats of every scenario, ten measured targets met, and
