@@ -502,3 +502,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fix PR #10 awaits owner merge. Demo fallback refresh and Security Analysis remain.
 
 **Next step:** Run Level A, commit/push results, then refresh fallback and fill the analysis from committed metrics.
+### 2026-11-26 16:55 (UTC+5) — Phase 7 offline demo refresh — Phase 7 agent
+
+**Goal of session:** Make demo fallback reports reflect the accepted evaluation run.
+
+**Done:** Replaced the four Phase 6 scan examples and three comparisons with repeat-1 JSON and manifests copied from `evaluation/results/final/`, then rendered Markdown and HTML from those files. Updated the fallback index to link the accepted summary and retained trace evidence. The comparison links resolve to sibling scan reports, and the readable files re-render byte-identically.
+
+**Files changed:** `docs/demo/fallback/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.5 `013fbb5`; this entry accompanies P7.7.
+
+**Tests / checks run (paste summary lines):** Focused fallback/hygiene tests: `5 passed in 0.89s`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.40s`.
+
+**Decisions / spec changes:** The demo uses only accepted evaluation artifacts; no new sandbox scan was needed. No evaluation data or expectations changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Security Analysis and the final Phase 7 gate remain.
+
+**Next step:** Run Level A, commit/push the fallback refresh, then fill the analysis directly from the committed metrics.

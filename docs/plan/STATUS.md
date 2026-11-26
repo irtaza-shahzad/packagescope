@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 16:53 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-26 16:55 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/7-evaluation` / [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Refresh demo fallback from the accepted final results, then fill Security Analysis with exact committed metrics. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. |
+| **Next action** | Fill Security Analysis with exact committed metrics, finish Phase 7 docs, then run the full gate. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. |
 
 ## Milestones
 
@@ -52,7 +52,7 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 - [x] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
 - [x] P7.5 Full five-repeat evaluation and committed final results
 - [x] P7.6 Investigate misses without changing ground truth (no misses)
-- [ ] P7.7 Refresh demo fallback from final runs
+- [x] P7.7 Refresh demo fallback from final runs
 - [ ] P7.8 Fill Security Analysis from committed metrics
 - [ ] P7.9 Docs, status, worklog and changelog
 - [ ] Gate: tests, targets or honest misses, final results and analysis

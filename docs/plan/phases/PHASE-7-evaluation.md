@@ -35,7 +35,7 @@ AGENTS.md rule 7 (integrity).
 - [x] **P7.6** If a target is missed: investigate, fix the **tool** (not the ground truth), re-run;
   if still missed, document honestly in `SECURITY-ANALYSIS.md` §5 and STATUS.
   No target was missed in the frozen five-repeat evaluation; no correction was needed.
-- [ ] **P7.7** Refresh `docs/demo/fallback/` from the final run.
+- [x] **P7.7** Refresh `docs/demo/fallback/` from the final run.
 - [ ] **P7.8** Fill the results sections of `docs/security/SECURITY-ANALYSIS.md` from
   `metrics.json` (numbers copied exactly, with the file path cited).
 - [ ] **P7.9** Docs/STATUS/WORKLOG/CHANGELOG.
