@@ -27,7 +27,7 @@ AGENTS.md rule 7 (integrity).
   `use_timeout_s` for S4), collect report paths, timing, verdicts.
 - [x] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
   handling, consistency, timing stats, audit accuracy, attempt-vs-delivery table (EVALUATION-PLAN §4).
-- [ ] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
+- [x] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
   (one row per run: scenario, repeat, verdict, completeness, findings, signature hash, timings).
 - [ ] **P7.5** Full run: `packagescope evaluate --runs 5`. Copy the accepted result directory to
   `evaluation/results/final/` and commit it (include the per-scenario `report.json` files; raw

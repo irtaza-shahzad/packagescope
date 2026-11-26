@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- `packagescope evaluate` runs the frozen scenarios and writes JSON metrics, a Markdown summary,
+  a per-run CSV and archived report evidence, with explicit target checks.
 - Evaluation metrics for frozen finding expectations, incomplete runs, repeated-run consistency,
   timing, recorded advisory accuracy, and separate network attempts and deliveries.
 - Frozen Phase 7 scenario matrix and finding ground truth, committed before evaluation runs.

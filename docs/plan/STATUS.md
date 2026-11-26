@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 16:30 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-26 16:40 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/7-evaluation` / [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Implement P7.4 output files and the `evaluate` CLI, then run the first evaluation. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. Run scans one at a time. |
+| **Next action** | Run the frozen five-repeat evaluation, inspect misses without changing ground truth, then commit final results. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. Run scans one at a time. |
 
 ## Milestones
 
@@ -49,7 +49,7 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 - [x] P7.1 Freeze scenarios and ground truth before the first evaluation run
 - [x] P7.2 Scenario runner with repeated scans and comparison reuse
 - [x] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
-- [ ] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
+- [x] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
 - [ ] P7.5 Full five-repeat evaluation and committed final results
 - [ ] P7.6 Investigate misses without changing ground truth
 - [ ] P7.7 Refresh demo fallback from final runs

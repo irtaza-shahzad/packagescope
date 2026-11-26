@@ -468,3 +468,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fix PR #10 awaits owner merge. P7.4 output files and the full repeated evaluation remain.
 
 **Next step:** Commit/push P7.3, implement P7.4 CLI and outputs, then perform Docker smoke and the five-repeat evaluation sequentially.
+### 2026-11-26 16:40 (UTC+5) — Phase 7 evaluation outputs — Phase 7 agent
+
+**Goal of session:** Expose the evaluator through the CLI and produce all three review outputs.
+
+**Done:** Added `packagescope evaluate` with selectable scenarios/repeats, a timestamped default result directory, source commit and policy/input/image provenance, and a nonempty-directory guard. The evaluator now writes `metrics.json`, `summary.md` with the ten planned sections, `runs.csv` with per-run timings and signature hashes, and archived scenario reports. Target checks distinguish met, missed and not evaluated for subsets. The real Docker smoke test ran S1 and S2 sequentially. Network delivery summaries now follow the delivery's phase, and scan verdict/completeness are checked against frozen expectations.
+
+**Files changed:** `src/packagescope/{cli.py,evaluation/metrics.py,evaluation/outputs.py}`, `tests/{unit/test_metrics.py,e2e/test_evaluate_smoke.py}`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.3 `f3d2750`; this entry accompanies P7.4.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `170 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 20.77s`. Docker smoke: `1 passed in 20.16s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 297.40s (0:04:57)`.
+
+**Decisions / spec changes:** Selected scenario runs label unrelated targets `not evaluated`; a missed selected target yields CLI exit 1. No frozen expectation or threshold changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. The full five-repeat run, miss investigation and Security Analysis remain.
+
+**Next step:** Commit/push P7.4, run the frozen five-repeat evaluation without concurrent scans, and inspect the measured targets.

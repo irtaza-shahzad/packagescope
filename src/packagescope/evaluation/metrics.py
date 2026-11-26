@@ -168,8 +168,8 @@ def comparison_matches_truth(report: dict[str, Any], expected: dict[str, Any]) -
 
 def _network_rows(reports: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     attempts: dict[tuple[str, str, str], int] = defaultdict(int)
-    delivered = False
-    canary = False
+    delivered: dict[str, bool] = defaultdict(bool)
+    canary: dict[str, bool] = defaultdict(bool)
     collector_available = all(
         (report.get("network") or {}).get("collector_available") for report in reports
     )
@@ -178,18 +178,18 @@ def _network_rows(reports: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
         for item in network.get("attempts") or []:
             attempts[(item["phase"], item["target"], item["outcome"])] += int(item["count"])
         for item in network.get("deliveries") or []:
-            delivered = True
-            canary |= bool(item.get("canary_delivered"))
+            delivered[item["phase"]] = True
+            canary[item["phase"]] |= bool(item.get("canary_delivered"))
     return [
         {
             "phase": phase,
             "endpoint": target,
             "outcome": outcome,
             "attempts": count,
-            "delivery_confirmed": (delivered if target == "collector:8080" else False)
+            "delivery_confirmed": (delivered[phase] if target == "collector:8080" else False)
             if collector_available
             else None,
-            "canary_delivered": (canary if target == "collector:8080" else False)
+            "canary_delivered": (canary[phase] if target == "collector:8080" else False)
             if collector_available
             else None,
         }
@@ -235,6 +235,11 @@ def compute(
             ],
         }
         if scenario["type"] == "scan":
+            item["expected_outcome_matches"] = sum(
+                report["verdict"] == truth.get("expected_verdict")
+                and report["completeness"] == truth.get("expected_completeness")
+                for report in reports
+            )
             item["completeness"] = dict(
                 sorted(Counter(report["completeness"] for report in reports).items())
             )

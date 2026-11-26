@@ -12,6 +12,7 @@ from packagescope.evaluation.metrics import (
     signature_hash,
     timing_stats,
 )
+from packagescope.evaluation.outputs import write_outputs
 from packagescope.evaluation.runner import ScenarioRun
 from tests.support import REPO_ROOT
 
@@ -173,3 +174,20 @@ def test_empty_comparison_expectations_require_no_added_or_removed_signatures():
     assert comparison_matches_truth(report, truth)
     report["changes"]["added"] = [{"signature": "unexpected"}]
     assert not comparison_matches_truth(report, truth)
+
+
+def test_outputs_preserve_report_links_and_mark_unselected_targets(tmp_path: Path):
+    report = _report([], verdict="NO_VIOLATIONS_OBSERVED")
+    run = _run(tmp_path, "S1", 1, report, True)
+    metrics = _compute(
+        tmp_path,
+        [run],
+        {"S1": {"expected_verdict": "NO_VIOLATIONS_OBSERVED", "expected_completeness": "complete"}},
+    )
+    checks = write_outputs(tmp_path, [run], metrics)
+    assert checks["false_alarms_zero"] is True
+    assert checks["detection_every_run"] is None
+    assert "not evaluated" in (tmp_path / "summary.md").read_text(encoding="utf-8")
+    assert "scenarios/S1/repeat-1/report.json" in (tmp_path / "runs.csv").read_text(
+        encoding="utf-8"
+    )
