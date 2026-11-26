@@ -15,6 +15,14 @@ def test_harness_has_no_carriage_returns() -> None:
     assert b"\r" not in (REPO_ROOT / "sandbox" / "image" / "harness.sh").read_bytes()
 
 
+def test_fallback_html_is_checked_out_with_lf() -> None:
+    lines = (REPO_ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    assert ["*.html", "text", "eol=lf"] in [line.split() for line in lines]
+    html_files = list((REPO_ROOT / "docs" / "demo" / "fallback").rglob("*.html"))
+    assert html_files
+    assert all(b"\r\n" not in path.read_bytes() for path in html_files)
+
+
 def test_no_crlf_under_sandbox() -> None:
     sandbox = REPO_ROOT / "sandbox"
     offenders = [
