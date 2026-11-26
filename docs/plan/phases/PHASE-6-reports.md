@@ -25,7 +25,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 - [x] **P6.2** `report/markdown.py`: section order per DATA-CONTRACTS §9. Untrusted strings in
   inline code spans using a fence longer than any backtick run in the value; evidence in fenced
   blocks (fence length chosen the same way). Tables escape `|`.
-- [ ] **P6.3** `report/html.py` + `templates/report.html.j2`, `comparison.html.j2`:
+- [x] **P6.3** `report/html.py` + `templates/report.html.j2`, `comparison.html.j2`:
   Jinja2 `Environment(autoescape=True)`; single file; inline CSS; **no JavaScript, no external
   URLs** (advisory links are plain `<a href>` with `rel="noreferrer"`, they are not fetched).
   Severity colours, verdict banner (red REVIEW_REQUIRED, amber INCONCLUSIVE, green-grey

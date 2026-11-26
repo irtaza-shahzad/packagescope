@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackageScope report - {{ report.package.name }}@{{ report.package.version }}</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18212c;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:2rem 1.2rem 5rem}
+h1{font-size:2rem;margin-bottom:.2rem}h2{margin-top:2.7rem;border-bottom:1px solid #ccd5de;padding-bottom:.3rem}
+h3{margin:1.7rem 0 .5rem}.muted{color:#536579}.meta{margin:.1rem 0 1.4rem}
+.banner{padding:1.2rem 1.4rem;border:2px solid #8a3030;border-radius:.5rem;background:#ffeded}
+.banner.inconclusive{border-color:#a76b16;background:#fff3d8}
+.banner.no_violations_observed{border-color:#607461;background:#e9f0e9}
+.banner strong{font-size:1.3rem}.banner p{margin:.4rem 0}
+.headline{font-size:1.25rem;font-weight:650;margin:1.5rem 0}
+.disclaimer{border-left:4px solid #607461;padding:.3rem 1rem;background:#eef1f4}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;border-bottom:1px solid #d5dce4;padding:.45rem .55rem;vertical-align:top}
+th{background:#e9edf2}tr:nth-child(even){background:#f8fafb}
+code,pre{font: .9em/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172331;color:#f3f5f7;padding:1rem;border-radius:.3rem}
+.severity-high,.severity-critical{color:#9c1c1c;font-weight:700}
+.severity-medium,.severity-moderate{color:#8c5700;font-weight:700}
+.severity-low{color:#2f6264;font-weight:700}.badge{display:inline-block;border:1px solid #b8c5d1;border-radius:1rem;padding:.1rem .55rem;white-space:nowrap}
+details{margin:.6rem 0;border:1px solid #ccd5de;border-radius:.35rem;padding:.55rem .8rem}
+summary{cursor:pointer;font-weight:600}ul{padding-left:1.3rem}li{margin:.3rem 0}
+</style>
+</head>
+<body><main>
+<h1>PackageScope report - {{ report.package.name }}@{{ report.package.version }}</h1>
+<p class="meta">Run <code>{{ report.run_id }}</code> · Generated <time>{{ report.generated_at }}</time></p>
+<div class="banner {{ report.verdict|lower }}">
+  <strong>Verdict: {{ report.verdict }}</strong> <span class="badge">{{ report.completeness }}</span>
+  <p>{{ report.verdict_text }}</p>
+  {% if report.incompleteness_reasons %}
+  <p><strong>INCONCLUSIVE: this test did not finish.</strong></p>
+  <ul>{% for reason in report.incompleteness_reasons %}<li><code>{{ reason }}</code>: {{ report.incompleteness_texts[reason] }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% if report.verdict == 'NO_VIOLATIONS_OBSERVED' %}<p class="disclaimer">{{ report.disclaimer }}</p>{% endif %}
+<p class="headline">{{ report.headline }}</p>
+
+<h2>Known advisories</h2>
+{% if report.advisory.status == 'available' %}
+<p>AVAILABLE · Recorded {{ report.advisory.recorded_at }} · {{ report.advisory.source }} · npm {{ report.advisory.npm_version }}. Counts are vulnerable packages by highest severity.</p>
+<div class="scroll"><table><thead><tr><th>Info</th><th>Low</th><th>Moderate</th><th>High</th><th>Critical</th><th>Total</th></tr></thead><tbody><tr>
+{% for level in ['info','low','moderate','high','critical','total'] %}<td>{{ report.advisory.counts[level] }}</td>{% endfor %}
+</tr></tbody></table></div>
+{% if report.advisory.advisories %}<div class="scroll"><table><thead><tr><th>Severity</th><th>Advisory</th><th>Package</th><th>Affected range</th><th>URL</th></tr></thead><tbody>
+{% for item in report.advisory.advisories %}<tr><td class="severity-{{ item.severity|lower }}">{{ item.severity }}</td><td>{{ item.title }}</td><td>{{ item.package }}</td><td><code>{{ item.range }}</code></td><td>{% if item.url|advisory_url %}<a href="{{ item.url|advisory_url }}" rel="noreferrer">Advisory</a>{% else %}{{ item.url }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No advisories in this recorded audit result.</p>{% endif %}
+{% else %}<p>UNAVAILABLE ({{ report.advisory.reason }}): {{ report.advisory.reason_text }}</p>{% endif %}
+
+<h2>Findings</h2>
+{% if report.findings %}
+<div class="scroll"><table><thead><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Phase</th><th>Time</th><th>Target</th><th>Process</th></tr></thead><tbody>
+{% for item in report.findings %}<tr><td><a href="#{{ item.id }}">{{ item.id }}</a></td><td class="severity-{{ item.severity|lower }}">{{ item.severity }}</td><td>{{ item.rule_id }}</td><td><span class="badge">{{ item.phase }}</span></td><td>+{{ '%.2f'|format(item.first_t_rel_s) }}s</td><td><code>{{ item.target }}</code></td><td><code>{{ item.process.argv|join(' ') if item.process and item.process.argv else 'unknown' }}</code></td></tr>{% endfor %}
+</tbody></table></div>
+{% for item in report.findings %}
+<section id="{{ item.id }}"><h3>{{ item.id }} · {{ item.title }}</h3>
+<p><span class="severity-{{ item.severity|lower }}">{{ item.severity }}</span> · {{ item.rule_id }} · <span class="badge">{{ item.phase }}</span> · +{{ '%.2f'|format(item.first_t_rel_s) }}s · <code>{{ item.target }}</code></p>
+<p>{{ item.description }}</p>
+{% for evidence in item.evidence %}<details><summary>Evidence · <code>{{ evidence.file }}:{{ evidence.line }}</code> · {{ evidence.outcome }}</summary><pre>{{ evidence.raw }}</pre></details>{% endfor %}
+</section>{% endfor %}
+{% elif report.completeness == 'complete' %}<p>No rule violations observed in this completed test.</p>
+{% else %}<p>No findings recorded before the test stopped; absence is inconclusive.</p>{% endif %}
+
+<h2>Network attempts</h2>
+{% if report.network.attempts %}<div class="scroll"><table><thead><tr><th>Phase</th><th>Endpoint</th><th>Outcome</th><th>Count</th></tr></thead><tbody>
+{% for item in report.network.attempts %}<tr><td>{{ item.phase }}</td><td><code>{{ item.target }}</code></td><td>{{ item.outcome }}</td><td>{{ item.count }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No network attempts were observed.</p>{% endif %}
+<h2>Confirmed deliveries</h2>
+{% if not report.network.collector_available %}<p>Collector evidence unavailable; delivery cannot be assessed.</p>
+{% elif report.network.deliveries %}<div class="scroll"><table><thead><tr><th>Phase</th><th>Method</th><th>Path</th><th>Bytes</th><th>Canary delivered</th></tr></thead><tbody>
+{% for item in report.network.deliveries %}<tr><td>{{ item.phase }}</td><td>{{ item.method }}</td><td><code>{{ item.path }}</code></td><td>{{ item.bytes }}</td><td>{{ item.canary_delivered }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No requests reached the local collector.</p>{% endif %}
+
+<h2>Observed actions by phase</h2>
+{% if report.observed_actions %}<div class="scroll"><table><thead><tr><th>Phase</th><th>Time</th><th>Action</th><th>Target</th><th>Count</th><th>Rule IDs</th></tr></thead><tbody>
+{% for item in report.observed_actions|sort(attribute='first_t_rel_s')|sort(attribute='phase') %}<tr><td><span class="badge">{{ item.phase }}</span></td><td>+{{ '%.2f'|format(item.first_t_rel_s) }}s</td><td>{{ item.action }}</td><td><code>{{ item.target }}</code></td><td>{{ item.count }}</td><td>{{ item.rule_ids|join(', ') }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No actions were recorded.</p>{% endif %}
+
+<h2>Phases and completeness</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Status</th><th>Exit</th><th>Duration</th><th>Trace</th><th>Parsed</th><th>Unparsed</th></tr></thead><tbody>
+{% for item in report.phases %}<tr><td>{{ item.phase }}</td><td>{{ item.status }}</td><td>{{ item.exit_code }}</td><td>{{ item.duration_s }}s</td><td><code>{{ item.trace_file }}</code></td><td>{{ item.parse.parsed if item.parse else '?' }}</td><td>{{ item.parse.unparsed if item.parse else '?' }}</td></tr>{% endfor %}
+</tbody></table></div><p>Completeness: <strong>{{ report.completeness }}</strong></p>
+<h2>Coverage</h2><h3>Tested</h3><ul>{% for item in report.coverage.tested %}<li>{{ item }}</li>{% endfor %}</ul>
+<h3>Not tested</h3><ul>{% for item in report.coverage.not_tested %}<li>{{ item }}</li>{% endfor %}</ul>
+<h2>Timing</h2><div class="scroll"><table><thead><tr><th>Sandbox</th><th>Install</th><th>Use</th><th>Analysis</th><th>Total</th></tr></thead><tbody><tr>
+{% for key in ['sandbox_s','install_s','use_s','analysis_s','total_s'] %}<td>{{ report.timing[key] }}s</td>{% endfor %}
+</tr></tbody></table></div>
+<h2>Reproducibility</h2>
+{% if manifest %}<dl>
+<dt>Tarball SHA-256</dt><dd><code>{{ manifest.package.sha256 }}</code></dd>
+<dt>Image ID</dt><dd><code>{{ manifest.environment.image_id }}</code></dd>
+<dt>Node / npm / strace</dt><dd>{{ manifest.environment.node_version }} / {{ manifest.environment.npm_version }} / {{ manifest.environment.strace_version }}</dd>
+<dt>Policy SHA-256</dt><dd><code>{{ manifest.policy.sha256 }}</code></dd>
+<dt>Limits</dt><dd><code>{{ manifest.limits }}</code></dd>
+</dl>{% endif %}<p>Manifest: <code>{{ report.manifest_file }}</code></p>
+<h2>Disclaimer</h2><p class="disclaimer">{{ report.disclaimer }}</p>
+</main></body></html>
