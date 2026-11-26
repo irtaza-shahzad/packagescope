@@ -1,0 +1,176 @@
+{
+  "advisory": {
+    "advisories": [
+      {
+        "ghsa": "GHSA-r5fr-rjxr-66jc",
+        "package": "lodash",
+        "range": ">=4.0.0 <=4.17.23",
+        "severity": "high",
+        "source_id": 1115806,
+        "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+        "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc"
+      },
+      {
+        "ghsa": "GHSA-xxjr-mmjv-4gpg",
+        "package": "lodash",
+        "range": ">=4.0.0 <=4.17.22",
+        "severity": "moderate",
+        "source_id": 1244531,
+        "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+        "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+      }
+    ],
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "total": 1
+    },
+    "counts_semantics": "package-level counts copied from npm audit metadata.vulnerabilities",
+    "npm_version": "10.9.2",
+    "raw_file": "targets/advisories/lodash@4.17.21.json",
+    "reason": null,
+    "recorded_at": "2026-11-25T19:28:43Z",
+    "source": "npm audit",
+    "status": "available"
+  },
+  "completeness": "complete",
+  "coverage": {
+    "not_tested": [
+      "functions not called by the usage script",
+      "behaviour that depends on time, date, environment or inputs not present in this test",
+      "behaviour after the time limits",
+      "other operating systems and Node versions"
+    ],
+    "tested": [
+      "npm install of the package tarball with lifecycle scripts enabled",
+      "usage script targets/usage/lodash.js"
+    ]
+  },
+  "disclaimer": "PackageScope supports a decision to investigate or reject a package. It does not certify packages as safe. A result with no rule violations means only that no rule violation was observed in this completed test of the exercised functions.",
+  "exit_code": 0,
+  "findings": [],
+  "generated_at": "2026-11-26T11:44:58Z",
+  "headline": "No rule violations observed in this completed test.",
+  "incompleteness_reasons": [],
+  "incompleteness_texts": {},
+  "manifest_file": "manifest.json",
+  "network": {
+    "attempts": [],
+    "collector_available": true,
+    "deliveries": []
+  },
+  "observed_actions": [
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "install-000005"
+      ],
+      "first_t_rel_s": 0.0757,
+      "phase": "install",
+      "processes": [
+        "npm install --offline --no-audit --no-fund /input/package.tgz"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/node",
+      "success_count": 1,
+      "target": "/usr/local/bin/node"
+    },
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "install-000001"
+      ],
+      "first_t_rel_s": 0.0725,
+      "phase": "install",
+      "processes": [
+        "pid 21"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/npm",
+      "success_count": 1,
+      "target": "/usr/local/bin/npm"
+    },
+    {
+      "action": "exec",
+      "category": "process",
+      "count": 1,
+      "event_ids": [
+        "use-000001"
+      ],
+      "first_t_rel_s": 0.0468,
+      "phase": "use",
+      "processes": [
+        "pid 42"
+      ],
+      "rule_ids": [],
+      "signature": "process:exec:/usr/local/bin/node",
+      "success_count": 1,
+      "target": "/usr/local/bin/node"
+    }
+  ],
+  "package": {
+    "kind": "real",
+    "name": "lodash",
+    "version": "4.17.21"
+  },
+  "phases": [
+    {
+      "duration_s": 9.975,
+      "exit_code": 0,
+      "parse": {
+        "ignored": 12,
+        "lines": 5669,
+        "parsed": 5657,
+        "unparsed": 0,
+        "unparsed_ratio": 0.0,
+        "unparsed_samples": []
+      },
+      "phase": "install",
+      "status": "completed",
+      "trace_file": "raw/install.trace"
+    },
+    {
+      "duration_s": 0.161,
+      "exit_code": 0,
+      "parse": {
+        "ignored": 7,
+        "lines": 33,
+        "parsed": 26,
+        "unparsed": 0,
+        "unparsed_ratio": 0.0,
+        "unparsed_samples": []
+      },
+      "phase": "use",
+      "status": "completed",
+      "trace_file": "raw/use.trace"
+    }
+  ],
+  "report_type": "scan",
+  "run_id": "20261126T114443Z-lodash-4.17.21-2525",
+  "schema_version": "1.0",
+  "stats": {
+    "events": 5133,
+    "findings_by_severity": {
+      "high": 0,
+      "low": 0,
+      "medium": 0
+    },
+    "observed_actions": 3
+  },
+  "timing": {
+    "analysis_s": 0.69,
+    "install_s": 9.975,
+    "sandbox_s": 11.623,
+    "total_s": 15.092,
+    "use_s": 0.161
+  },
+  "verdict": "NO_VIOLATIONS_OBSERVED",
+  "verdict_text": "No rule violations observed in this completed test. This is not a certification that the package is safe."
+}

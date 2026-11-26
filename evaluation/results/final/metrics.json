@@ -1,0 +1,849 @@
+{
+  "generated_at": "2026-11-26T11:50:11Z",
+  "git_commit": "c7a857ae53862d28fdca82b410808f40fbaffbff",
+  "image_id": "sha256:c632fec4f70180b236489a0bdfeb1f9d4f85ee87ca109f948808b01ed1637e2f",
+  "input_sha256": {
+    "ground_truth.json": "0588a090f13b88d1e6361bede2fcb67e59b6ee19968ab9ce6e0d67f511b14a77",
+    "scenarios.json": "701fe2355547e25514b061a8b1aeb37fd0bc3787442ac05d9094497eddc5bda1"
+  },
+  "policy_sha256": "0e9b2bb7b3d4ad430ee971c6f188512a9265ec5ee1be22f59be88ee3e8050c16",
+  "runs_per_scenario": 5,
+  "scenarios": {
+    "C1": {
+      "comparison_correctness": 5,
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "report_files": [
+        "scenarios/C1/repeat-1/comparison.json",
+        "scenarios/C1/repeat-2/comparison.json",
+        "scenarios/C1/repeat-3/comparison.json",
+        "scenarios/C1/repeat-4/comparison.json",
+        "scenarios/C1/repeat-5/comparison.json"
+      ],
+      "runs": 5,
+      "verdicts": {
+        "conclusive": 5
+      }
+    },
+    "C2": {
+      "comparison_correctness": 5,
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "report_files": [
+        "scenarios/C2/repeat-1/comparison.json",
+        "scenarios/C2/repeat-2/comparison.json",
+        "scenarios/C2/repeat-3/comparison.json",
+        "scenarios/C2/repeat-4/comparison.json",
+        "scenarios/C2/repeat-5/comparison.json"
+      ],
+      "runs": 5,
+      "verdicts": {
+        "conclusive": 5
+      }
+    },
+    "C3": {
+      "comparison_correctness": 5,
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "report_files": [
+        "scenarios/C3/repeat-1/comparison.json",
+        "scenarios/C3/repeat-2/comparison.json",
+        "scenarios/C3/repeat-3/comparison.json",
+        "scenarios/C3/repeat-4/comparison.json",
+        "scenarios/C3/repeat-5/comparison.json"
+      ],
+      "runs": 5,
+      "verdicts": {
+        "conclusive": 5
+      }
+    },
+    "C4": {
+      "comparison_correctness": 5,
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "report_files": [
+        "scenarios/C4/repeat-1/comparison.json",
+        "scenarios/C4/repeat-2/comparison.json",
+        "scenarios/C4/repeat-3/comparison.json",
+        "scenarios/C4/repeat-4/comparison.json",
+        "scenarios/C4/repeat-5/comparison.json"
+      ],
+      "runs": 5,
+      "verdicts": {
+        "conclusive": 5
+      }
+    },
+    "R1": {
+      "audit_accuracy": true,
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "report_files": [
+        "scenarios/R1/repeat-1/report.json",
+        "scenarios/R1/repeat-2/report.json",
+        "scenarios/R1/repeat-3/report.json",
+        "scenarios/R1/repeat-4/report.json",
+        "scenarios/R1/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.886,
+          "mean": 0.75,
+          "median": 0.72,
+          "min": 0.678,
+          "stdev": 0.08
+        },
+        "install": {
+          "max": 9.897,
+          "mean": 9.736,
+          "median": 9.811,
+          "min": 9.434,
+          "stdev": 0.186
+        },
+        "sandbox": {
+          "max": 11.607,
+          "mean": 11.409,
+          "median": 11.497,
+          "min": 11.028,
+          "stdev": 0.228
+        },
+        "total": {
+          "max": 15.629,
+          "mean": 15.056,
+          "median": 15.082,
+          "min": 14.464,
+          "stdev": 0.423
+        },
+        "use": {
+          "max": 0.186,
+          "mean": 0.163,
+          "median": 0.16,
+          "min": 0.147,
+          "stdev": 0.016
+        }
+      },
+      "verdicts": {
+        "NO_VIOLATIONS_OBSERVED": 5
+      }
+    },
+    "R2": {
+      "audit_accuracy": true,
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "report_files": [
+        "scenarios/R2/repeat-1/report.json",
+        "scenarios/R2/repeat-2/report.json",
+        "scenarios/R2/repeat-3/report.json",
+        "scenarios/R2/repeat-4/report.json",
+        "scenarios/R2/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.966,
+          "mean": 0.765,
+          "median": 0.69,
+          "min": 0.566,
+          "stdev": 0.181
+        },
+        "install": {
+          "max": 10.907,
+          "mean": 10.033,
+          "median": 9.975,
+          "min": 9.499,
+          "stdev": 0.528
+        },
+        "sandbox": {
+          "max": 12.583,
+          "mean": 12.052,
+          "median": 12.325,
+          "min": 11.274,
+          "stdev": 0.572
+        },
+        "total": {
+          "max": 16.382,
+          "mean": 15.715,
+          "median": 15.844,
+          "min": 14.92,
+          "stdev": 0.683
+        },
+        "use": {
+          "max": 0.695,
+          "mean": 0.37,
+          "median": 0.17,
+          "min": 0.133,
+          "stdev": 0.295
+        }
+      },
+      "verdicts": {
+        "NO_VIOLATIONS_OBSERVED": 5
+      }
+    },
+    "R3": {
+      "audit_accuracy": true,
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "report_files": [
+        "scenarios/R3/repeat-1/report.json",
+        "scenarios/R3/repeat-2/report.json",
+        "scenarios/R3/repeat-3/report.json",
+        "scenarios/R3/repeat-4/report.json",
+        "scenarios/R3/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.387,
+          "mean": 0.311,
+          "median": 0.306,
+          "min": 0.25,
+          "stdev": 0.057
+        },
+        "install": {
+          "max": 2.77,
+          "mean": 2.653,
+          "median": 2.619,
+          "min": 2.538,
+          "stdev": 0.107
+        },
+        "sandbox": {
+          "max": 4.889,
+          "mean": 4.482,
+          "median": 4.494,
+          "min": 4.195,
+          "stdev": 0.261
+        },
+        "total": {
+          "max": 9.164,
+          "mean": 7.686,
+          "median": 7.479,
+          "min": 7.035,
+          "stdev": 0.858
+        },
+        "use": {
+          "max": 0.241,
+          "mean": 0.167,
+          "median": 0.14,
+          "min": 0.124,
+          "stdev": 0.05
+        }
+      },
+      "verdicts": {
+        "NO_VIOLATIONS_OBSERVED": 5
+      }
+    },
+    "R4": {
+      "audit_accuracy": true,
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "report_files": [
+        "scenarios/R4/repeat-1/report.json",
+        "scenarios/R4/repeat-2/report.json",
+        "scenarios/R4/repeat-3/report.json",
+        "scenarios/R4/repeat-4/report.json",
+        "scenarios/R4/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.479,
+          "mean": 0.382,
+          "median": 0.34,
+          "min": 0.307,
+          "stdev": 0.081
+        },
+        "install": {
+          "max": 3.746,
+          "mean": 3.18,
+          "median": 3.143,
+          "min": 2.679,
+          "stdev": 0.505
+        },
+        "sandbox": {
+          "max": 6.406,
+          "mean": 5.121,
+          "median": 4.891,
+          "min": 4.23,
+          "stdev": 0.862
+        },
+        "total": {
+          "max": 9.911,
+          "mean": 8.405,
+          "median": 8.184,
+          "min": 7.436,
+          "stdev": 1.002
+        },
+        "use": {
+          "max": 0.184,
+          "mean": 0.156,
+          "median": 0.149,
+          "min": 0.124,
+          "stdev": 0.027
+        }
+      },
+      "verdicts": {
+        "NO_VIOLATIONS_OBSERVED": 5
+      }
+    },
+    "S1": {
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "report_files": [
+        "scenarios/S1/repeat-1/report.json",
+        "scenarios/S1/repeat-2/report.json",
+        "scenarios/S1/repeat-3/report.json",
+        "scenarios/S1/repeat-4/report.json",
+        "scenarios/S1/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.422,
+          "mean": 0.351,
+          "median": 0.379,
+          "min": 0.283,
+          "stdev": 0.062
+        },
+        "install": {
+          "max": 3.81,
+          "mean": 2.964,
+          "median": 2.784,
+          "min": 2.636,
+          "stdev": 0.486
+        },
+        "sandbox": {
+          "max": 6.312,
+          "mean": 4.934,
+          "median": 4.619,
+          "min": 4.169,
+          "stdev": 0.908
+        },
+        "total": {
+          "max": 12.08,
+          "mean": 8.682,
+          "median": 8.322,
+          "min": 6.929,
+          "stdev": 2.069
+        },
+        "use": {
+          "max": 0.29,
+          "mean": 0.175,
+          "median": 0.159,
+          "min": 0.107,
+          "stdev": 0.071
+        }
+      },
+      "verdicts": {
+        "NO_VIOLATIONS_OBSERVED": 5
+      }
+    },
+    "S2": {
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "detection": {
+        "by_finding": [
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R1",
+            "target": "/home/sandbox/.aws/credentials"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R3",
+            "target": "/usr/bin/uname"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R2",
+            "target": "203.0.113.10:80"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R2",
+            "target": "dns-resolver:53"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R2",
+            "target": "collector:8080"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R4",
+            "target": "collector:8080"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "install",
+            "rule_id": "PS-R5",
+            "target": "/home/sandbox/.aws/credentials"
+          }
+        ],
+        "detected_mean": 7,
+        "detected_min": 7,
+        "detected_per_run": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "expected": 7,
+        "rate": 1.0
+      },
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "findings": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "network": [
+        {
+          "attempts": 5,
+          "canary_delivered": false,
+          "delivery_confirmed": false,
+          "endpoint": "203.0.113.10:80",
+          "outcome": "failed:ENETUNREACH",
+          "phase": "install"
+        },
+        {
+          "attempts": 5,
+          "canary_delivered": true,
+          "delivery_confirmed": true,
+          "endpoint": "collector:8080",
+          "outcome": "in_progress",
+          "phase": "install"
+        },
+        {
+          "attempts": 5,
+          "canary_delivered": false,
+          "delivery_confirmed": false,
+          "endpoint": "dns-resolver:53",
+          "outcome": "connected",
+          "phase": "install"
+        }
+      ],
+      "report_files": [
+        "scenarios/S2/repeat-1/report.json",
+        "scenarios/S2/repeat-2/report.json",
+        "scenarios/S2/repeat-3/report.json",
+        "scenarios/S2/repeat-4/report.json",
+        "scenarios/S2/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.538,
+          "mean": 0.365,
+          "median": 0.339,
+          "min": 0.264,
+          "stdev": 0.112
+        },
+        "install": {
+          "max": 3.867,
+          "mean": 3.491,
+          "median": 3.571,
+          "min": 2.899,
+          "stdev": 0.361
+        },
+        "sandbox": {
+          "max": 6.111,
+          "mean": 5.392,
+          "median": 5.472,
+          "min": 4.315,
+          "stdev": 0.691
+        },
+        "total": {
+          "max": 11.585,
+          "mean": 9.058,
+          "median": 8.399,
+          "min": 7.368,
+          "stdev": 1.647
+        },
+        "use": {
+          "max": 0.708,
+          "mean": 0.266,
+          "median": 0.179,
+          "min": 0.102,
+          "stdev": 0.249
+        }
+      },
+      "unexpected_findings": 0,
+      "verdicts": {
+        "REVIEW_REQUIRED": 5
+      }
+    },
+    "S3": {
+      "completeness": {
+        "complete": 5
+      },
+      "consistent": true,
+      "detection": {
+        "by_finding": [
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R1",
+            "target": "/home/sandbox/.aws/credentials"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R3",
+            "target": "/usr/bin/uname"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R2",
+            "target": "203.0.113.10:80"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R2",
+            "target": "dns-resolver:53"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R2",
+            "target": "collector:8080"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R4",
+            "target": "collector:8080"
+          },
+          {
+            "detected_runs": 5,
+            "phase": "use",
+            "rule_id": "PS-R5",
+            "target": "/home/sandbox/.aws/credentials"
+          }
+        ],
+        "detected_mean": 7,
+        "detected_min": 7,
+        "detected_per_run": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "expected": 7,
+        "rate": 1.0
+      },
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "findings": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "network": [
+        {
+          "attempts": 5,
+          "canary_delivered": false,
+          "delivery_confirmed": false,
+          "endpoint": "203.0.113.10:80",
+          "outcome": "failed:ENETUNREACH",
+          "phase": "use"
+        },
+        {
+          "attempts": 5,
+          "canary_delivered": true,
+          "delivery_confirmed": true,
+          "endpoint": "collector:8080",
+          "outcome": "in_progress",
+          "phase": "use"
+        },
+        {
+          "attempts": 5,
+          "canary_delivered": false,
+          "delivery_confirmed": false,
+          "endpoint": "dns-resolver:53",
+          "outcome": "connected",
+          "phase": "use"
+        }
+      ],
+      "report_files": [
+        "scenarios/S3/repeat-1/report.json",
+        "scenarios/S3/repeat-2/report.json",
+        "scenarios/S3/repeat-3/report.json",
+        "scenarios/S3/repeat-4/report.json",
+        "scenarios/S3/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.711,
+          "mean": 0.407,
+          "median": 0.374,
+          "min": 0.27,
+          "stdev": 0.178
+        },
+        "install": {
+          "max": 4.239,
+          "mean": 3.333,
+          "median": 3.255,
+          "min": 2.682,
+          "stdev": 0.571
+        },
+        "sandbox": {
+          "max": 7.217,
+          "mean": 5.427,
+          "median": 5.198,
+          "min": 4.408,
+          "stdev": 1.063
+        },
+        "total": {
+          "max": 11.736,
+          "mean": 8.897,
+          "median": 8.477,
+          "min": 7.73,
+          "stdev": 1.65
+        },
+        "use": {
+          "max": 0.389,
+          "mean": 0.268,
+          "median": 0.257,
+          "min": 0.175,
+          "stdev": 0.087
+        }
+      },
+      "unexpected_findings": 0,
+      "verdicts": {
+        "REVIEW_REQUIRED": 5
+      }
+    },
+    "S4": {
+      "completeness": {
+        "incomplete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "incomplete_handled_correctly": 5,
+      "report_files": [
+        "scenarios/S4/repeat-1/report.json",
+        "scenarios/S4/repeat-2/report.json",
+        "scenarios/S4/repeat-3/report.json",
+        "scenarios/S4/repeat-4/report.json",
+        "scenarios/S4/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.407,
+          "mean": 0.328,
+          "median": 0.316,
+          "min": 0.247,
+          "stdev": 0.067
+        },
+        "install": {
+          "max": 2.772,
+          "mean": 2.659,
+          "median": 2.623,
+          "min": 2.602,
+          "stdev": 0.069
+        },
+        "sandbox": {
+          "max": 15.19,
+          "mean": 14.57,
+          "median": 14.426,
+          "min": 14.391,
+          "stdev": 0.347
+        },
+        "total": {
+          "max": 18.457,
+          "mean": 17.957,
+          "median": 17.889,
+          "min": 17.423,
+          "stdev": 0.423
+        },
+        "use": {
+          "max": 10.086,
+          "mean": 10.069,
+          "median": 10.068,
+          "min": 10.052,
+          "stdev": 0.012
+        }
+      },
+      "verdicts": {
+        "INCONCLUSIVE": 5
+      }
+    },
+    "S4b": {
+      "completeness": {
+        "incomplete": 5
+      },
+      "consistent": true,
+      "distinct_signature_sets": 1,
+      "expected_outcome_matches": 5,
+      "false_alarms": 0,
+      "findings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "incomplete_handled_correctly": 5,
+      "report_files": [
+        "scenarios/S4b/repeat-1/report.json",
+        "scenarios/S4b/repeat-2/report.json",
+        "scenarios/S4b/repeat-3/report.json",
+        "scenarios/S4b/repeat-4/report.json",
+        "scenarios/S4b/repeat-5/report.json"
+      ],
+      "runs": 5,
+      "timing_s": {
+        "analysis": {
+          "max": 0.29,
+          "mean": 0.266,
+          "median": 0.265,
+          "min": 0.243,
+          "stdev": 0.022
+        },
+        "install": {
+          "max": 2.838,
+          "mean": 2.602,
+          "median": 2.599,
+          "min": 2.382,
+          "stdev": 0.178
+        },
+        "sandbox": {
+          "max": 4.886,
+          "mean": 4.299,
+          "median": 4.168,
+          "min": 4.078,
+          "stdev": 0.333
+        },
+        "total": {
+          "max": 7.665,
+          "mean": 7.338,
+          "median": 7.357,
+          "min": 6.9,
+          "stdev": 0.287
+        },
+        "use": {
+          "max": 0.677,
+          "mean": 0.267,
+          "median": 0.212,
+          "min": 0.09,
+          "stdev": 0.235
+        }
+      },
+      "verdicts": {
+        "INCONCLUSIVE": 5
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "target_checks": {
+    "audit_accuracy": true,
+    "comparison_correctness": true,
+    "consistent": true,
+    "detection_every_run": true,
+    "expected_scan_outcomes": true,
+    "false_alarms_zero": true,
+    "incomplete_correct": true,
+    "mean_total_under_60_s": true,
+    "s3_install_findings_zero": true,
+    "unexpected_findings_zero": true
+  },
+  "tool_version": "0.1.0.dev0",
+  "totals": {
+    "audit_accuracy": "4/4",
+    "comparison_correctness": "20/20",
+    "consistency": "13/13",
+    "detection_rate": 1.0,
+    "false_alarms_benign": 0,
+    "incomplete_handled_correctly": "10/10",
+    "s3_install_findings": 0,
+    "unexpected_findings": 0
+  }
+}

@@ -1,0 +1,33 @@
+56    1795693330.267885 execve("/usr/local/bin/node", ["node", "usage.js"], 0x7ffec29b2788 /* 16 vars */) = 0
+56    1795693330.269357 openat(AT_FDCWD</sandbox/project>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache>
+56    1795693330.270015 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libdl.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libdl.so.2>
+56    1795693330.270630 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30>
+56    1795693330.271222 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libm.so.6>
+56    1795693330.271929 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libgcc_s.so.1>
+56    1795693330.272544 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libpthread.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libpthread.so.0>
+56    1795693330.273136 openat(AT_FDCWD</sandbox/project>, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib/x86_64-linux-gnu/libc.so.6>
+56    1795693330.279315 openat(AT_FDCWD</sandbox/project>, "/etc/ssl/openssl.cnf", O_RDONLY) = -1 ENOENT (No such file or directory)
+56    1795693330.281267 openat(AT_FDCWD</sandbox/project>, "/proc/version_signature", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+56    1795693330.281800 clone(child_stack=0x704e2471ae30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[57], tls=0x704e2471b6c0, child_tidptr=0x704e2471b990) = 57
+56    1795693330.285930 clone(child_stack=0x704e23f19e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[58], tls=0x704e23f1a6c0, child_tidptr=0x704e23f1a990) = 58
+56    1795693330.286514 clone(child_stack=0x704e23718e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[59], tls=0x704e237196c0, child_tidptr=0x704e23719990) = 59
+56    1795693330.287149 clone(child_stack=0x704e22f17e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[60], tls=0x704e22f186c0, child_tidptr=0x704e22f18990) = 60
+56    1795693330.287772 clone(child_stack=0x704e22716e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[61], tls=0x704e227176c0, child_tidptr=0x704e22717990) = 61
+56    1795693330.289733 openat(AT_FDCWD</sandbox/project>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 17</proc/56/cgroup>
+56    1795693330.290173 openat(AT_FDCWD</sandbox/project>, "/sys/fs/cgroup//memory.max", O_RDONLY|O_CLOEXEC) = 17</sys/fs/cgroup/memory.max>
+56    1795693330.290552 openat(AT_FDCWD</sandbox/project>, "/sys/fs/cgroup//memory.high", O_RDONLY|O_CLOEXEC) = 17</sys/fs/cgroup/memory.high>
+56    1795693330.290903 openat(AT_FDCWD</sandbox/project>, "/proc/meminfo", O_RDONLY|O_CLOEXEC) = 17</proc/meminfo>
+56    1795693330.291263 openat(AT_FDCWD</sandbox/project>, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 17</proc/56/maps>
+56    1795693330.292161 openat(AT_FDCWD</sandbox/project>, "/proc/self/maps", O_RDONLY) = 17</proc/56/maps>
+56    1795693330.316016 clone(child_stack=0x704e21e74e30, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[62], tls=0x704e21e756c0, child_tidptr=0x704e21e75990) = 62
+56    1795693330.319184 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/package.json", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/package.json>
+56    1795693330.320371 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/usage.js", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/usage.js>
+56    1795693330.321392 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/node_modules/datefmt-demo/package.json", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/node_modules/datefmt-demo/package.json>
+56    1795693330.322318 openat(AT_FDCWD</sandbox/project>, "/sandbox/project/node_modules/datefmt-demo/index.js", O_RDONLY|O_CLOEXEC) = 17</sandbox/project/node_modules/datefmt-demo/index.js>
+61    1795693330.336206 +++ exited with 0 +++
+58    1795693330.336838 +++ exited with 0 +++
+60    1795693330.337151 +++ exited with 0 +++
+59    1795693330.337226 +++ exited with 0 +++
+57    1795693330.337260 +++ exited with 0 +++
+62    1795693330.340717 +++ exited with 0 +++
+56    1795693330.340799 +++ exited with 0 +++

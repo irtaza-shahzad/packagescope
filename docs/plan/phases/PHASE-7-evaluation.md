@@ -20,24 +20,25 @@ AGENTS.md rule 7 (integrity).
 
 ## Tasks
 
-- [ ] **P7.1** `evaluation/scenarios.json` (DATA-CONTRACTS §10) and `evaluation/ground_truth.json`
+- [x] **P7.1** `evaluation/scenarios.json` (DATA-CONTRACTS §10) and `evaluation/ground_truth.json`
   (EVALUATION-PLAN §3) committed **before** the first evaluation run; record their SHA-256 in
   WORKLOG.
-- [ ] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
+- [x] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
   `use_timeout_s` for S4), collect report paths, timing, verdicts.
-- [ ] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
+- [x] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
   handling, consistency, timing stats, audit accuracy, attempt-vs-delivery table (EVALUATION-PLAN §4).
-- [ ] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
+- [x] **P7.4** Outputs: `metrics.json`, `summary.md` (tables in EVALUATION-PLAN §6), `runs.csv`
   (one row per run: scenario, repeat, verdict, completeness, findings, signature hash, timings).
-- [ ] **P7.5** Full run: `packagescope evaluate --runs 5`. Copy the accepted result directory to
+- [x] **P7.5** Full run: `packagescope evaluate --runs 5`. Copy the accepted result directory to
   `evaluation/results/final/` and commit it (include the per-scenario `report.json` files; raw
   traces optional if large — keep at least one S2 and S3 raw trace).
-- [ ] **P7.6** If a target is missed: investigate, fix the **tool** (not the ground truth), re-run;
+- [x] **P7.6** If a target is missed: investigate, fix the **tool** (not the ground truth), re-run;
   if still missed, document honestly in `SECURITY-ANALYSIS.md` §5 and STATUS.
-- [ ] **P7.7** Refresh `docs/demo/fallback/` from the final run.
-- [ ] **P7.8** Fill the results sections of `docs/security/SECURITY-ANALYSIS.md` from
+  No target was missed in the frozen five-repeat evaluation; no correction was needed.
+- [x] **P7.7** Refresh `docs/demo/fallback/` from the final run.
+- [x] **P7.8** Fill the results sections of `docs/security/SECURITY-ANALYSIS.md` from
   `metrics.json` (numbers copied exactly, with the file path cited).
-- [ ] **P7.9** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P7.9** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 

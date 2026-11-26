@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 16:07 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-27 03:27 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
-| **Phase state** | In progress |
-| **Current branch / PR** | `phase/7-evaluation` (created; P7.1 work pending) |
+| **Phase state** | Gate review; owner authorized merge if clean |
+| **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
-| **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Agent: finish the Windows fallback HTML line-ending fix PR, then resume P7.1 scenarios and ground truth on `phase/7-evaluation`. |
+| **Days left to submission** | 2 (submission Sun 29 Nov) |
+| **Next action** | Agent: merge green [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) with a merge commit under the owner's explicit chat approval, tag `v0.9.0` on `main`, then start Phase 8 from updated `main`. |
 
 ## Milestones
 
@@ -22,7 +22,7 @@
 | M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
-| M4 | Evaluated | D4 ~13:00 | Not started | v0.9.0 |
+| M4 | Evaluated | D4 ~13:00 | Gate review (PR #11) | v0.9.0 |
 | M5 | Release | D4 night | Not started | v1.0.0 |
 
 ## Phases
@@ -39,29 +39,29 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | In progress | ☐ | ☐ | `phase/7-evaluation` |
+| 7 | Evaluation | Gate review | ☑ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): final correction passed full Docker gate and remote CI |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
 Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 
-- [ ] P7.1 Freeze scenarios and ground truth before the first evaluation run
-- [ ] P7.2 Scenario runner with repeated scans and comparison reuse
-- [ ] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
-- [ ] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
-- [ ] P7.5 Full five-repeat evaluation and committed final results
-- [ ] P7.6 Investigate misses without changing ground truth
-- [ ] P7.7 Refresh demo fallback from final runs
-- [ ] P7.8 Fill Security Analysis from committed metrics
-- [ ] P7.9 Docs, status, worklog and changelog
-- [ ] Gate: tests, targets or honest misses, final results and analysis
+- [x] P7.1 Freeze scenarios and ground truth before the first evaluation run
+- [x] P7.2 Scenario runner with repeated scans and comparison reuse
+- [x] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
+- [x] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
+- [x] P7.5 Full five-repeat evaluation and committed final results
+- [x] P7.6 Investigate misses without changing ground truth (no misses)
+- [x] P7.7 Refresh demo fallback from final runs
+- [x] P7.8 Fill Security Analysis from committed metrics
+- [x] P7.9 Docs, status, worklog and changelog
+- [x] Gate: full Docker suite passed after the output-spec correction
 
 ## Blockers
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| — | — | — | — |
+| — | None; [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) merged as `b976074` on 26 Nov | — | — |
 
 ## Decisions needed from the owner
 

@@ -7,9 +7,23 @@ All notable changes to this project are documented here. Format:
 
 ### Fixed
 - Check out generated fallback HTML with LF line endings on Windows so offline re-rendering
-  reproduces the committed files byte for byte.
+  reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- Evaluation console metrics table and expected-versus-observed finding counts in the scenario summary.
+- Phase 7 evaluation gate results: five repeats of every scenario, ten measured targets met, and
+  a complete Docker test suite with 326 passed and 1 skipped.
+- Security Analysis results grounded in the committed five-repeat evaluation metrics and trace evidence.
+- Refreshed offline demo reports generated from the accepted evaluation evidence.
+- Five-repeat evaluation evidence with all scenario reports, measured metrics and representative
+  S2/S3 raw traces under `evaluation/results/final/`.
+- `packagescope evaluate` runs the frozen scenarios and writes JSON metrics, a Markdown summary,
+  a per-run CSV and archived report evidence, with explicit target checks.
+- Evaluation metrics for frozen finding expectations, incomplete runs, repeated-run consistency,
+  timing, recorded advisory accuracy, and separate network attempts and deliveries.
+- Frozen Phase 7 scenario matrix and finding ground truth, committed before evaluation runs.
+- Sequential evaluation scenario runner that reuses each repeat's scans for comparisons and
+  archives per-scenario JSON reports without changing frozen inputs.
 - Markdown scan reports with phase timeline, separated network attempts and deliveries,
   finding evidence, coverage, and reproducibility details.
 - Standalone HTML scan reports with escaped package text, inline styling and collapsible evidence.

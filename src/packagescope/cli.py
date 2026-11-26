@@ -4,15 +4,20 @@ from __future__ import annotations
 
 import argparse
 import logging
+import subprocess
 import sys
 from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 from packagescope import __version__, config
 from packagescope.advisory.summary import load_summary
 from packagescope.analysis import compare
-from packagescope.analysis.policy import PolicyError
-from packagescope.catalog import CatalogError, IntegrityError, load_catalog, parse_spec
+from packagescope.analysis.policy import PolicyError, load_policy
+from packagescope.catalog import CatalogError, IntegrityError, load_catalog, parse_spec, sha256_file
+from packagescope.evaluation import metrics as evaluation_metrics
+from packagescope.evaluation import outputs as evaluation_outputs
+from packagescope.evaluation import runner as evaluation_runner
 from packagescope.prep.advisories import record_all
 from packagescope.prep.build_targets import build_controlled
 from packagescope.prep.vendor import PrepError, vendor_all
@@ -372,6 +377,71 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_evaluate(args: argparse.Namespace) -> int:
+    repo_root = _repo_root(args)
+    scenarios, truth = evaluation_runner.load_inputs(repo_root)
+    selected = evaluation_runner.select_scenarios(scenarios, args.scenarios)
+    repeats = args.runs or scenarios["runs_default"]
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = (
+        Path(args.out).resolve() if args.out else repo_root / "evaluation" / "results" / timestamp
+    )
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise evaluation_runner.EvaluationError(
+            f"evaluation output directory is not empty: {out_dir}"
+        )
+    git_result = subprocess.run(
+        ["git", "-c", f"safe.directory={repo_root.as_posix()}", "rev-parse", "HEAD"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if git_result.returncode != 0:
+        raise DockerError(f"cannot record evaluation commit: {git_result.stderr.strip()}")
+    client = DockerClient()
+    image_id = client.image_id(config.SANDBOX_IMAGE)
+    if not image_id:
+        raise DockerError(
+            f"sandbox image {config.SANDBOX_IMAGE} is missing -> run 'packagescope env build'"
+        )
+    input_sha256 = {
+        name: sha256_file(repo_root / "evaluation" / name)
+        for name in ("scenarios.json", "ground_truth.json")
+    }
+    results = evaluation_runner.execute(
+        repo_root,
+        selected,
+        repeats,
+        out_dir,
+        work_dir=repo_root / "runs" / f"evaluate-{timestamp}",
+        client=client,
+    )
+    computed = evaluation_metrics.compute(
+        repo_root,
+        results,
+        truth,
+        repeats=repeats,
+        git_commit=git_result.stdout.strip(),
+        policy_sha256=load_policy().sha256,
+        image_id=image_id,
+        input_sha256=input_sha256,
+    )
+    checks = evaluation_outputs.write_outputs(out_dir, results, computed)
+    print(f"evaluation {out_dir}")
+    print("metric | value")
+    print("-------|------")
+    for key, value in sorted(computed["totals"].items()):
+        print(f"{key.replace('_', ' ')} | {value}")
+    print("target | result")
+    print("-------|-------")
+    for key, value in checks.items():
+        state = "not evaluated" if value is None else "met" if value else "missed"
+        print(f"{key.replace('_', ' ')} | {state}")
+    return EXIT_REVIEW_REQUIRED if any(value is False for value in checks.values()) else EXIT_OK
+
+
 def _cmd_list(args: argparse.Namespace) -> int:
     repo_root = _repo_root(args)
     rows = []
@@ -432,6 +502,7 @@ HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "compare": _cmd_compare,
     "doctor": _cmd_doctor,
     "env": _cmd_env,
+    "evaluate": _cmd_evaluate,
     "list": _cmd_list,
     "prep": _cmd_prep,
     "report": _cmd_report,
@@ -443,7 +514,12 @@ def _dispatch(args: argparse.Namespace) -> int:
     handler = HANDLERS.get(args.command, _not_implemented)
     try:
         return handler(args)
-    except (CatalogError, compare.CompareError, files.ReportError) as exc:
+    except (
+        CatalogError,
+        compare.CompareError,
+        files.ReportError,
+        evaluation_runner.EvaluationError,
+    ) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
     except (config.RepoRootError, IntegrityError, DockerError, PolicyError, PrepError) as exc:

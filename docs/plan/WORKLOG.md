@@ -418,3 +418,189 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** The fix PR must land on `main` before Phase 7 evaluation. Phase 7 input files remain stashed and uncommitted; no run has used them.
 
 **Next step:** Run Level A, commit/push the fix, open its PR, then resume Phase 7 from the corrected mainline.
+### 2026-11-26 16:17 (UTC+5) — Phase 7 ground-truth freeze — Phase 7 agent
+
+**Goal of session:** Review and merge Phase 6 on the owner's instruction, then begin evaluation from a frozen scenario matrix and ground truth.
+
+**Done:** Rechecked PR #9: mergeable, all five remote checks green, report HTML contains S2 evidence and an explicit S4 inconclusive banner. A fresh single full Docker session passed. Merged PR #9 with merge commit `085d732`, fast-forwarded `main`, and pushed annotated M3 tag `v0.3.0` at that commit. Branched and pushed `phase/7-evaluation` from updated `main`. Created `evaluation/scenarios.json` and `evaluation/ground_truth.json` from the pre-existing EVALUATION-PLAN and controlled package source, with C2/C3 signature placeholders expanded. These files precede the first Phase 7 evaluation run.
+
+**Files changed:** `evaluation/{scenarios,ground_truth}.json`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** Before PR #9 merge: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest --docker -q` -> `314 passed in 270.29s (0:04:30)` (one Docker session). PR #10 fix: full Docker suite `315 passed in 302.19s (0:05:02)`. P7.1 Level A after carrying that fix into the phase branch: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `284 passed, 31 skipped in 27.83s`.
+
+**Frozen input SHA-256:** `evaluation/scenarios.json` = `701fe2355547e25514b061a8b1aeb37fd0bc3787442ac05d9094497eddc5bda1`; `evaluation/ground_truth.json` = `0588a090f13b88d1e6361bede2fcb67e59b6ee19968ab9ce6e0d67f511b14a77`.
+
+**Decisions / spec changes:** Owner delegated PR review and authorized the merge in chat. Browser screenshot helpers were unavailable; the static HTML, report structure, escaped evidence, tests and CI were reviewed. Ground-truth expectations were copied from the evaluation plan and controlled source before evaluation. No thresholds or expected values changed in response to test output.
+
+**Open issues / risks:** Phase 7 runner and metrics remain. Keep Docker scans and test sessions sequential.
+
+**Next step:** Commit/push P7.1, open the draft Phase 7 PR, then implement P7.2–P7.4 before any full evaluation run.
+
+### 2026-11-26 16:22 (UTC+5) — Phase 7 scenario runner — Phase 7 agent
+
+**Goal of session:** Run the frozen scenario matrix repeatedly without overlapping Docker scans.
+
+**Done:** Pushed P7.1 as `2706489` and opened draft [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11). Fix [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) is ready with green CI and 315 full Docker tests; its commit is also in the Phase 7 branch so local tests pass. Added a sequential scenario runner that applies S4/S4b overrides, saves JSON scan reports and manifests, and reuses each repeat's scan results for comparisons. If only a comparison is selected, its missing scans run once as support inputs. Mocked tests verify run order, reuse, selection validation and byte-identical frozen inputs.
+
+**Files changed:** `src/packagescope/evaluation/runner.py`, `tests/unit/test_evaluation_integrity.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** Focused runner tests: `3 passed`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `166 files already formatted`; `pytest -q` -> `287 passed, 31 skipped in 22.54s`.
+
+**Decisions / spec changes:** Runner writes per-scenario JSON snapshots under the evaluation output directory and keeps raw sandbox traces under an ignored `runs/evaluate-*` directory. This follows EVALUATION-PLAN §2 and prevents committing large traces by default. No ground truth or thresholds changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Metrics, output summaries and the five-repeat run remain.
+
+**Next step:** Commit/push P7.2, then implement metrics and output files before the first evaluation run.
+### 2026-11-26 16:30 (UTC+5) — Phase 7 metrics — Phase 7 agent
+
+**Goal of session:** Compute Phase 7 measures from archived reports without changing frozen evaluation inputs.
+
+**Done:** Added detection and false-alarm counts, unexpected findings, incomplete-run handling, verdict/finding/action consistency, timing statistics, independent recorded-audit comparison, comparison assertion checks, and network attempt/delivery summaries. Synthetic tests cover identities, optional rules, wrong clean verdicts, consistency changes and audit mismatches. Ground truth and thresholds remain unchanged.
+
+**Files changed:** `src/packagescope/evaluation/metrics.py`, `tests/unit/test_metrics.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.1 `2706489`, P7.2 `a3723c1`; this entry accompanies P7.3.
+
+**Tests / checks run (paste summary lines):** Focused metrics tests: `7 passed`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `168 files already formatted`; `pytest -q` -> `294 passed, 31 skipped in 21.37s`.
+
+**Decisions / spec changes:** Metrics treat C4's empty `must_add` and `must_remove` lists as exact zero and compare recorded advisory summaries directly with the committed raw npm audit JSON. No spec, ground truth, target or safety setting changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. P7.4 output files and the full repeated evaluation remain.
+
+**Next step:** Commit/push P7.3, implement P7.4 CLI and outputs, then perform Docker smoke and the five-repeat evaluation sequentially.
+### 2026-11-26 16:40 (UTC+5) — Phase 7 evaluation outputs — Phase 7 agent
+
+**Goal of session:** Expose the evaluator through the CLI and produce all three review outputs.
+
+**Done:** Added `packagescope evaluate` with selectable scenarios/repeats, a timestamped default result directory, source commit and policy/input/image provenance, and a nonempty-directory guard. The evaluator now writes `metrics.json`, `summary.md` with the ten planned sections, `runs.csv` with per-run timings and signature hashes, and archived scenario reports. Target checks distinguish met, missed and not evaluated for subsets. The real Docker smoke test ran S1 and S2 sequentially. Network delivery summaries now follow the delivery's phase, and scan verdict/completeness are checked against frozen expectations.
+
+**Files changed:** `src/packagescope/{cli.py,evaluation/metrics.py,evaluation/outputs.py}`, `tests/{unit/test_metrics.py,e2e/test_evaluate_smoke.py}`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.3 `f3d2750`; this entry accompanies P7.4.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `170 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 20.77s`. Docker smoke: `1 passed in 20.16s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 297.40s (0:04:57)`.
+
+**Decisions / spec changes:** Selected scenario runs label unrelated targets `not evaluated`; a missed selected target yields CLI exit 1. No frozen expectation or threshold changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. The full five-repeat run, miss investigation and Security Analysis remain.
+
+**Next step:** Commit/push P7.4, run the frozen five-repeat evaluation without concurrent scans, and inspect the measured targets.
+### 2026-11-26 16:53 (UTC+5) — Phase 7 accepted evaluation — Phase 7 agent
+
+**Goal of session:** Run and archive the five-repeat frozen evaluation.
+
+**Done:** `packagescope doctor` passed all ten checks. `packagescope evaluate --runs 5` ran every scan sequentially and produced 13 scenarios × 5 reports plus support evidence in `evaluation/results/20261126T114152Z/`. Copied all 113 generated files byte-identically to `evaluation/results/final/` and added the first S2/S3 raw install/use traces and collector evidence. Every target check in `metrics.json` is met: detection 1.0, false alarms 0, unexpected findings 0, incomplete handling 10/10, consistency 13/13, audit accuracy 4/4, comparison correctness 20/20 and S3 install findings 0. The conditional miss-investigation task required no correction. Frozen scenario and ground-truth SHA-256 values still match P7.1.
+
+**Files changed:** `evaluation/results/final/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.4 `c7a857a`; this entry accompanies P7.5/P7.6.
+
+**Tests / checks run (paste summary lines):** `packagescope doctor` -> ten `[PASS]` checks. `packagescope evaluate --runs 5` -> exit 0; ten target checks `met`. Byte comparison -> `113 source files copied byte-identically; mismatches=[]`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 17.35s`.
+
+**Decisions / spec changes:** Accepted the first complete five-repeat evaluation; no expectation, threshold, scenario or policy changed after the freeze. Retained representative raw trace evidence in final results.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Demo fallback refresh and Security Analysis remain.
+
+**Next step:** Run Level A, commit/push results, then refresh fallback and fill the analysis from committed metrics.
+### 2026-11-26 16:55 (UTC+5) — Phase 7 offline demo refresh — Phase 7 agent
+
+**Goal of session:** Make demo fallback reports reflect the accepted evaluation run.
+
+**Done:** Replaced the four Phase 6 scan examples and three comparisons with repeat-1 JSON and manifests copied from `evaluation/results/final/`, then rendered Markdown and HTML from those files. Updated the fallback index to link the accepted summary and retained trace evidence. The comparison links resolve to sibling scan reports, and the readable files re-render byte-identically.
+
+**Files changed:** `docs/demo/fallback/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.5 `013fbb5`; this entry accompanies P7.7.
+
+**Tests / checks run (paste summary lines):** Focused fallback/hygiene tests: `5 passed in 0.89s`. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.40s`.
+
+**Decisions / spec changes:** The demo uses only accepted evaluation artifacts; no new sandbox scan was needed. No evaluation data or expectations changed.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Security Analysis and the final Phase 7 gate remain.
+
+**Next step:** Run Level A, commit/push the fallback refresh, then fill the analysis directly from the committed metrics.
+### 2026-11-26 16:59 (UTC+5) — Phase 7 Security Analysis results — Phase 7 agent
+
+**Goal of session:** Fill the course Security Analysis results with verifiable evaluation measurements.
+
+**Done:** Filled the summary, approach, experimental setup, and results §§5.1–5.9 from `evaluation/results/final/metrics.json`, reports and retained S2/S3 raw traces. The analysis covers detection per expected finding, the use-phase miss of install-only review, false alarms, incomplete handling, repeated-run consistency, network attempts versus confirmed collector delivery, recorded audit accuracy, comparison correctness and the complete timing table. Left the Phase 8 discussion sections for that phase.
+
+**Files changed:** `docs/security/SECURITY-ANALYSIS.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Commits made:** P7.7 `0151e3a`; this entry accompanies P7.8.
+
+**Tests / checks run (paste summary lines):** Evidence check: timing table byte-identical to committed summary; all ten target checks met; no broken local evidence links. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.42s`.
+
+**Decisions / spec changes:** No evaluation numbers, thresholds or ground truth were altered. The measured tool version is reported as `0.1.0.dev0`; release versioning remains a Phase 8 matter.
+
+**Open issues / risks:** Fix PR #10 awaits owner merge. Phase 8 discussion paragraphs remain intentionally unfinished; Phase 7 final gate and PR review remain.
+
+**Next step:** Run Level A, commit/push analysis, finish P7.9, run Level C and prepare PR #11 for owner review.
+### 2026-11-26 17:06 (UTC+5) — Phase 7 gate handoff — Phase 7 agent
+
+**Goal of session:** Complete the Phase 7 gate and prepare the owner review handoff.
+
+**Done:** P7.1–P7.9 are complete. The accepted five-repeat result bundle is committed under `evaluation/results/final/`, and every target check in its `metrics.json` is met. The Security Analysis results cite committed metrics and raw evidence. Independently spot-checked S2 repeat 1 against frozen ground truth: 7/7 expected findings, complete `REVIEW_REQUIRED` verdict. The full Docker suite passed. PR #11 is prepared for owner review; Phase 8 has not started.
+
+**Files changed:** `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md` (earlier task commits contain the evaluator, tests, results and analysis).
+
+**Commits made:** `2706489` P7.1, `a3723c1` P7.2, `f3d2750` P7.3, `c7a857a` P7.4, `013fbb5` P7.5/P7.6, `0151e3a` P7.7, `7bec3c2` P7.8; this documentation handoff is P7.9. The Phase 7 branch also contains the separate fix commit `ca1381d` proposed in PR #10.
+
+**Tests / checks run (paste summary lines):** Level A before P7.9: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.79s`. Level B for P7.4: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 297.40s (0:04:57)`. Level C: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest --docker -q` -> `326 passed, 1 skipped in 272.66s (0:04:32)`. Reviewer verification: `packagescope evaluate --runs 5` -> exit 0, ten targets met; S2 repeat-1 spot-check -> 7/7 frozen findings, complete `REVIEW_REQUIRED`.
+
+**Decisions / spec changes:** No spec, ground truth, threshold, policy or sandbox flag changed after evaluation. The recorded results do not generalize beyond the selected packages and exercised functions.
+
+**Open issues / risks:** [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) remains green and mergeable but unmerged pending owner authorization; merge it before PR #11 so Windows `main` stays green. Phase 7 PR #11 requires owner review and merge. M4 tag `v0.9.0` follows that merge.
+
+**Next step:** Commit/push P7.9, update PR #11 checklist and mark it ready. Stop before Phase 8 until the owner approves the merge.
+### 2026-11-26 17:30 (UTC+5) — Windows fix merge and Phase 7 reconciliation — Phase 7 agent
+
+**Goal of session:** Merge the owner-authorized Windows checkout fix and keep Phase 7's ready PR based on the updated mainline.
+
+**Done:** Re-read the Phase 7 status and workflow, reviewed PR #10's final diff and confirmed its 3.11/3.13 CI and GitGuardian checks were green. With the owner's explicit chat approval, merged [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) using a merge commit (`b976074`), switched to `main` and pulled it fast-forward. Brought updated `main` into `phase/7-evaluation` without rewriting history; the merge was conflict-free and did not change the Phase 7 code tree. PR #11 remains the ready Phase 7 review handoff.
+
+**Files changed:** `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`; the merge also records the updated `main` ancestry on `phase/7-evaluation`.
+
+**Commits made:** PR #10 merge `b976074`; this entry accompanies the Phase 7 reconciliation merge commit.
+
+**Tests / checks run (paste summary lines):** PR #10's full Docker gate before merge: `315 passed in 302.19s`; green remote CI on Python 3.11 and 3.13. Phase 7 Level A after bringing in `main`: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 22.62s`. Phase 7's prior full Docker gate remains `326 passed, 1 skipped in 272.66s`; the merge introduced no code-tree changes.
+
+**Decisions / spec changes:** The owner explicitly authorized the PR #10 merge in chat. No evaluation inputs, results, specs, policy or sandbox flags changed.
+
+**Open issues / risks:** Phase 7 PR #11 awaits owner review and merge. The M4 tag `v0.9.0` follows that merge.
+
+**Next step:** Commit/push this reconciliation, confirm PR #11 remains green and mergeable, then stop before Phase 8 until the owner approves it.
+### 2026-11-27 03:19 (UTC+5) — Phase 7 final review correction — Phase 7 agent
+
+**Goal of session:** Review the ready Phase 7 PR, merge it if clean, then start Phase 8 under the owner's explicit chat approval.
+
+**Done:** Final review found that the CLI printed target checks without the metrics table required by CLI-SPEC, and the generated scenario summary omitted the expected finding count required by EVALUATION-PLAN §6. Added the console metrics table and expected-versus-observed columns, regenerated only the presentation summary from the committed metrics, and extended the Docker smoke test. No scenario, ground truth, metric value, threshold, sandbox flag or raw result changed.
+
+**Files changed:** `src/packagescope/{cli.py,evaluation/outputs.py}`, `tests/e2e/test_evaluate_smoke.py`, `evaluation/results/final/summary.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** This review correction is pending commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 31.10s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 322.57s (0:05:22)`. Full Level C is required again before the PR merge.
+
+**Decisions / spec changes:** The implementation now follows the existing output contracts; no spec change was needed. The owner explicitly authorized merging PR #11 if the final review and tests pass.
+
+**Open issues / risks:** PR #11 must pass the fresh full Docker gate and remote CI after this correction.
+
+**Next step:** Commit/push the correction, rerun Level C, update PR #11's checklist and merge if green; then tag M4 and start Phase 8.
+### 2026-11-27 03:27 (UTC+5) — Phase 7 corrected gate — Phase 7 agent
+
+**Goal of session:** Verify the final output-spec correction before the owner-authorized PR #11 merge.
+
+**Done:** Pushed correction `959290e`; it adds the console metrics table and expected/observed finding counts without changing ground truth or measured values. The full Docker suite and all five fresh GitHub checks passed, and PR #11 remains mergeable. The accepted five-repeat result bundle and ten target checks remain unchanged.
+
+**Files changed:** `docs/plan/{STATUS,WORKLOG}.md` (the correction itself is in `959290e`).
+
+**Commits made:** `959290e` final output-spec correction; this gate record accompanies a documentation commit.
+
+**Tests / checks run (paste summary lines):** Level A before this gate-record commit: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 18.80s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 322.57s (0:05:22)`. Level C: `pytest --docker -q` -> `326 passed, 1 skipped in 317.62s (0:05:17)`. GitHub CI on Python 3.11 and 3.13 plus GitGuardian all successful.
+
+**Decisions / spec changes:** No spec change; the implementation now matches the existing CLI and evaluation output contracts. The owner explicitly authorized merging if the PR is clean and tests pass.
+
+**Open issues / risks:** None in the Phase 7 gate. M4 tag must be pushed after the merge.
+
+**Next step:** Commit/push this gate record, update PR #11's Level C line, merge with a merge commit, tag M4, and start Phase 8.

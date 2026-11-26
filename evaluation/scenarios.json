@@ -1,0 +1,99 @@
+{
+  "runs_default": 5,
+  "scenarios": [
+    {
+      "benign": true,
+      "id": "S1",
+      "package": "datefmt-demo@1.0.0",
+      "title": "Permitted activity",
+      "type": "scan"
+    },
+    {
+      "benign": false,
+      "id": "S2",
+      "package": "datefmt-demo@1.1.0",
+      "title": "Suspicious activity during installation",
+      "type": "scan"
+    },
+    {
+      "benign": false,
+      "id": "S3",
+      "package": "datefmt-demo@1.2.0",
+      "title": "Suspicious activity during use",
+      "type": "scan"
+    },
+    {
+      "benign": true,
+      "id": "S4",
+      "package": "datefmt-demo@1.3.0",
+      "title": "Incomplete run (use phase hangs)",
+      "type": "scan",
+      "use_timeout_s": 10
+    },
+    {
+      "benign": true,
+      "id": "S4b",
+      "package": "datefmt-demo@1.0.0",
+      "title": "Incomplete run (usage script crashes)",
+      "type": "scan",
+      "usage_override": "targets/usage/failure-crash.js"
+    },
+    {
+      "benign": true,
+      "id": "R1",
+      "package": "lodash@4.17.20",
+      "title": "Real package, older version",
+      "type": "scan"
+    },
+    {
+      "benign": true,
+      "id": "R2",
+      "package": "lodash@4.17.21",
+      "title": "Real package, newer version",
+      "type": "scan"
+    },
+    {
+      "benign": true,
+      "id": "R3",
+      "package": "minimist@1.2.5",
+      "title": "Real package, older version",
+      "type": "scan"
+    },
+    {
+      "benign": true,
+      "id": "R4",
+      "package": "minimist@1.2.8",
+      "title": "Real package, newer version",
+      "type": "scan"
+    },
+    {
+      "id": "C1",
+      "new": "datefmt-demo@1.1.0",
+      "old": "datefmt-demo@1.0.0",
+      "title": "Benign to install-time payload",
+      "type": "compare"
+    },
+    {
+      "id": "C2",
+      "new": "datefmt-demo@1.2.0",
+      "old": "datefmt-demo@1.0.0",
+      "title": "Benign to use-time payload",
+      "type": "compare"
+    },
+    {
+      "id": "C3",
+      "new": "datefmt-demo@1.2.0",
+      "old": "datefmt-demo@1.1.0",
+      "title": "Install-time to use-time",
+      "type": "compare"
+    },
+    {
+      "id": "C4",
+      "new": "lodash@4.17.21",
+      "old": "lodash@4.17.20",
+      "title": "Real package update",
+      "type": "compare"
+    }
+  ],
+  "schema_version": "1.0"
+}
