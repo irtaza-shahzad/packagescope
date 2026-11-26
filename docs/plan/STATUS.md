@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-27 03:19 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-27 03:27 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
-| **Phase state** | In progress (final review correction) |
+| **Phase state** | Gate review; owner authorized merge if clean |
 | **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 2 (submission Sun 29 Nov) |
-| **Next action** | Agent: finish PR #11 review correction, run Level C, and merge with a merge commit under the owner's explicit chat approval if all checks remain green. Then tag `v0.9.0` on `main` and start Phase 8. |
+| **Next action** | Agent: merge green [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) with a merge commit under the owner's explicit chat approval, tag `v0.9.0` on `main`, then start Phase 8 from updated `main`. |
 
 ## Milestones
 
@@ -39,7 +39,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | In progress | ☐ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): final output-spec correction under test |
+| 7 | Evaluation | Gate review | ☑ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): final correction passed full Docker gate and remote CI |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
@@ -55,7 +55,7 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 - [x] P7.7 Refresh demo fallback from final runs
 - [x] P7.8 Fill Security Analysis from committed metrics
 - [x] P7.9 Docs, status, worklog and changelog
-- [ ] Gate: rerun full Docker suite after the output-spec correction
+- [x] Gate: full Docker suite passed after the output-spec correction
 
 ## Blockers
 

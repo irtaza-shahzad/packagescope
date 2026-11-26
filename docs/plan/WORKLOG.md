@@ -587,3 +587,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** PR #11 must pass the fresh full Docker gate and remote CI after this correction.
 
 **Next step:** Commit/push the correction, rerun Level C, update PR #11's checklist and merge if green; then tag M4 and start Phase 8.
+### 2026-11-27 03:27 (UTC+5) — Phase 7 corrected gate — Phase 7 agent
+
+**Goal of session:** Verify the final output-spec correction before the owner-authorized PR #11 merge.
+
+**Done:** Pushed correction `959290e`; it adds the console metrics table and expected/observed finding counts without changing ground truth or measured values. The full Docker suite and all five fresh GitHub checks passed, and PR #11 remains mergeable. The accepted five-repeat result bundle and ten target checks remain unchanged.
+
+**Files changed:** `docs/plan/{STATUS,WORKLOG}.md` (the correction itself is in `959290e`).
+
+**Commits made:** `959290e` final output-spec correction; this gate record accompanies a documentation commit.
+
+**Tests / checks run (paste summary lines):** Level A before this gate-record commit: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 18.80s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 322.57s (0:05:22)`. Level C: `pytest --docker -q` -> `326 passed, 1 skipped in 317.62s (0:05:17)`. GitHub CI on Python 3.11 and 3.13 plus GitGuardian all successful.
+
+**Decisions / spec changes:** No spec change; the implementation now matches the existing CLI and evaluation output contracts. The owner explicitly authorized merging if the PR is clean and tests pass.
+
+**Open issues / risks:** None in the Phase 7 gate. M4 tag must be pushed after the merge.
+
+**Next step:** Commit/push this gate record, update PR #11's Level C line, merge with a merge commit, tag M4, and start Phase 8.
