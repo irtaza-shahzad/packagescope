@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 16:17 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-26 16:22 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
 | **Phase state** | In progress |
-| **Current branch / PR** | `phase/7-evaluation` / PR pending first task commit |
+| **Current branch / PR** | `phase/7-evaluation` / [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit frozen P7.1 scenarios and ground truth, open a draft Phase 7 PR, then build the evaluator. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) is ready for the owner's merge decision; this branch already contains the fix. Run all scans one at a time. |
+| **Next action** | Agent: commit P7.2 runner, then implement metrics and output files before the first evaluation run. [Fix PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) awaits owner merge; this branch contains its fix. Run scans one at a time. |
 
 ## Milestones
 
@@ -39,7 +39,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | In progress | ☐ | ☐ | `phase/7-evaluation` |
+| 7 | Evaluation | In progress | ☐ | ☐ | [draft PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
@@ -47,7 +47,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 
 - [x] P7.1 Freeze scenarios and ground truth before the first evaluation run
-- [ ] P7.2 Scenario runner with repeated scans and comparison reuse
+- [x] P7.2 Scenario runner with repeated scans and comparison reuse
 - [ ] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
 - [ ] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
 - [ ] P7.5 Full five-repeat evaluation and committed final results

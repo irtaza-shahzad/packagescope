@@ -11,6 +11,8 @@ All notable changes to this project are documented here. Format:
 
 ### Added
 - Frozen Phase 7 scenario matrix and finding ground truth, committed before evaluation runs.
+- Sequential evaluation scenario runner that reuses each repeat's scans for comparisons and
+  archives per-scenario JSON reports without changing frozen inputs.
 - Markdown scan reports with phase timeline, separated network attempts and deliveries,
   finding evidence, coverage, and reproducibility details.
 - Standalone HTML scan reports with escaped package text, inline styling and collapsible evidence.

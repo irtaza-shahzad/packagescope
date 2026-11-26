@@ -23,7 +23,7 @@ AGENTS.md rule 7 (integrity).
 - [x] **P7.1** `evaluation/scenarios.json` (DATA-CONTRACTS §10) and `evaluation/ground_truth.json`
   (EVALUATION-PLAN §3) committed **before** the first evaluation run; record their SHA-256 in
   WORKLOG.
-- [ ] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
+- [x] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
   `use_timeout_s` for S4), collect report paths, timing, verdicts.
 - [ ] **P7.3** `evaluation/metrics.py`: detection, false alarms, unexpected findings, incomplete
   handling, consistency, timing stats, audit accuracy, attempt-vs-delivery table (EVALUATION-PLAN §4).
