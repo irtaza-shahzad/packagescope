@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 15:49 (UTC+5) by Phase 6 agent |
+| **Last updated** | 2026-11-26 15:52 (UTC+5) by Phase 6 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 6 — reports** ([spec](phases/PHASE-6-reports.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/6-reports` / [draft PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) |
 | **Latest tag** | `v0.2.0` (M2, on `main` at `fad8c46`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit the verified P6.7 fallback bundle, finish P6.8 documentation and PR evidence, then hand S2/S4/C1 HTML to the owner for visual review. M3 tag follows owner merge. |
+| **Next action** | Owner: review [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) and open the S2, S4 and C1 fallback HTML reports. Confirm verdict, riskiest finding and evidence are found quickly, then approve/merge with a merge commit. Agent will tag M3 afterward. |
 
 ## Milestones
 
@@ -38,7 +38,7 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 3 | Rules + verdict + use phase | Done | ☑ | ☑ | [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6) merged (owner approved in chat); tag `v0.2.0` |
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
-| 6 | Reports | In progress | ☐ | ☐ | [draft PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) |
+| 6 | Reports | Gate review | ☐ | ☐ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9); tests pass, owner visual review pending |
 | 7 | Evaluation | Not started | ☐ | ☐ | |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
@@ -53,8 +53,8 @@ Phase 6 — see [`phases/PHASE-6-reports.md`](phases/PHASE-6-reports.md)
 - [x] P6.5 `packagescope report <dir>` offline re-render command
 - [x] P6.6 Console output polish and report links
 - [x] P6.7 Fallback sample outputs for S1–S4 and C1–C3
-- [ ] P6.8 Docs, status, worklog and changelog
-- [ ] Gate: full tests and owner visual review
+- [x] P6.8 Docs, status, worklog and changelog
+- [ ] Gate: full tests passed; owner visual review pending
 
 ## Blockers
 

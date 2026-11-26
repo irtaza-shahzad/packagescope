@@ -37,7 +37,7 @@ centrepiece, so they must be clear — but correctness and honesty beat styling.
 - [x] **P6.6** Console output polish (CLI-SPEC example).
 - [x] **P6.7** Generate sample outputs for S1–S4, C1–C3 and commit them to
   `docs/demo/fallback/` (initial version; refreshed in Phase 8).
-- [ ] **P6.8** Docs/STATUS/WORKLOG/CHANGELOG.
+- [x] **P6.8** Docs/STATUS/WORKLOG/CHANGELOG.
 
 ## Required tests
 

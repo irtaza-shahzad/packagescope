@@ -384,3 +384,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is still required by the Phase 6 gate; final documentation and PR checklist remain.
 
 **Next step:** Commit/push P6.7, finish P6.8, then present PR #9 and the three HTML reports for owner review.
+
+### 2026-11-26 15:52 (UTC+5) — Phase 6 gate handoff — Phase 6 agent
+
+**Goal of session:** Finish Phase 6 documentation and prepare the owner review handoff.
+
+**Done:** Pushed P6.7 `1dc0459`. Updated the root README with report formats and the offline re-render command, and indexed the generated fallback bundle. P6.1–P6.8 are complete. The technical gate passed; the owner must still open S2, S4 and C1 HTML and confirm the two-minute usability check before approving Phase 6. PR #9 is being prepared for review; Phase 7 has not started.
+
+**Files changed:** `README.md`, `docs/README.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-6-reports}.md`, `CHANGELOG.md` (earlier Phase 6 task commits contain the renderer and sample changes).
+
+**Commits made:** `4b08604` P6.1, `98b3097` P6.2, `a96aff3` P6.3, `282f0ad` P6.4, `27699ef` P6.5, `e170195` P6.6, `1dc0459` P6.7; this documentation handoff is P6.8.
+
+**Tests / checks run (paste summary lines):** Fresh Level A before P6.8: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `283 passed, 31 skipped in 18.16s`. Latest full Level C: `pytest --docker -q` -> `314 passed in 282.95s (0:04:42)`.
+
+**Decisions / spec changes:** README and documentation index now describe the implemented report command and existing fallback reports. No contract, safety flag, ground truth or threshold changed.
+
+**Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is pending. Headless Chrome failed to render a screenshot in this tool sandbox (GPU process unusable), and the desktop helper was unavailable; structural, escaping, offline re-render and full Docker tests passed. This does not replace the owner usability check.
+
+**Next step:** Commit/push P6.8, wait for PR #9 CI, mark it ready, and ask the owner to inspect the three HTML reports. After owner approval and merge, tag M3 on `main`; only then start Phase 7.
