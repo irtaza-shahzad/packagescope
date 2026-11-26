@@ -570,3 +570,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Phase 7 PR #11 awaits owner review and merge. The M4 tag `v0.9.0` follows that merge.
 
 **Next step:** Commit/push this reconciliation, confirm PR #11 remains green and mergeable, then stop before Phase 8 until the owner approves it.
+### 2026-11-27 03:19 (UTC+5) — Phase 7 final review correction — Phase 7 agent
+
+**Goal of session:** Review the ready Phase 7 PR, merge it if clean, then start Phase 8 under the owner's explicit chat approval.
+
+**Done:** Final review found that the CLI printed target checks without the metrics table required by CLI-SPEC, and the generated scenario summary omitted the expected finding count required by EVALUATION-PLAN §6. Added the console metrics table and expected-versus-observed columns, regenerated only the presentation summary from the committed metrics, and extended the Docker smoke test. No scenario, ground truth, metric value, threshold, sandbox flag or raw result changed.
+
+**Files changed:** `src/packagescope/{cli.py,evaluation/outputs.py}`, `tests/e2e/test_evaluate_smoke.py`, `evaluation/results/final/summary.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** This review correction is pending commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `171 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 31.10s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 322.57s (0:05:22)`. Full Level C is required again before the PR merge.
+
+**Decisions / spec changes:** The implementation now follows the existing output contracts; no spec change was needed. The owner explicitly authorized merging PR #11 if the final review and tests pass.
+
+**Open issues / risks:** PR #11 must pass the fresh full Docker gate and remote CI after this correction.
+
+**Next step:** Commit/push the correction, rerun Level C, update PR #11's checklist and merge if green; then tag M4 and start Phase 8.

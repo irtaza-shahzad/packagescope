@@ -430,9 +430,15 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     )
     checks = evaluation_outputs.write_outputs(out_dir, results, computed)
     print(f"evaluation {out_dir}")
+    print("metric | value")
+    print("-------|------")
+    for key, value in sorted(computed["totals"].items()):
+        print(f"{key.replace('_', ' ')} | {value}")
+    print("target | result")
+    print("-------|-------")
     for key, value in checks.items():
         state = "not evaluated" if value is None else "met" if value else "missed"
-        print(f"{key.replace('_', ' ')}: {state}")
+        print(f"{key.replace('_', ' ')} | {state}")
     return EXIT_REVIEW_REQUIRED if any(value is False for value in checks.values()) else EXIT_OK
 
 

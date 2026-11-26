@@ -14,7 +14,7 @@ from tests.support import REPO_ROOT
 pytestmark = pytest.mark.docker
 
 
-def test_evaluate_writes_reviewable_outputs(tmp_path: Path):
+def test_evaluate_writes_reviewable_outputs(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     """T-P7-06"""
     out = tmp_path / "evaluation"
     result = main(
@@ -37,6 +37,8 @@ def test_evaluate_writes_reviewable_outputs(tmp_path: Path):
     assert (out / "scenarios" / "S2" / "repeat-1" / "report.json").is_file()
     summary = (out / "summary.md").read_text(encoding="utf-8")
     assert "## Detection" in summary and "## Target checks" in summary
+    assert "Expected findings | Observed findings" in summary
+    assert "metric | value" in capsys.readouterr().out
     with (out / "runs.csv").open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     assert [row["scenario"] for row in rows] == ["S1", "S2"]

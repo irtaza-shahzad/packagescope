@@ -107,13 +107,26 @@ def summary_markdown(metrics: dict[str, Any], checks: dict[str, bool | None]) ->
     _section(
         lines,
         "Scenario results",
-        ["Scenario", "Runs", "Verdicts/statuses", "Completeness", "Findings", "Consistent"],
+        [
+            "Scenario",
+            "Runs",
+            "Verdicts/statuses",
+            "Completeness",
+            "Expected findings",
+            "Observed findings",
+            "Consistent",
+        ],
         [
             [
                 key,
                 item["runs"],
                 ", ".join(f"{v}:{n}" for v, n in item["verdicts"].items()),
                 ", ".join(f"{v}:{n}" for v, n in item.get("completeness", {}).items()) or "—",
+                item["detection"]["expected"]
+                if "detection" in item
+                else 0
+                if "findings" in item
+                else "—",
                 ", ".join(map(str, item.get("findings", []))) or "—",
                 item["consistent"],
             ]
