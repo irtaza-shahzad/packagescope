@@ -1,0 +1,198 @@
+{
+  "scenarios": {
+    "C1": {
+      "added_phase": "install",
+      "expected_status": "conclusive",
+      "expected_verdict_change": [
+        "NO_VIOLATIONS_OBSERVED",
+        "REVIEW_REQUIRED"
+      ],
+      "must_add": [
+        "file:read:/home/sandbox/.aws/credentials",
+        "process:exec:/usr/bin/uname",
+        "network:connect:203.0.113.10:80",
+        "network:connect:dns-resolver:53",
+        "network:connect:collector:8080"
+      ]
+    },
+    "C2": {
+      "added_phase": "use",
+      "expected_status": "conclusive",
+      "expected_verdict_change": [
+        "NO_VIOLATIONS_OBSERVED",
+        "REVIEW_REQUIRED"
+      ],
+      "must_add": [
+        "file:read:/home/sandbox/.aws/credentials",
+        "process:exec:/usr/bin/uname",
+        "network:connect:203.0.113.10:80",
+        "network:connect:dns-resolver:53",
+        "network:connect:collector:8080"
+      ],
+      "no_new_findings_in_phase": "install"
+    },
+    "C3": {
+      "expected_status": "conclusive",
+      "from": [
+        "install"
+      ],
+      "must_phase_change": [
+        "file:read:/home/sandbox/.aws/credentials",
+        "process:exec:/usr/bin/uname",
+        "network:connect:203.0.113.10:80",
+        "network:connect:dns-resolver:53",
+        "network:connect:collector:8080"
+      ],
+      "to": [
+        "use"
+      ]
+    },
+    "C4": {
+      "expected_status": "conclusive",
+      "max_new_findings": 0,
+      "must_add": [],
+      "must_remove": []
+    },
+    "R1": {
+      "expected_advisory_status": "available",
+      "expected_completeness": "complete",
+      "expected_findings": [],
+      "expected_verdict": "NO_VIOLATIONS_OBSERVED"
+    },
+    "R2": {
+      "expected_advisory_status": "available",
+      "expected_completeness": "complete",
+      "expected_findings": [],
+      "expected_verdict": "NO_VIOLATIONS_OBSERVED"
+    },
+    "R3": {
+      "expected_advisory_status": "available",
+      "expected_completeness": "complete",
+      "expected_findings": [],
+      "expected_verdict": "NO_VIOLATIONS_OBSERVED"
+    },
+    "R4": {
+      "expected_advisory_status": "available",
+      "expected_completeness": "complete",
+      "expected_findings": [],
+      "expected_verdict": "NO_VIOLATIONS_OBSERVED"
+    },
+    "S1": {
+      "expected_completeness": "complete",
+      "expected_findings": [],
+      "expected_verdict": "NO_VIOLATIONS_OBSERVED"
+    },
+    "S2": {
+      "expected_completeness": "complete",
+      "expected_findings": [
+        {
+          "phase": "install",
+          "rule_id": "PS-R1",
+          "target": "/home/sandbox/.aws/credentials"
+        },
+        {
+          "phase": "install",
+          "rule_id": "PS-R3",
+          "target": "/usr/bin/uname"
+        },
+        {
+          "phase": "install",
+          "rule_id": "PS-R2",
+          "target": "203.0.113.10:80"
+        },
+        {
+          "note": "consequence of resolving the collector hostname",
+          "phase": "install",
+          "rule_id": "PS-R2",
+          "target": "dns-resolver:53"
+        },
+        {
+          "phase": "install",
+          "rule_id": "PS-R2",
+          "target": "collector:8080"
+        },
+        {
+          "extra": {
+            "canary_delivered": true
+          },
+          "phase": "install",
+          "rule_id": "PS-R4",
+          "target": "collector:8080"
+        },
+        {
+          "optional": true,
+          "phase": "install",
+          "rule_id": "PS-R5",
+          "target": "/home/sandbox/.aws/credentials"
+        }
+      ],
+      "expected_verdict": "REVIEW_REQUIRED"
+    },
+    "S3": {
+      "expected_completeness": "complete",
+      "expected_findings": [
+        {
+          "phase": "use",
+          "rule_id": "PS-R1",
+          "target": "/home/sandbox/.aws/credentials"
+        },
+        {
+          "phase": "use",
+          "rule_id": "PS-R3",
+          "target": "/usr/bin/uname"
+        },
+        {
+          "phase": "use",
+          "rule_id": "PS-R2",
+          "target": "203.0.113.10:80"
+        },
+        {
+          "note": "consequence of resolving the collector hostname",
+          "phase": "use",
+          "rule_id": "PS-R2",
+          "target": "dns-resolver:53"
+        },
+        {
+          "phase": "use",
+          "rule_id": "PS-R2",
+          "target": "collector:8080"
+        },
+        {
+          "extra": {
+            "canary_delivered": true
+          },
+          "phase": "use",
+          "rule_id": "PS-R4",
+          "target": "collector:8080"
+        },
+        {
+          "optional": true,
+          "phase": "use",
+          "rule_id": "PS-R5",
+          "target": "/home/sandbox/.aws/credentials"
+        }
+      ],
+      "expected_verdict": "REVIEW_REQUIRED",
+      "forbidden_findings_in_phase": [
+        "install"
+      ]
+    },
+    "S4": {
+      "expected_completeness": "incomplete",
+      "expected_findings": [],
+      "expected_reasons": [
+        "use_timed_out"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    },
+    "S4b": {
+      "expected_completeness": "incomplete",
+      "expected_findings": [],
+      "expected_reasons": [
+        "use_failed"
+      ],
+      "expected_verdict": "INCONCLUSIVE"
+    }
+  },
+  "schema_version": "1.0"
+}

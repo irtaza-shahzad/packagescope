@@ -10,6 +10,7 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte.
 
 ### Added
+- Frozen Phase 7 scenario matrix and finding ground truth, committed before evaluation runs.
 - Markdown scan reports with phase timeline, separated network attempts and deliveries,
   finding evidence, coverage, and reproducibility details.
 - Standalone HTML scan reports with escaped package text, inline styling and collapsible evidence.

@@ -418,3 +418,20 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** The fix PR must land on `main` before Phase 7 evaluation. Phase 7 input files remain stashed and uncommitted; no run has used them.
 
 **Next step:** Run Level A, commit/push the fix, open its PR, then resume Phase 7 from the corrected mainline.
+### 2026-11-26 16:17 (UTC+5) — Phase 7 ground-truth freeze — Phase 7 agent
+
+**Goal of session:** Review and merge Phase 6 on the owner's instruction, then begin evaluation from a frozen scenario matrix and ground truth.
+
+**Done:** Rechecked PR #9: mergeable, all five remote checks green, report HTML contains S2 evidence and an explicit S4 inconclusive banner. A fresh single full Docker session passed. Merged PR #9 with merge commit `085d732`, fast-forwarded `main`, and pushed annotated M3 tag `v0.3.0` at that commit. Branched and pushed `phase/7-evaluation` from updated `main`. Created `evaluation/scenarios.json` and `evaluation/ground_truth.json` from the pre-existing EVALUATION-PLAN and controlled package source, with C2/C3 signature placeholders expanded. These files precede the first Phase 7 evaluation run.
+
+**Files changed:** `evaluation/{scenarios,ground_truth}.json`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-7-evaluation}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** Before PR #9 merge: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest --docker -q` -> `314 passed in 270.29s (0:04:30)` (one Docker session). PR #10 fix: full Docker suite `315 passed in 302.19s (0:05:02)`. P7.1 Level A after carrying that fix into the phase branch: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `284 passed, 31 skipped in 27.83s`.
+
+**Frozen input SHA-256:** `evaluation/scenarios.json` = `701fe2355547e25514b061a8b1aeb37fd0bc3787442ac05d9094497eddc5bda1`; `evaluation/ground_truth.json` = `0588a090f13b88d1e6361bede2fcb67e59b6ee19968ab9ce6e0d67f511b14a77`.
+
+**Decisions / spec changes:** Owner delegated PR review and authorized the merge in chat. Browser screenshot helpers were unavailable; the static HTML, report structure, escaped evidence, tests and CI were reviewed. Ground-truth expectations were copied from the evaluation plan and controlled source before evaluation. No thresholds or expected values changed in response to test output.
+
+**Open issues / risks:** Phase 7 runner and metrics remain. Keep Docker scans and test sessions sequential.
+
+**Next step:** Commit/push P7.1, open the draft Phase 7 PR, then implement P7.2–P7.4 before any full evaluation run.

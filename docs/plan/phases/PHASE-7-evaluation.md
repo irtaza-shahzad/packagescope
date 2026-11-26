@@ -20,7 +20,7 @@ AGENTS.md rule 7 (integrity).
 
 ## Tasks
 
-- [ ] **P7.1** `evaluation/scenarios.json` (DATA-CONTRACTS §10) and `evaluation/ground_truth.json`
+- [x] **P7.1** `evaluation/scenarios.json` (DATA-CONTRACTS §10) and `evaluation/ground_truth.json`
   (EVALUATION-PLAN §3) committed **before** the first evaluation run; record their SHA-256 in
   WORKLOG.
 - [ ] **P7.2** `evaluation/runner.py`: run each scenario N times (scenario-level overrides such as
