@@ -5,6 +5,10 @@ All notable changes to this project are documented here. Format:
 
 ## [Unreleased]
 
+### Fixed
+- Check out generated fallback HTML with LF line endings on Windows so offline re-rendering
+  reproduces the committed files byte for byte.
+
 ### Added
 - Markdown scan reports with phase timeline, separated network attempts and deliveries,
   finding evidence, coverage, and reproducibility details.

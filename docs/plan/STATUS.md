@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-26 15:52 (UTC+5) by Phase 6 agent |
+| **Last updated** | 2026-11-26 16:07 (UTC+5) by Phase 7 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 6 — reports** ([spec](phases/PHASE-6-reports.md)) |
+| **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
 | **Phase state** | In progress |
-| **Current branch / PR** | `phase/6-reports` / [draft PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) |
-| **Latest tag** | `v0.2.0` (M2, on `main` at `fad8c46`) |
+| **Current branch / PR** | `phase/7-evaluation` (created; P7.1 work pending) |
+| **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
 | **Days left to submission** | 3 (submission Sun 29 Nov) |
-| **Next action** | Owner: review [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) and open the S2, S4 and C1 fallback HTML reports. Confirm verdict, riskiest finding and evidence are found quickly, then approve/merge with a merge commit. Agent will tag M3 afterward. |
+| **Next action** | Agent: finish the Windows fallback HTML line-ending fix PR, then resume P7.1 scenarios and ground truth on `phase/7-evaluation`. |
 
 ## Milestones
 
@@ -21,7 +21,7 @@
 | M0 | Skeleton | D1 ~11:00 | Done (PR #3 merged 25 Nov 10:06) | — |
 | M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
-| M3 | Feature complete | D3 night | In progress | v0.3.0 |
+| M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
 | M4 | Evaluated | D4 ~13:00 | Not started | v0.9.0 |
 | M5 | Release | D4 night | Not started | v1.0.0 |
 
@@ -38,23 +38,24 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 3 | Rules + verdict + use phase | Done | ☑ | ☑ | [PR #6](https://github.com/irtaza-shahzad/packagescope/pull/6) merged (owner approved in chat); tag `v0.2.0` |
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
-| 6 | Reports | Gate review | ☐ | ☐ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9); tests pass, owner visual review pending |
-| 7 | Evaluation | Not started | ☐ | ☐ | |
+| 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
+| 7 | Evaluation | In progress | ☐ | ☐ | `phase/7-evaluation` |
 | 8 | Docs, demo, release | Not started | ☐ | ☐ | |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 6 — see [`phases/PHASE-6-reports.md`](phases/PHASE-6-reports.md)
+Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 
-- [x] P6.1 Finalize JSON builders, deterministic ordering, schemas and tests
-- [x] P6.2 Markdown scan rendering and escaping
-- [x] P6.3 Standalone HTML scan rendering and escaping
-- [x] P6.4 Comparison rendering in Markdown and HTML
-- [x] P6.5 `packagescope report <dir>` offline re-render command
-- [x] P6.6 Console output polish and report links
-- [x] P6.7 Fallback sample outputs for S1–S4 and C1–C3
-- [x] P6.8 Docs, status, worklog and changelog
-- [ ] Gate: full tests passed; owner visual review pending
+- [ ] P7.1 Freeze scenarios and ground truth before the first evaluation run
+- [ ] P7.2 Scenario runner with repeated scans and comparison reuse
+- [ ] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
+- [ ] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
+- [ ] P7.5 Full five-repeat evaluation and committed final results
+- [ ] P7.6 Investigate misses without changing ground truth
+- [ ] P7.7 Refresh demo fallback from final runs
+- [ ] P7.8 Fill Security Analysis from committed metrics
+- [ ] P7.9 Docs, status, worklog and changelog
+- [ ] Gate: tests, targets or honest misses, final results and analysis
 
 ## Blockers
 

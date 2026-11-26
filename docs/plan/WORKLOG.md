@@ -402,3 +402,19 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Owner visual review of S2, S4 and C1 HTML is pending. Headless Chrome failed to render a screenshot in this tool sandbox (GPU process unusable), and the desktop helper was unavailable; structural, escaping, offline re-render and full Docker tests passed. This does not replace the owner usability check.
 
 **Next step:** Commit/push P6.8, wait for PR #9 CI, mark it ready, and ask the owner to inspect the three HTML reports. After owner approval and merge, tag M3 on `main`; only then start Phase 7.
+
+### 2026-11-26 16:07 (UTC+5) — Windows fallback HTML checkout correction — Phase 7 agent
+
+**Goal of session:** Keep merged Phase 6 passing on the Windows checkout before Phase 7 evaluation.
+
+**Done:** Merged [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) at `085d732` after a fresh full Docker run and green CI; pushed M3 tag `v0.3.0`. Created `phase/7-evaluation`, then the first Level A run exposed a Windows line-ending mismatch in committed fallback HTML. The index had LF, but `* text=auto` checked `.html` out as CRLF; the renderer writes LF, so byte-identical re-rendering failed. Added `*.html text eol=lf` and a checkout regression test on a separate fix branch. The staged Phase 7 scenario and ground-truth files were stashed before this correction; no evaluation run has begun.
+
+**Files changed:** `.gitattributes`, `tests/unit/test_repo_hygiene.py`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Tests / checks run (paste summary lines):** Before merge: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest --docker -q` -> `314 passed in 270.29s (0:04:30)`. Initial Phase 7 Level A: `282 passed, 1 failed, 31 skipped`; failure was `test_fallback_reports_rerender_byte_identically_and_links_resolve` due to CRLF vs LF. Focused tests after correction: `5 passed`. Full Level A after correction: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `164 files already formatted`; `pytest -q` -> `284 passed, 31 skipped in 16.38s`.
+
+**Decisions / spec changes:** Preserve the byte-identical fallback requirement by fixing checkout normalization, not by weakening the test. No sandbox or evaluation expectation changed.
+
+**Open issues / risks:** The fix PR must land on `main` before Phase 7 evaluation. Phase 7 input files remain stashed and uncommitted; no run has used them.
+
+**Next step:** Run Level A, commit/push the fix, open its PR, then resume Phase 7 from the corrected mainline.
