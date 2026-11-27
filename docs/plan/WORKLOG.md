@@ -639,3 +639,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** P8.2 still needs an annotated report screenshot. The previous browser capture attempt stopped because Computer Use could not verify the current browser URL on Windows.
 
 **Next step:** Run Level A, commit/push P8.3, then complete the Security Analysis discussion.
+
+### 2026-11-27 10:28 (UTC+5) — Phase 8 Security Analysis discussion — Phase 8 agent
+
+**Goal of session:** Complete the course security-analysis deliverable without changing frozen measurements.
+
+**Done:** Filled the problem/goals, PackageScope's own security, limitations, lessons and future-work sections. The discussion distinguishes a network attempt from confirmed delivery, explains trace tampering and sandbox-detection residual risks, and limits the evaluation conclusions to exercised functions and the selected host. Verified every local evidence link resolves and no `_TBD` placeholder remains. No evaluation number, ground truth, policy, target or sandbox flag changed.
+
+**Files changed:** `docs/security/SECURITY-ANALYSIS.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.3 `af1959f`; this entry accompanies P8.4.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 20.16s`. Documentation link check: `Security Analysis local links resolve; no unfinished placeholders`.
+
+**Decisions / spec changes:** No new claims of measured performance were added; measurements remain those in `evaluation/results/final/`. Residual risks follow the existing threat model.
+
+**Open issues / risks:** The usage guide still lacks the annotated screenshot; other release tasks are independent of browser capture.
+
+**Next step:** Run Level A, commit/push P8.4, then continue Phase 8 demo and usage work.

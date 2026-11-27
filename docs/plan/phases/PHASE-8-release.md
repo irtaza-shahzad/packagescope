@@ -30,7 +30,7 @@ reliably on the owner's laptop, online or offline, with a fallback.
   to the catalog (steps + safety checks), policy customization.
 - [x] **P8.3 `ARCHITECTURE.md` as-built** — update diagrams, module table and any deviations;
   link ADRs; mark the header "as built (v1.0.0)".
-- [ ] **P8.4 `SECURITY-ANALYSIS.md` complete** — all sections, numbers from
+- [x] **P8.4 `SECURITY-ANALYSIS.md` complete** — all sections, numbers from
   `evaluation/results/final/`, limitations, evasion discussion, lessons learned, future work.
 - [ ] **P8.5 `scripts/demo.ps1`** — runs the demo sequence from DEMO-SCRIPT with
   `Read-Host "Press Enter"` pauses, opens HTML reports with `Start-Process`, has `-Fallback` switch
