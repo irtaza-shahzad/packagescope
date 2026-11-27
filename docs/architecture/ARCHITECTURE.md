@@ -1,8 +1,7 @@
 # Architecture — PackageScope
 
-> Status: **design baseline (v1.0, 25 Nov 2026)**. Agents keep this document in sync with the code.
-> In Phase 8 it is revised to "as built" and becomes the course deliverable "documentation about
-> the project architecture".
+> Status: **as built (v1.0.0)**. This describes the implementation on the Phase 8 release
+> branch; the linked specifications give the detailed contracts.
 
 Detailed contracts: [`SANDBOX-SPEC.md`](SANDBOX-SPEC.md), [`DETECTION-RULES.md`](DETECTION-RULES.md),
 [`DATA-CONTRACTS.md`](DATA-CONTRACTS.md), [`CLI-SPEC.md`](CLI-SPEC.md),
@@ -22,6 +21,8 @@ flowchart TB
   NET --- SBX[Sandbox container<br/>per run]
   NET --- COL[Collector container<br/>per run]
   PS -->|writes| OUT[(runs/ reports<br/>JSON, MD, HTML)]
+  PS -->|reads frozen scenarios| EVAL[(evaluation/ scenarios<br/>ground truth and results)]
+  PS -->|reads offline| AUD[(targets/advisories/<br/>recorded npm audit JSON)]
   Reviewer -->|reads| OUT
 ```
 
@@ -36,7 +37,7 @@ There are two kinds of activity with a hard separation:
 
 | Component | Module | Responsibility |
 |---|---|---|
-| CLI | `packagescope.cli` | Argument parsing, command dispatch, console summary, exit codes |
+| CLI | `packagescope.cli`, `packagescope.report.console` | Argument parsing, command dispatch, ASCII console summaries, exit codes |
 | Config & paths | `packagescope.config` | Repository root discovery, default paths, timeouts, image/network names |
 | Catalog | `packagescope.catalog` | Load `targets/catalog.json` (+ `catalog.lock.json`), validate package specs, resolve tarball/usage/advisory paths, verify SHA-256 |
 | Test-package builder | `packagescope.prep.build_targets` | Deterministic `.tgz` builds of controlled packages |
@@ -48,17 +49,19 @@ There are two kinds of activity with a hard separation:
 | Event builder & normalizer | `packagescope.trace.events`, `packagescope.trace.normalize` | Classify syscalls into file/process/network events; normalize targets; build signatures; evidence |
 | Policy | `packagescope.analysis.policy` | Load and hash TOML policy (sensitive patterns, allowlists, noise prefixes, endpoint labels) |
 | Rules engine | `packagescope.analysis.rules` | Evaluate PS-R1..R5 into deduplicated findings |
+| Assessment | `packagescope.analysis.assess`, `packagescope.analysis.observed` | Combine events, delivery, rules and observed actions before reporting |
 | Completeness & verdict | `packagescope.analysis.verdict` | Phase statuses → completeness → verdict → exit code |
 | Collector analysis | `packagescope.analysis.delivery` | Parse collector JSONL; detect canary in bodies |
 | Comparison | `packagescope.analysis.compare` | Diff two scan results |
 | Advisory summarizer | `packagescope.advisory.summary` | Summarize recorded `npm audit` JSON or explain unavailability |
-| Report builders | `packagescope.report.{json_report,markdown,html}` | Build `report.json`/`comparison.json`; render MD and HTML (Jinja2, autoescape) |
-| Evaluation | `packagescope.evaluation.{runner,metrics}` | Run scenarios N times; compute metrics against ground truth |
+| Report builders | `packagescope.report.{builder,files,markdown,html}` | Build `report.json`/`comparison.json`; render MD and HTML (Jinja2, autoescape) |
+| Evaluation | `packagescope.evaluation.{runner,metrics,outputs}` | Run scenarios sequentially N times; compute frozen-ground-truth metrics; write JSON, Markdown and CSV outputs |
 | Sandbox image | `sandbox/image/` | Dockerfile, `harness.sh` (runs phases under strace), `collector.js` |
 
-Dependency direction (no cycles): `cli → {prep, sandbox, analysis, advisory, report, evaluation}`;
-`analysis → trace`; `report → analysis models`; `trace` and `advisory` depend only on the standard
-library and `models`. Shared dataclasses live in `packagescope.models`.
+The CLI composes preparation, sandbox, analysis, advisory, reporting and evaluation. The scan
+runner calls the trace/event and assessment layers, then writes a report. The evaluator reuses
+the same scan runner and compares saved scan evidence; it never runs two scans concurrently.
+Shared dataclasses live in `packagescope.models`.
 
 ## 3. Scan data flow
 
@@ -81,6 +84,7 @@ flowchart LR
   L --> N
   M --> N
   N --> O[report.md / report.html]
+  N --> P[Comparison or evaluation<br/>can reuse saved report evidence]
 ```
 
 ## 4. Scan sequence
@@ -96,7 +100,7 @@ sequenceDiagram
   CLI->>CLI: validate spec, verify tarball hash, create runs/<id>/
   CLI->>D: docker run -d collector (alias "collector", /out = raw/collector)
   D->>C: start, print READY
-  CLI->>D: docker run --rm sandbox (limits, internal net, mounts input:ro, raw)
+  CLI->>D: docker run --rm sandbox (limits, internal net, input:ro, raw:rw)
   D->>S: harness.sh
   S->>S: read canary from stdin, plant canaries
   S->>S: install phase: strace npm install --offline /input/package.tgz
@@ -111,9 +115,13 @@ sequenceDiagram
 
 ## 5. Compare flow
 
-`compare A B` = `scan A` + `scan B` (or reuse `--old-run/--new-run`) → `analysis.compare` diffs
-observed-action signatures with phase sets and findings → `comparison.json/md/html` in
-`runs/compare-<timestamp>-<name>-<old>-to-<new>/`. See DATA-CONTRACTS §8.
+`compare A B` = `scan A` followed by `scan B` (or reuse `--old-run/--new-run`) →
+`analysis.compare` diffs observed-action signatures with phase sets and findings →
+`comparison.json/md/html` in `runs/compare-<timestamp>-<name>-<old>-to-<new>/`.
+`evaluate` runs frozen scan scenarios sequentially, reuses each repeat's reports for comparison
+scenarios, and writes `metrics.json`, `summary.md`, `runs.csv` and archived reports under the
+selected output directory. See DATA-CONTRACTS §8 and the
+[evaluation plan](../testing/EVALUATION-PLAN.md).
 
 ## 6. Run directory (one per scan)
 
@@ -173,11 +181,26 @@ data**: parsers must be robust to garbage, and renderers must escape it (FR-RPT-
 | Trace missing / empty / unparsed ratio ≥ 1% | Phase status `error` | Incomplete |
 | Collector log missing | Incompleteness reason `collector_log_missing` | Incomplete |
 | Host watchdog fires | `docker kill`, status `timed_out` for running phase | Incomplete |
-| Unexpected exception in analysis | Report not produced; raw files kept; traceback logged to `runs/<id>/error.log` | Exit 4 |
+| Unexpected exception in analysis | Report not produced; raw files kept for investigation | Exit 4 |
 
 Containers are always cleaned in a `finally` block (FR-SBX-11).
 
-## 9. Key design decisions (summary)
+## 9. Design-to-implementation notes
+
+- The default sandbox hardening worked with `strace` on Docker Desktop, so the ADR-0001
+  `SYS_PTRACE` and `seccomp=unconfined` fallbacks were not used. The actual flags are in
+  `sandbox.runner.hardening_args()`.
+- The host writes only tarball and usage-script copies into the per-run input directory. The
+  container receives that directory read-only and a separate per-run output mount. The package
+  can still tamper with its own output files because it shares their container user; see
+  [Threat Model T5](../security/THREAT-MODEL.md).
+- Preparation records npm advisory snapshots. Scans read those files offline and display an
+  explicit unavailable state for packages without a recorded snapshot.
+- The final five-repeat evaluation and representative raw traces are retained under
+  [`evaluation/results/final/`](../../evaluation/results/final/), while ordinary `runs/` are
+  ignored by Git.
+
+## 10. Key design decisions (summary)
 
 | ADR | Decision |
 |---|---|

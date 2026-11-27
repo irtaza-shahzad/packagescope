@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- As-built architecture documentation, including the final module map, evaluation flow and
+  implementation notes linked to security decisions.
 - Windows setup guide covering preparation, offline operation and troubleshooting.
 - Evaluation console metrics table and expected-versus-observed finding counts in the scenario summary.
 - Phase 7 evaluation gate results: five repeats of every scenario, ten measured targets met, and

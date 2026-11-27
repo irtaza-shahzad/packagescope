@@ -621,3 +621,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Phase 8 remaining tasks include usage and architecture docs, demo script, rehearsals, release hygiene and submission package. The setup guide has not yet been verified in a fresh clone; that is P8.7.
 
 **Next step:** Commit/push P8.1, open the draft Phase 8 PR, then implement P8.2 usage guide.
+
+### 2026-11-27 10:25 (UTC+5) — Phase 8 as-built architecture — Phase 8 agent
+
+**Goal of session:** Continue Phase 8 work that does not require the usage-guide screenshot.
+
+**Done:** Confirmed P8.1 was pushed as `c4f6d14` and draft PR #12 exists. Revised the architecture from design baseline to as-built: corrected module names, described the sequential evaluation flow, updated the diagrams, and recorded the actual strace hardening and output-mount limitation. Linked the established ADRs and threat model. No code, sandbox flag, evaluation input or measured result changed.
+
+**Files changed:** `docs/architecture/ARCHITECTURE.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.1 `c4f6d14`; this entry accompanies P8.3.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 33.08s`.
+
+**Decisions / spec changes:** P8.2's screenshot is deferred while browser capture is unavailable; the rest of the Phase 8 documentation can proceed.
+
+**Open issues / risks:** P8.2 still needs an annotated report screenshot. The previous browser capture attempt stopped because Computer Use could not verify the current browser URL on Windows.
+
+**Next step:** Run Level A, commit/push P8.3, then complete the Security Analysis discussion.

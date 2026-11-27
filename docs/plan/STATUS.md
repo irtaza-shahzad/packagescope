@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-27 03:32 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-27 10:25 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | In progress |
-| **Current branch / PR** | `phase/8-release` / draft PR pending first task commit |
+| **Current branch / PR** | `phase/8-release` / [draft PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) |
 | **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
 | **Days left to submission** | 2 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit P8.1 setup guide, open a draft Phase 8 PR, then write P8.2 usage guide and continue the release checklist. |
+| **Next action** | Agent: finish P8.3 as-built architecture, complete P8.4 Security Analysis, then continue the usage guide and demo work. Defer P8.2's annotated screenshot until browser capture is available. |
 
 ## Milestones
 
@@ -48,7 +48,7 @@ Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
 - [x] P8.1 Setup guide
 - [ ] P8.2 Usage guide
-- [ ] P8.3 As-built architecture
+- [x] P8.3 As-built architecture
 - [ ] P8.4 Security Analysis discussion
 - [ ] P8.5 PowerShell demo helper
 - [ ] P8.6 Fallback refresh
