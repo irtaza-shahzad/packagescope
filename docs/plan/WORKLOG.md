@@ -657,3 +657,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** The usage guide still lacks the annotated screenshot; other release tasks are independent of browser capture.
 
 **Next step:** Run Level A, commit/push P8.4, then continue Phase 8 demo and usage work.
+
+### 2026-11-27 10:32 (UTC+5) — Phase 8 fallback completion — Phase 8 agent
+
+**Goal of session:** Complete the offline demo evidence set from the accepted evaluation.
+
+**Done:** Copied R1's repeat-1 `report.json` and `manifest.json` byte-identically from `evaluation/results/final/`, rendered its Markdown and HTML without executing the target package, and copied the accepted evaluation summary. Existing S1–S4 and C1–C3 readable reports were already refreshed in Phase 7. Checked that all eight fallback scenarios have JSON, Markdown and HTML and that the copied evidence hashes match the final bundle.
+
+**Files changed:** `docs/demo/fallback/`, `tests/unit/test_fallback_reports.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.4 `d9b12aa`; this entry accompanies P8.6.
+
+**Tests / checks run (paste summary lines):** The first Level A run found the old fallback test's four-scan count (`1 failed, 293 passed, 33 skipped`); updated it for the new R1 requirement and added byte-identity assertions. Focused test: `1 passed in 0.81s`. Final Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 15.17s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 296.08s (0:04:56)`. Evidence check: `8 fallback scenarios have JSON/MD/HTML; R1 evidence and summary match final results`.
+
+**Decisions / spec changes:** No frozen result was edited. The added readable files were rendered from the copied JSON by `packagescope report`.
+
+**Open issues / risks:** P8.2's annotated screenshot remains deferred; the saved reports are available for the demo helper.
+
+**Next step:** Run Level A, commit/push P8.6, then implement `scripts/demo.ps1`.

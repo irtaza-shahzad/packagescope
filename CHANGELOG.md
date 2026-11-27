@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- Offline demo fallback for the recorded lodash advisory example and a copy of the accepted
+  evaluation summary, completing the saved demo set.
 - Completed Security Analysis discussion of residual risk, coverage limits, lessons and future
   work, tied to the threat model and frozen evaluation evidence.
 - As-built architecture documentation, including the final module map, evaluation flow and

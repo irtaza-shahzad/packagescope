@@ -36,7 +36,7 @@ reliably on the owner's laptop, online or offline, with a fallback.
   `Read-Host "Press Enter"` pauses, opens HTML reports with `Start-Process`, has `-Fallback` switch
   that opens pre-generated reports from `docs/demo/fallback/` instead of running Docker, and a
   `-Preflight` switch that runs `doctor` and warms up the image (one throwaway scan).
-- [ ] **P8.6 Fallback** — refresh `docs/demo/fallback/` (HTML + MD + JSON for S1–S4, C1–C3, R1,
+- [x] **P8.6 Fallback** — refresh `docs/demo/fallback/` (HTML + MD + JSON for S1–S4, C1–C3, R1,
   plus `summary.md` of the evaluation). Optional: screen recording of a full demo (owner).
 - [ ] **P8.7 Rehearsals** — (a) fresh clone into a **different path with spaces**, follow
   SETUP.md literally, run demo; (b) repeat with Wi-Fi **off** after prep. Record times and any
