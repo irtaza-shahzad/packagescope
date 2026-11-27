@@ -18,6 +18,15 @@ def test_env_up_creates_internal_network_and_is_idempotent() -> None:
     assert network["Internal"] is True
 
 
+def test_env_up_recreates_network_after_down() -> None:
+    """T-P8-06"""
+    assert main(["env", "down"]) == EXIT_OK
+    assert main(["env", "up"]) == EXIT_OK
+    network = DockerClient().network_inspect(config.SANDBOX_NETWORK)
+    assert network is not None
+    assert network["Internal"] is True
+
+
 def test_env_status_and_doctor_pass(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["env", "up"]) == EXIT_OK
     assert main(["env", "status"]) == EXIT_OK

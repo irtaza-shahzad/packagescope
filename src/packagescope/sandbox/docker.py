@@ -52,7 +52,9 @@ def _is_unavailable(stderr: str) -> bool:
 
 def _is_missing(stderr: str) -> bool:
     lowered = stderr.lower()
-    return any(marker in lowered for marker in _MISSING_MARKERS)
+    return any(marker in lowered for marker in _MISSING_MARKERS) or bool(
+        re.search(r"\bnetwork\s+\S+\s+not found\b", lowered)
+    )
 
 
 def _last_line(text: str) -> str:

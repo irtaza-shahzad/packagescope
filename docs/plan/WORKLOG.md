@@ -693,3 +693,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Actual GUI `Start-Process` opening with Docker stopped is still an exit-gate rehearsal; browser capture is currently unavailable for P8.2. The live C1 run listed six added actions, including the postinstall shell, while the frozen evaluation asserts the five required malicious action signatures; no ground truth or metric was changed.
 
 **Next step:** Run Level A, commit/push P8.5, then finish the usage guide text and release hygiene.
+
+### 2026-11-27 11:08 (UTC+5) — Phase 8 environment command regression — Phase 8 agent
+
+**Goal of session:** Verify every command before documenting it in the usage guide.
+
+**Done:** Re-ran `packagescope prep` successfully with script-disabled host operations; the first sandboxed attempt failed with an `EPERM` accessing Node's installation path, so it was repeated with permitted terminal access. A cached `env build` succeeded, then `env down` removed the PackageScope network. `env up` exposed a bug: Docker 29 returns `network packagescope-net not found`, which the wrapper did not recognize as an absent network. Added the exact missing-network pattern, unit tests for this wording and unrelated errors, and a Docker regression for `env down` followed by `env up`. The real command then created the internal network and `doctor` passed all ten checks. No sandbox flag or network isolation changed.
+
+**Files changed:** `src/packagescope/sandbox/docker.py`, `tests/{unit/test_docker_wrapper.py,integration/test_network.py}`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.5 `93ca383`; this entry accompanies the P8.7 rehearsal fix.
+
+**Tests / checks run (paste summary lines):** Focused unit: `14 passed in 1.92s`; focused Docker network integration: `3 passed in 5.77s`; real `packagescope env up` -> `network packagescope-net (internal) created`; `packagescope doctor` -> ten `[PASS]` checks. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `296 passed, 34 skipped in 16.95s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `33 passed in 278.14s (0:04:38)`.
+
+**Decisions / spec changes:** Existing CLI-SPEC requires `env up` to create an absent internal network; the fix restores that behavior. No spec change or ADR needed.
+
+**Open issues / risks:** Fresh-clone and Wi-Fi-off rehearsals are still pending. The usage guide screenshot remains deferred.
+
+**Next step:** Run Level A and Level B sequentially, commit/push the fix, then continue usage documentation.

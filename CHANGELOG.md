@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format:
 ## [Unreleased]
 
 ### Fixed
+- `env up` now recognizes Docker's "network <name> not found" response and recreates the
+  internal network after `env down`, while retaining errors for other inspect failures.
 - Check out generated fallback HTML with LF line endings on Windows so offline re-rendering
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 

@@ -99,6 +99,19 @@ def test_network_inspect_parses_json(fake: FakeRun) -> None:
     }
 
 
+def test_network_inspect_accepts_docker_missing_network_wording(fake: FakeRun) -> None:
+    fake.returncode = 1
+    fake.stderr = "Error response from daemon: network packagescope-net not found"
+    assert DockerClient().network_inspect("packagescope-net") is None
+
+
+def test_network_inspect_keeps_other_errors_visible(fake: FakeRun) -> None:
+    fake.returncode = 1
+    fake.stderr = "Error response from daemon: permission denied"
+    with pytest.raises(DockerError, match="permission denied"):
+        DockerClient().network_inspect("packagescope-net")
+
+
 def test_network_create_is_internal(fake: FakeRun) -> None:
     DockerClient().network_create_internal("packagescope-net")
     assert fake.calls[0]["cmd"] == [
