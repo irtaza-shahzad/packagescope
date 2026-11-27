@@ -675,3 +675,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** P8.2's annotated screenshot remains deferred; the saved reports are available for the demo helper.
 
 **Next step:** Run Level A, commit/push P8.6, then implement `scripts/demo.ps1`.
+
+### 2026-11-27 10:49 (UTC+5) — Phase 8 demo helper — Phase 8 agent
+
+**Goal of session:** Make the in-class sequence executable and provide a Docker-free fallback.
+
+**Done:** Added `scripts/demo.ps1` with presenter pauses, live C1/C2/S4/R1/advisory/evaluation sequence, HTML report opening, `-Preflight` doctor plus benign warm-up scan, and `-Fallback` opening the committed S1–S4, C1–C3, R1 and summary files. The script checks expected exit codes and reported paths. PowerShell parsing passed. Mocked report opening and prompts proved the fallback visits nine existing files without invoking CLI or Docker. Actual preflight passed all ten doctor checks and a benign scan in 13.59 s. A live rehearsal with only browser opening and prompts mocked completed in 86.08 s, produced the expected verdicts, and resolved all five live report paths. Scans ran sequentially.
+
+**Files changed:** `scripts/demo.ps1`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.6 `38b5ba2`; this entry accompanies P8.5.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.82s`. PowerShell parser: `PowerShell syntax valid`. Fallback dry run: nine existing files opened through a stub. Preflight: ten `[PASS]` checks and one completed benign scan. Live rehearsal: `LIVE_DEMO_SECONDS=86.08; REPORTS=5` with expected C1/C2 review, S4 inconclusive, R1 no behavioural findings and recorded advisory.
+
+**Decisions / spec changes:** Expected CLI exit 1 for finding-bearing comparisons and exit 3 for the timeout are treated as successful demo outcomes, not errors. The fallback does not require a virtual environment.
+
+**Open issues / risks:** Actual GUI `Start-Process` opening with Docker stopped is still an exit-gate rehearsal; browser capture is currently unavailable for P8.2. The live C1 run listed six added actions, including the postinstall shell, while the frozen evaluation asserts the five required malicious action signatures; no ground truth or metric was changed.
+
+**Next step:** Run Level A, commit/push P8.5, then finish the usage guide text and release hygiene.

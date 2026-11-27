@@ -32,7 +32,7 @@ reliably on the owner's laptop, online or offline, with a fallback.
   link ADRs; mark the header "as built (v1.0.0)".
 - [x] **P8.4 `SECURITY-ANALYSIS.md` complete** — all sections, numbers from
   `evaluation/results/final/`, limitations, evasion discussion, lessons learned, future work.
-- [ ] **P8.5 `scripts/demo.ps1`** — runs the demo sequence from DEMO-SCRIPT with
+- [x] **P8.5 `scripts/demo.ps1`** — runs the demo sequence from DEMO-SCRIPT with
   `Read-Host "Press Enter"` pauses, opens HTML reports with `Start-Process`, has `-Fallback` switch
   that opens pre-generated reports from `docs/demo/fallback/` instead of running Docker, and a
   `-Preflight` switch that runs `doctor` and warms up the image (one throwaway scan).
