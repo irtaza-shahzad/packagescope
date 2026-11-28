@@ -729,3 +729,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** P8.2 lacks its annotated screenshot; P8.8 lacks README screenshots. Fresh-clone and Wi-Fi-off rehearsals, actual GUI fallback, Level C and owner release approval remain.
 
 **Next step:** Run documentation and Level A checks, commit/push this release-candidate work, then continue independent Phase 8 tasks.
+
+### 2026-11-28 19:15 (UTC+5) — Phase 8 fresh-clone rehearsal and traceability — Phase 8 agent
+
+**Goal of session:** Verify a remote fresh clone in a path with spaces and make remaining deliverables visible.
+
+**Done:** Pushed release-candidate commit `0615d1a`. Cloned `phase/8-release` from the private GitHub remote into ignored `runs/release clone with spaces/`. Followed SETUP.md: `scripts/setup.ps1` created a separate venv and reported `packagescope 1.0.0`; image build, internal network, script-disabled `prep`, and all ten `doctor` checks passed. The first benign scan completed, then the live demo ran C1, C2, S4, R1 and advisory sequentially with prompts/browser opening stubbed; all five report files existed. The demo CLI portion took 107.99 s. Rehearsed `-Fallback` with Docker/CLI absent from PATH and stubbed desktop opening; it resolved all nine committed files. Filled proposal/course traceability statuses: implemented rows `done`, P31 and owner-dependent B6–B8 `partial`, B9 `n/a`. Ticked only confirmed submission checklist items.
+
+**Files changed:** `docs/requirements/TRACEABILITY.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.2/P8.8 release-candidate progress `0615d1a`; this entry accompanies the P8.7/P8.9 evidence update.
+
+**Tests / checks run (paste summary lines):** Fresh clone setup exit 0; `packagescope doctor` ten `[PASS]`; first scan exit 0; `FRESH_CLONE_DEMO_SECONDS=107.99; REPORTS=5` with expected C1/C2 review, S4 inconclusive, R1 recorded advisory; fallback without Docker CLI on PATH resolved 9 reports. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 23.67s`.
+
+**Decisions / spec changes:** This was an online command rehearsal, not the required Wi-Fi-off test. Browser launches were stubbed because the prior Computer Use capture was blocked. P31 remains partial until the owner merges and tags the release; B6–B8 remain owner-dependent.
+
+**Open issues / risks:** P8.7 still needs Wi-Fi-off and owner fresh-clone verification; P8.2 needs an annotated screenshot; P8.5 fallback still needs actual GUI opening with Docker stopped. Level C and submission are pending.
+
+**Next step:** Run Level A, commit/push the evidence update, inspect PR #12, then complete or hand off the remaining release gates.

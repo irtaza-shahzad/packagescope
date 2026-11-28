@@ -6,22 +6,22 @@ deliverables (P31 in TRACEABILITY.md).
 ## Course brief deliverables
 
 - [ ] **Source code** (B2) — repository at tag `v1.0.0`; all tests pass on that commit
-- [ ] **Instructions on how to run** (B3) — `README.md` quick start + `docs/guides/SETUP.md` + `docs/guides/USAGE.md`
-- [ ] **Architecture documentation** (B4) — `docs/architecture/ARCHITECTURE.md` (as built) + specs + ADRs
-- [ ] **Security analysis** (B5) — `docs/security/SECURITY-ANALYSIS.md` complete; no `_TBD_` left
+- [x] **Instructions on how to run** (B3) — `README.md` quick start + `docs/guides/SETUP.md` + `docs/guides/USAGE.md`
+- [x] **Architecture documentation** (B4) — `docs/architecture/ARCHITECTURE.md` (as built) + specs + ADRs
+- [x] **Security analysis** (B5) — `docs/security/SECURITY-ANALYSIS.md` complete; no `_TBD_` left
 - [ ] Project details added to the course **Google Sheet** (B7)
 
 ## Proposal-promised deliverables
 
-- [ ] Controlled test packages (`targets/controlled/`)
-- [ ] Readable reports (Markdown + HTML) and machine-readable reports (JSON) — samples in `docs/demo/fallback/`
-- [ ] Setup instructions (above)
-- [ ] Evaluation results (`evaluation/results/final/`)
+- [x] Controlled test packages (`targets/controlled/`)
+- [x] Readable reports (Markdown + HTML) and machine-readable reports (JSON) — samples in `docs/demo/fallback/`
+- [x] Setup instructions (above)
+- [x] Evaluation results (`evaluation/results/final/`)
 
 ## Quality gates
 
 - [ ] `pytest --docker` passes (paste summary into WORKLOG)
-- [ ] `ruff check .` and `ruff format --check .` clean
+- [x] `ruff check .` and `ruff format --check .` clean
 - [ ] GitHub Actions CI green on `main`
 - [ ] Fresh-clone rehearsal done (T-P8-03) and offline rehearsal done (T-P8-04)
 - [ ] Fallback demo works with Docker stopped (T-P8-05)

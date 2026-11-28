@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-28 19:03 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-28 19:15 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/8-release` / [draft PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) |
 | **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
 | **Days left to submission** | 1 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit the checked usage/release-candidate work, then fill traceability and rehearse a fresh clone. P8.2's annotated screenshot and real desktop fallback opening remain to verify later. |
+| **Next action** | Agent: commit the traceability/checklist update, verify PR #12 checks, then complete the remaining release gate. Fresh-clone online setup and demo passed; Wi-Fi-off, actual desktop fallback, and annotated screenshot remain. |
 
 ## Milestones
 

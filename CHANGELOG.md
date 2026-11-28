@@ -14,6 +14,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- Traceability statuses and submission checklist evidence for implemented requirements, with
+  owner submission and final release steps left pending.
 - Usage guide with real command output, report-reading steps, exit codes, catalog-extension
   checks and policy customization.
 - PowerShell demo helper with preflight, sequential live scenarios, presenter pauses and an
