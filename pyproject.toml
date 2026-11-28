@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "packagescope"
-version = "0.1.0.dev0"
+version = "1.0.0"
 description = "Review npm packages with recorded advisories and sandboxed behaviour monitoring"
 readme = "README.md"
 requires-python = ">=3.11"

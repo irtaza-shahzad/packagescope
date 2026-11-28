@@ -3,8 +3,8 @@
 **Uncovering hidden risks in npm dependencies.**
 CS3002 Information Security — Term Project (Fall 2026) — Irtaza Shahzad (23L-0959, BCS-7K)
 
-> **Status:** under development. See [`docs/plan/STATUS.md`](docs/plan/STATUS.md) for live progress.
-> Setup and usage instructions will be finalized in Phase 8 (`docs/guides/`).
+> **Status:** version 1.0.0 release candidate. See the
+> [project status](docs/plan/STATUS.md) for the current review and release gate.
 
 ---
 
@@ -58,32 +58,44 @@ flowchart LR
 | `scripts/` | PowerShell helpers (setup, demo) |
 | `docs/` | All documentation — start at [`docs/README.md`](docs/README.md) |
 
-## Quick start (to be finalized in Phase 8)
+## Quick start
 
-Requires Python 3.11+ and Docker Desktop. `scripts\setup.ps1` creates `.venv`, installs the
-package with dev extras and activates it for the current session (if PowerShell blocks the
-script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once).
+On Windows 10/11, install Python 3.11+, Docker Desktop with WSL2, and Node/npm for preparation.
+Start Docker Desktop. From the repository root in PowerShell:
 
 ```powershell
 .\scripts\setup.ps1
+.\.venv\Scripts\Activate.ps1
 packagescope --version
-pytest -q                     # unit tests; add --docker for Docker-backed tests
-packagescope doctor
 packagescope env build
-packagescope prep
+packagescope env up
+packagescope prep              # requires internet for registry metadata and audit snapshots
+packagescope doctor
 packagescope advisory lodash@4.17.20   # reads the recorded audit snapshot offline
 packagescope compare datefmt-demo@1.0.0 datefmt-demo@1.1.0
 packagescope scan datefmt-demo@1.3.0 --use-timeout 10
-packagescope report runs\YOUR-RUN-ID --format md,html  # replace with the printed run directory
 ```
+
+Run activation separately after `setup.ps1`; a script cannot keep its environment active in the
+calling terminal. After preparation, scans use the offline internal Docker network. Only
+prepared package tarballs run, and only inside the sandbox. See the [setup guide](docs/guides/SETUP.md)
+for prerequisites and troubleshooting and the [usage guide](docs/guides/USAGE.md) for every
+command, report interpretation and exit codes.
 
 `scan` and `compare` write JSON, Markdown and standalone HTML by default; `--format json`
 keeps only the JSON output. Start with `report.html` or `comparison.html` in the printed run
-directory. The [fallback report set](docs/demo/fallback/README.md) has S1–S4 and C1–C3 examples.
+directory. The [offline fallback report set](docs/demo/fallback/README.md) has S1–S4, R1 and
+C1–C3 examples plus the accepted [evaluation summary](evaluation/results/final/summary.md).
+
+For the in-class demo, run `.\scripts\demo.ps1 -Preflight` before presenting, then
+`.\scripts\demo.ps1`. Use `-Fallback` to open the committed reports if Docker is unavailable.
+The [as-built architecture](docs/architecture/ARCHITECTURE.md) and
+[Security Analysis](docs/security/SECURITY-ANALYSIS.md) explain the design, measured results and
+limits of the conclusions.
 
 ## For AI coding agents
 
-Start with [`AGENTS.md`](AGENTS.md), then [`docs/plan/STATUS.md`](docs/plan/STATUS.md).
+Start with [`docs/plan/STATUS.md`](docs/plan/STATUS.md), then [`AGENTS.md`](AGENTS.md).
 
 ## References
 

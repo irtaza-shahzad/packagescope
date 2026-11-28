@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Format:
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-27
+
 ### Fixed
 - `env up` now recognizes Docker's "network <name> not found" response and recreates the
   internal network after `env down`, while retaining errors for other inspect failures.
@@ -12,6 +14,8 @@ All notable changes to this project are documented here. Format:
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- Usage guide with real command output, report-reading steps, exit codes, catalog-extension
+  checks and policy customization.
 - PowerShell demo helper with preflight, sequential live scenarios, presenter pauses and an
   offline fallback that opens the committed evidence set.
 - Offline demo fallback for the recorded lodash advisory example and a copy of the accepted
@@ -112,6 +116,9 @@ All notable changes to this project are documented here. Format:
   malformed and unpublished results are labelled unavailable.
 
 ### Changed
+- Version strings now report `1.0.0`; the README has the release quick start and final guide links.
+- Removed the obsolete CLI stub dispatch and the advertised but inactive advisory-threshold
+  option, keeping the help text aligned with supported behavior.
 - `scan` exit codes now follow the verdict instead of always returning 3.
 - The collector creates its log file empty at startup, so "no requests" and "collector
   broken" can be told apart (rebuild the image with `packagescope env build`).

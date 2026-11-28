@@ -2,37 +2,30 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tomllib
 
 import pytest
 
 from packagescope import __version__
 from packagescope.cli import (
-    EXIT_ENVIRONMENT,
     EXIT_OK,
     EXIT_USAGE,
     HANDLERS,
-    PLANNED_PHASE,
     main,
 )
+from tests.support import REPO_ROOT
 
 SUBCOMMANDS = ["doctor", "env", "prep", "list", "scan", "compare", "report", "advisory", "evaluate"]
-
-STUB_ARGV = {
-    "doctor": ["doctor"],
-    "env": ["env", "status"],
-    "prep": ["prep", "--targets-only"],
-    "list": ["list"],
-    "scan": ["scan", "datefmt-demo@1.0.0"],
-    "compare": ["compare", "datefmt-demo@1.0.0", "datefmt-demo@1.1.0"],
-    "report": ["report", "runs/x"],
-    "advisory": ["advisory", "lodash@4.17.20"],
-    "evaluate": ["evaluate", "--runs", "1"],
-}
 
 
 def test_version_prints_package_version(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--version"]) == EXIT_OK
     assert capsys.readouterr().out.strip() == f"packagescope {__version__}"
+
+
+def test_package_and_build_versions_match() -> None:
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert project["project"]["version"] == __version__
 
 
 def test_version_via_python_dash_m() -> None:
@@ -53,18 +46,8 @@ def test_help_lists_every_subcommand(capsys: pytest.CaptureFixture[str]) -> None
         assert command in out
 
 
-def test_planned_phase_covers_every_subcommand() -> None:
-    assert sorted(PLANNED_PHASE) == sorted(SUBCOMMANDS)
-
-
-STUBS = [command for command in SUBCOMMANDS if command not in HANDLERS]
-
-
-@pytest.mark.parametrize("command", STUBS)
-def test_stub_returns_4_and_names_phase(command: str, capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(STUB_ARGV[command]) == EXIT_ENVIRONMENT
-    err = capsys.readouterr().err
-    assert f"{command}: not implemented yet (planned in Phase {PLANNED_PHASE[command]})" in err
+def test_every_subcommand_has_a_handler() -> None:
+    assert sorted(HANDLERS) == sorted(SUBCOMMANDS)
 
 
 def test_no_command_is_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
@@ -78,7 +61,7 @@ def test_no_command_is_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
         ["scan"],
         ["scan", "x@1.0.0", "--runs", "0"],
         ["scan", "x@1.0.0", "--install-timeout", "abc"],
-        ["scan", "x@1.0.0", "--fail-on-advisories", "severe"],
+        ["scan", "x@1.0.0", "--fail-on-advisories", "high"],
         ["env"],
         ["compare", "x@1.0.0"],
         ["-v", "-q", "doctor"],

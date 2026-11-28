@@ -31,21 +31,6 @@ EXIT_USAGE = 2
 EXIT_INCONCLUSIVE = 3
 EXIT_ENVIRONMENT = 4
 
-SEVERITIES = ("low", "moderate", "high", "critical")
-
-# Phase in which each stub command gets its real implementation (docs/plan/ROADMAP.md).
-PLANNED_PHASE = {
-    "doctor": 1,
-    "env": 1,
-    "prep": 1,
-    "list": 3,
-    "scan": 3,
-    "compare": 4,
-    "advisory": 5,
-    "report": 6,
-    "evaluate": 7,
-}
-
 
 def _positive_int(value: str) -> int:
     try:
@@ -96,12 +81,6 @@ def _add_run_options(parser: argparse.ArgumentParser) -> None:
         default=config.DEFAULT_PHASES,
         metavar="LIST",
         help=f"phases to run: install, use or both (default: {config.DEFAULT_PHASES})",
-    )
-    parser.add_argument(
-        "--fail-on-advisories",
-        choices=SEVERITIES,
-        metavar="SEV",
-        help="exit 1 if advisories with severity >= SEV exist (low, moderate, high, critical)",
     )
 
 
@@ -188,12 +167,6 @@ def _configure_logging(args: argparse.Namespace) -> None:
     logging.basicConfig(
         level=level, stream=sys.stderr, format="%(levelname)s %(name)s: %(message)s"
     )
-
-
-def _not_implemented(args: argparse.Namespace) -> int:
-    phase = PLANNED_PHASE[args.command]
-    print(f"{args.command}: not implemented yet (planned in Phase {phase})", file=sys.stderr)
-    return EXIT_ENVIRONMENT
 
 
 def _repo_root(args: argparse.Namespace) -> Path:
@@ -511,7 +484,7 @@ HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
 
 
 def _dispatch(args: argparse.Namespace) -> int:
-    handler = HANDLERS.get(args.command, _not_implemented)
+    handler = HANDLERS[args.command]
     try:
         return handler(args)
     except (

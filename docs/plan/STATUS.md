@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-27 11:08 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-28 19:03 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/8-release` / [draft PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) |
 | **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
-| **Days left to submission** | 2 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit the verified `env up` regression fix, then complete P8.2 usage text and remaining release hygiene. The annotated screenshot and real desktop fallback opening remain to verify later. |
+| **Days left to submission** | 1 (submission Sun 29 Nov) |
+| **Next action** | Agent: commit the checked usage/release-candidate work, then fill traceability and rehearse a fresh clone. P8.2's annotated screenshot and real desktop fallback opening remain to verify later. |
 
 ## Milestones
 
@@ -23,7 +23,7 @@
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
 | M4 | Evaluated | D4 ~13:00 | Done (PR #11 merged 27 Nov) | v0.9.0 |
-| M5 | Release | D4 night | Not started | v1.0.0 |
+| M5 | Release | D4 night | In progress | v1.0.0 |
 
 ## Phases
 
@@ -63,7 +63,7 @@ Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| — | None; [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) merged as `b976074` on 26 Nov | — | — |
+| 27 Nov | Annotated report screenshot for P8.2 could not be captured through Computer Use | Browser URL verification failed on Windows; Edge headless capture also failed | Defer image capture while independent release tasks proceed |
 
 ## Decisions needed from the owner
 

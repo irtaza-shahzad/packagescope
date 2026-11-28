@@ -711,3 +711,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Fresh-clone and Wi-Fi-off rehearsals are still pending. The usage guide screenshot remains deferred.
 
 **Next step:** Run Level A and Level B sequentially, commit/push the fix, then continue usage documentation.
+
+### 2026-11-28 19:03 (UTC+5) — Phase 8 usage and release candidate — Phase 8 agent
+
+**Goal of session:** Resume the interrupted usage-guide and release-hygiene work without waiting for browser capture.
+
+**Done:** Wrote `USAGE.md` with actual console excerpts captured from version/help, environment commands, prep/list, scan/compare, advisory/report and a one-scenario evaluation. Added a report-reading map, exit codes, dependency-free catalog extension and policy customization. Bumped both package version strings to `1.0.0`, refreshed the README quick start and guide links, and started the `[1.0.0]` changelog section. Removed the old unused CLI stub dispatch and the advertised but inactive `--fail-on-advisories` option; updated CLI-SPEC and parser tests in the same change. Historical evaluation manifests retain the version used when those results were measured.
+
+**Files changed:** `docs/guides/USAGE.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml`, `src/packagescope/{__init__.py,cli.py}`, `tests/unit/test_cli_smoke.py`, `docs/architecture/CLI-SPEC.md`, `docs/plan/{STATUS,WORKLOG}.md`.
+
+**Commits made:** P8.7 network fix `86e9ae8`; this entry accompanies the usage/release-candidate commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 24.08s`. First Level B attempt hit a transient local `docker inspect` timeout (15 s) in the shared C1–C3/self-compare fixture: `29 passed, 4 errors in 630.69s`. `packagescope doctor` then passed all ten checks, and the isolated fixture passed `4 passed in 96.78s`. Full Level B retry: `pytest --docker -q tests/integration tests/e2e` -> `33 passed in 767.89s (0:12:47)`. Prior real commands used in the guide: `packagescope prep` exit 0; `env build/down/up/status` and `doctor` exit 0 after the network fix; `evaluate --runs 1 --scenarios S1` exit 0. README and usage local links resolve.
+
+**Decisions / spec changes:** The unused advisory-threshold flag was a proposed Could option; it never changed behavior, so it was removed from CLI help and CLI-SPEC rather than implying an effect. The screenshot is still required before P8.2/P8.8 can be ticked complete.
+
+**Open issues / risks:** P8.2 lacks its annotated screenshot; P8.8 lacks README screenshots. Fresh-clone and Wi-Fi-off rehearsals, actual GUI fallback, Level C and owner release approval remain.
+
+**Next step:** Run documentation and Level A checks, commit/push this release-candidate work, then continue independent Phase 8 tasks.

@@ -65,7 +65,9 @@ catalog's advisory file exists). Sorted as in the catalog (package, then version
 | `--usage PATH` | catalog | Override usage script (evaluation failure injection; runs only in sandbox) |
 | `--policy PATH` | built-in | Alternative policy TOML |
 | `--phases LIST` | `install,use` | *(Could)* `install`, `use` or both |
-| `--fail-on-advisories SEV` | off | *(Could)* exit 1 if advisories with severity ≥ SEV |
+
+Advisories remain informational in v1.0.0: no advisory-severity exit threshold is implemented.
+The CLI does not advertise the earlier proposed `--fail-on-advisories` option.
 
 Console summary (example, abridged from a real run):
 ```
