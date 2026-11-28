@@ -26,7 +26,7 @@ deliverables (P31 in TRACEABILITY.md).
 - [x] Fresh-clone rehearsal done (T-P8-03); registry-unavailable rehearsal done with Wi-Fi on (revised T-P8-04)
 - [x] Fallback demo works with Docker stopped (T-P8-05; nine files opened with `Start-Process`; Docker restarted)
 - [x] `TRACEABILITY.md` Status column complete; implementation Must requirements `done`; owner submission/evaluation rows explicitly `partial`
-- [ ] `STATUS.md` shows all phases Done; CHANGELOG has `[1.0.0]`; version strings are `1.0.0`
+- [x] `STATUS.md` shows all phases Done; CHANGELOG has `[1.0.0]`; version strings are `1.0.0`
 - [x] GitGuardian green; no `.venv/`, `runs/`, or `targets/dist/` among tracked files or in the candidate archive
 ## Submission package
 
