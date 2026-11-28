@@ -39,7 +39,7 @@ accurate.
 | P28 | Results limited to selected packages/exercised functions; uneventful ≠ safe | FR-RPT-06/08 | 6 | T-P6-05 | Coverage + disclaimer sections | done |
 | P29 | Development order: env → one file-access detection → use monitoring, comparison, rules → advisories → examples → docs | Roadmap | 0–8 | gates | `ROADMAP.md` order mirrors this | done |
 | P30 | Reliable core over styling/extra packages | Cut list | all | n/a | `SCOPE.md` §5 | done |
-| P31 | Deliverables: source, controlled test packages, readable + machine-readable reports, setup instructions, architecture docs, security analysis (findings, performance, limitations) | NFR-DOC-01 | 8 | Submission checklist | Source and docs present; `v1.0.0` tag awaits Phase 8 merge | partial |
+| P31 | Deliverables: source, controlled test packages, readable + machine-readable reports, setup instructions, architecture docs, security analysis (findings, performance, limitations) | NFR-DOC-01 | 8 | Submission checklist | Source and promised docs are present; the `v1.0.0` tag is a separate release step after merge | done |
 | P32 | Out of scope: discovery, live malware, auto fixes, other ecosystems, dashboard | SCOPE §4 | all | review | `SCOPE.md` | done |
 
 ## 2. Course brief requirements

@@ -783,3 +783,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Owner-saved Edge screenshot for P8.2/P8.8, real Wi-Fi-off demo for P8.7, owner-run fresh clone, final tag/archive and Classroom/Sheet submissions remain. PR #12 remains draft.
 
 **Next step:** Run Level A, commit/push the rehearsal evidence, update PR #12 with Level C and timing, then complete remaining owner-coordinated gates.
+
+### 2026-11-28 20:30 (UTC+5) — Phase 8 screenshots and practical offline gate — Phase 8 agent
+
+**Goal of session:** Finish the owner-requested presentable release checks without switching off the laptop's Wi-Fi.
+
+**Done:** Ran the complete demo with `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `npm_config_registry` pointed at unreachable `127.0.0.1:9`, after verifying `packagescope-net` has `Internal=true`. All scenarios produced the expected verdicts in 109.15 s; `doctor` under the same settings passed ten checks. Wi-Fi remained on, so this tests registry independence through those settings, not every possible direct host-network path. The owner agreed this practical rehearsal could replace the physical Wi-Fi-off check. Used installed Microsoft Edge with a temporary profile to capture the committed S2 report and C1 comparison HTML. Created a numbered S2 annotation without changing the report pixels or text; visually checked both 1400x1100 images and linked them from USAGE.md and README. Completed P8.2, P8.7, P8.8 and implementation traceability P8.9. Clarified the Phase 8 exit sequence so post-merge tag/Classroom actions are not circular pre-merge requirements.
+
+**Files changed:** `README.md`, `docs/guides/USAGE.md`, three PNGs in `docs/guides/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `docs/requirements/TRACEABILITY.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `CHANGELOG.md`.
+
+**Commits made:** Desktop rehearsal evidence `227210a` pushed; this entry accompanies the final screenshot and gate commit.
+
+**Tests / checks run (paste summary lines):** Registry-sink demo: Docker network inspect -> `true`; C1/C2 `REVIEW_REQUIRED`, S4 `INCONCLUSIVE`, R1 `NO_VIOLATIONS_OBSERVED` with one recorded advisory; `REGISTRY_BLOCKED_DEMO_SECONDS=109.15`. Registry-sink `doctor`: ten `[PASS]`. Image checks: three 1400x1100 PNGs, each below 200 KB; README/USAGE image links resolve. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 18.97s`. Final Level C on this documentation/image state: `pytest --docker -q` -> `330 passed in 313.96s (0:05:13)`.
+
+**Decisions / spec changes:** By owner direction, P8.7/T-P8-04 now uses unreachable registry/proxy endpoints with Wi-Fi on. This is a rehearsal constraint change, not a sandbox isolation change; the Docker network remains internal. P8.9 treats owner course-submission rows as pending handoff, while implementation Must rows are complete. T-P8-08 separates the pre-merge package check from post-merge tag and submission actions. No evaluation ground truth, metric, verdict rule or security limit changed.
+
+**Open issues / risks:** Owner review/merge, `v1.0.0` tag, final tagged archive, course Google Sheet/Classroom submission, viva personalization and optional recording remain. The owner should still rehearse a fresh clone for presentation readiness.
+
+**Next step:** Run Level A once more after this record, commit/push, wait for CI, mark PR #12 ready, then finish authorized merge and release packaging.

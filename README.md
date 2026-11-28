@@ -93,6 +93,17 @@ The [as-built architecture](docs/architecture/ARCHITECTURE.md) and
 [Security Analysis](docs/security/SECURITY-ANALYSIS.md) explain the design, measured results and
 limits of the conclusions.
 
+## Example reports
+
+The [annotated S2 report](docs/guides/USAGE.md#read-a-report) shows the verdict, advisory
+availability, finding table and expandable raw evidence. The C1 comparison shows which actions
+appeared when `datefmt-demo` changed from 1.0.0 to 1.1.0. Both images were captured from the
+committed HTML examples in Microsoft Edge.
+
+![Annotated PackageScope S2 report](docs/guides/s2-report-annotated.png)
+
+![PackageScope C1 version comparison](docs/guides/c1-comparison.png)
+
 ## For AI coding agents
 
 Start with [`docs/plan/STATUS.md`](docs/plan/STATUS.md), then [`AGENTS.md`](AGENTS.md).

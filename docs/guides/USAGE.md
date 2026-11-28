@@ -188,6 +188,22 @@ Open the [S2 HTML example](../demo/fallback/20261126T114204Z-datefmt-demo-1.1.0-
 or its [Markdown equivalent](../demo/fallback/20261126T114204Z-datefmt-demo-1.1.0-473f/report.md).
 Read it in this order:
 
+![Annotated screenshot of the recorded S2 report](s2-report-annotated.png)
+
+The numbered callouts point to:
+
+1. **Verdict and completeness:** `REVIEW_REQUIRED` and `complete` are separate. A timeout
+   would show `INCONCLUSIVE` instead.
+2. **Known advisories:** `UNAVAILABLE` means this controlled package was not published. It does
+   not erase the behavioural findings.
+3. **Finding rows:** Rule, phase, relative time, target and process identify what was observed.
+   F-001 is the credential read; F-003 is the local collector delivery.
+4. **Evidence disclosure:** Expand it in the live HTML report to read the exact
+   `raw/install.trace:1480` line. The screenshot shows the disclosure closed.
+
+The screenshot was captured from the committed S2 HTML report in Microsoft Edge. The
+[unannotated capture](s2-report.png) preserves the rendered source view.
+
 | Part of report | What to check in S2 |
 |---|---|
 | Verdict and completeness | `REVIEW_REQUIRED`, complete. A finding needs review; a timeout would instead show an incomplete reason. |

@@ -9,6 +9,9 @@ All notable changes to this project are documented here. Format:
 - Corrected the demo script's S2 credential-read timestamp to match the committed report and
   verified the release guide examples, evaluation figures and candidate archive contents.
 - Verified the Docker-stopped fallback, full live demo and preflight on the release laptop.
+- Added real Edge screenshots of the S2 report and C1 comparison, with numbered S2 callouts.
+- Rehearsed the full demo with registry and proxy endpoints unavailable while the internal Docker
+  network remained isolated; Wi-Fi stayed on as agreed with the owner.
 
 ## [1.0.0] - 2026-11-27
 
