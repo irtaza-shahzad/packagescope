@@ -604,3 +604,200 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** None in the Phase 7 gate. M4 tag must be pushed after the merge.
 
 **Next step:** Commit/push this gate record, update PR #11's Level C line, merge with a merge commit, tag M4, and start Phase 8.
+### 2026-11-27 03:32 (UTC+5) — Phase 7 merge and Phase 8 setup guide — Phase 8 agent
+
+**Goal of session:** Merge clean Phase 7 under the owner's approval, tag M4 and begin release documentation.
+
+**Done:** Final PR #11 review found two presentation gaps and corrected them in `959290e`: the CLI now prints metrics and the scenario summary shows expected and observed findings. Fresh Level B and C passed, remote CI was green, and the owner had explicitly authorized a clean merge. Merged [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) as `353699f`, fast-forwarded `main`, pushed annotated M4 tag `v0.9.0`, and created/pushed `phase/8-release` from that mainline. Wrote the Windows setup guide and corrected `scripts/setup.ps1` to explain that activation must be run separately in the calling terminal.
+
+**Files changed:** `docs/guides/SETUP.md`, `scripts/setup.ps1`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`. Prior Phase 7 correction touched CLI, output renderer, smoke test and final summary.
+
+**Commits made:** `959290e` Phase 7 presentation fix, `6d77f4f` Phase 7 gate record, `353699f` PR #11 merge; this entry accompanies P8.1.
+
+**Tests / checks run (paste summary lines):** Phase 7 corrected Level B `32 passed in 322.57s`; Level C `326 passed, 1 skipped in 317.62s`; all five GitHub checks green. P8.1 Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 19.41s`.
+
+**Decisions / spec changes:** The M4 tag follows ROADMAP and the Phase 7 exit milestone. Setup guide keeps host package execution forbidden and explains the internal Docker network. No architecture or safety flag changed.
+
+**Open issues / risks:** Phase 8 remaining tasks include usage and architecture docs, demo script, rehearsals, release hygiene and submission package. The setup guide has not yet been verified in a fresh clone; that is P8.7.
+
+**Next step:** Commit/push P8.1, open the draft Phase 8 PR, then implement P8.2 usage guide.
+
+### 2026-11-27 10:25 (UTC+5) — Phase 8 as-built architecture — Phase 8 agent
+
+**Goal of session:** Continue Phase 8 work that does not require the usage-guide screenshot.
+
+**Done:** Confirmed P8.1 was pushed as `c4f6d14` and draft PR #12 exists. Revised the architecture from design baseline to as-built: corrected module names, described the sequential evaluation flow, updated the diagrams, and recorded the actual strace hardening and output-mount limitation. Linked the established ADRs and threat model. No code, sandbox flag, evaluation input or measured result changed.
+
+**Files changed:** `docs/architecture/ARCHITECTURE.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.1 `c4f6d14`; this entry accompanies P8.3.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 33.08s`.
+
+**Decisions / spec changes:** P8.2's screenshot is deferred while browser capture is unavailable; the rest of the Phase 8 documentation can proceed.
+
+**Open issues / risks:** P8.2 still needs an annotated report screenshot. The previous browser capture attempt stopped because Computer Use could not verify the current browser URL on Windows.
+
+**Next step:** Run Level A, commit/push P8.3, then complete the Security Analysis discussion.
+
+### 2026-11-27 10:28 (UTC+5) — Phase 8 Security Analysis discussion — Phase 8 agent
+
+**Goal of session:** Complete the course security-analysis deliverable without changing frozen measurements.
+
+**Done:** Filled the problem/goals, PackageScope's own security, limitations, lessons and future-work sections. The discussion distinguishes a network attempt from confirmed delivery, explains trace tampering and sandbox-detection residual risks, and limits the evaluation conclusions to exercised functions and the selected host. Verified every local evidence link resolves and no `_TBD` placeholder remains. No evaluation number, ground truth, policy, target or sandbox flag changed.
+
+**Files changed:** `docs/security/SECURITY-ANALYSIS.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.3 `af1959f`; this entry accompanies P8.4.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `172 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 20.16s`. Documentation link check: `Security Analysis local links resolve; no unfinished placeholders`.
+
+**Decisions / spec changes:** No new claims of measured performance were added; measurements remain those in `evaluation/results/final/`. Residual risks follow the existing threat model.
+
+**Open issues / risks:** The usage guide still lacks the annotated screenshot; other release tasks are independent of browser capture.
+
+**Next step:** Run Level A, commit/push P8.4, then continue Phase 8 demo and usage work.
+
+### 2026-11-27 10:32 (UTC+5) — Phase 8 fallback completion — Phase 8 agent
+
+**Goal of session:** Complete the offline demo evidence set from the accepted evaluation.
+
+**Done:** Copied R1's repeat-1 `report.json` and `manifest.json` byte-identically from `evaluation/results/final/`, rendered its Markdown and HTML without executing the target package, and copied the accepted evaluation summary. Existing S1–S4 and C1–C3 readable reports were already refreshed in Phase 7. Checked that all eight fallback scenarios have JSON, Markdown and HTML and that the copied evidence hashes match the final bundle.
+
+**Files changed:** `docs/demo/fallback/`, `tests/unit/test_fallback_reports.py`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.4 `d9b12aa`; this entry accompanies P8.6.
+
+**Tests / checks run (paste summary lines):** The first Level A run found the old fallback test's four-scan count (`1 failed, 293 passed, 33 skipped`); updated it for the new R1 requirement and added byte-identity assertions. Focused test: `1 passed in 0.81s`. Final Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 15.17s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `32 passed in 296.08s (0:04:56)`. Evidence check: `8 fallback scenarios have JSON/MD/HTML; R1 evidence and summary match final results`.
+
+**Decisions / spec changes:** No frozen result was edited. The added readable files were rendered from the copied JSON by `packagescope report`.
+
+**Open issues / risks:** P8.2's annotated screenshot remains deferred; the saved reports are available for the demo helper.
+
+**Next step:** Run Level A, commit/push P8.6, then implement `scripts/demo.ps1`.
+
+### 2026-11-27 10:49 (UTC+5) — Phase 8 demo helper — Phase 8 agent
+
+**Goal of session:** Make the in-class sequence executable and provide a Docker-free fallback.
+
+**Done:** Added `scripts/demo.ps1` with presenter pauses, live C1/C2/S4/R1/advisory/evaluation sequence, HTML report opening, `-Preflight` doctor plus benign warm-up scan, and `-Fallback` opening the committed S1–S4, C1–C3, R1 and summary files. The script checks expected exit codes and reported paths. PowerShell parsing passed. Mocked report opening and prompts proved the fallback visits nine existing files without invoking CLI or Docker. Actual preflight passed all ten doctor checks and a benign scan in 13.59 s. A live rehearsal with only browser opening and prompts mocked completed in 86.08 s, produced the expected verdicts, and resolved all five live report paths. Scans ran sequentially.
+
+**Files changed:** `scripts/demo.ps1`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.6 `38b5ba2`; this entry accompanies P8.5.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `294 passed, 33 skipped in 16.82s`. PowerShell parser: `PowerShell syntax valid`. Fallback dry run: nine existing files opened through a stub. Preflight: ten `[PASS]` checks and one completed benign scan. Live rehearsal: `LIVE_DEMO_SECONDS=86.08; REPORTS=5` with expected C1/C2 review, S4 inconclusive, R1 no behavioural findings and recorded advisory.
+
+**Decisions / spec changes:** Expected CLI exit 1 for finding-bearing comparisons and exit 3 for the timeout are treated as successful demo outcomes, not errors. The fallback does not require a virtual environment.
+
+**Open issues / risks:** Actual GUI `Start-Process` opening with Docker stopped is still an exit-gate rehearsal; browser capture is currently unavailable for P8.2. The live C1 run listed six added actions, including the postinstall shell, while the frozen evaluation asserts the five required malicious action signatures; no ground truth or metric was changed.
+
+**Next step:** Run Level A, commit/push P8.5, then finish the usage guide text and release hygiene.
+
+### 2026-11-27 11:08 (UTC+5) — Phase 8 environment command regression — Phase 8 agent
+
+**Goal of session:** Verify every command before documenting it in the usage guide.
+
+**Done:** Re-ran `packagescope prep` successfully with script-disabled host operations; the first sandboxed attempt failed with an `EPERM` accessing Node's installation path, so it was repeated with permitted terminal access. A cached `env build` succeeded, then `env down` removed the PackageScope network. `env up` exposed a bug: Docker 29 returns `network packagescope-net not found`, which the wrapper did not recognize as an absent network. Added the exact missing-network pattern, unit tests for this wording and unrelated errors, and a Docker regression for `env down` followed by `env up`. The real command then created the internal network and `doctor` passed all ten checks. No sandbox flag or network isolation changed.
+
+**Files changed:** `src/packagescope/sandbox/docker.py`, `tests/{unit/test_docker_wrapper.py,integration/test_network.py}`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.5 `93ca383`; this entry accompanies the P8.7 rehearsal fix.
+
+**Tests / checks run (paste summary lines):** Focused unit: `14 passed in 1.92s`; focused Docker network integration: `3 passed in 5.77s`; real `packagescope env up` -> `network packagescope-net (internal) created`; `packagescope doctor` -> ten `[PASS]` checks. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `296 passed, 34 skipped in 16.95s`. Level B: `pytest --docker -q tests/integration tests/e2e` -> `33 passed in 278.14s (0:04:38)`.
+
+**Decisions / spec changes:** Existing CLI-SPEC requires `env up` to create an absent internal network; the fix restores that behavior. No spec change or ADR needed.
+
+**Open issues / risks:** Fresh-clone and Wi-Fi-off rehearsals are still pending. The usage guide screenshot remains deferred.
+
+**Next step:** Run Level A and Level B sequentially, commit/push the fix, then continue usage documentation.
+
+### 2026-11-28 19:03 (UTC+5) — Phase 8 usage and release candidate — Phase 8 agent
+
+**Goal of session:** Resume the interrupted usage-guide and release-hygiene work without waiting for browser capture.
+
+**Done:** Wrote `USAGE.md` with actual console excerpts captured from version/help, environment commands, prep/list, scan/compare, advisory/report and a one-scenario evaluation. Added a report-reading map, exit codes, dependency-free catalog extension and policy customization. Bumped both package version strings to `1.0.0`, refreshed the README quick start and guide links, and started the `[1.0.0]` changelog section. Removed the old unused CLI stub dispatch and the advertised but inactive `--fail-on-advisories` option; updated CLI-SPEC and parser tests in the same change. Historical evaluation manifests retain the version used when those results were measured.
+
+**Files changed:** `docs/guides/USAGE.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml`, `src/packagescope/{__init__.py,cli.py}`, `tests/unit/test_cli_smoke.py`, `docs/architecture/CLI-SPEC.md`, `docs/plan/{STATUS,WORKLOG}.md`.
+
+**Commits made:** P8.7 network fix `86e9ae8`; this entry accompanies the usage/release-candidate commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 24.08s`. First Level B attempt hit a transient local `docker inspect` timeout (15 s) in the shared C1–C3/self-compare fixture: `29 passed, 4 errors in 630.69s`. `packagescope doctor` then passed all ten checks, and the isolated fixture passed `4 passed in 96.78s`. Full Level B retry: `pytest --docker -q tests/integration tests/e2e` -> `33 passed in 767.89s (0:12:47)`. Prior real commands used in the guide: `packagescope prep` exit 0; `env build/down/up/status` and `doctor` exit 0 after the network fix; `evaluate --runs 1 --scenarios S1` exit 0. README and usage local links resolve.
+
+**Decisions / spec changes:** The unused advisory-threshold flag was a proposed Could option; it never changed behavior, so it was removed from CLI help and CLI-SPEC rather than implying an effect. The screenshot is still required before P8.2/P8.8 can be ticked complete.
+
+**Open issues / risks:** P8.2 lacks its annotated screenshot; P8.8 lacks README screenshots. Fresh-clone and Wi-Fi-off rehearsals, actual GUI fallback, Level C and owner release approval remain.
+
+**Next step:** Run documentation and Level A checks, commit/push this release-candidate work, then continue independent Phase 8 tasks.
+
+### 2026-11-28 19:15 (UTC+5) — Phase 8 fresh-clone rehearsal and traceability — Phase 8 agent
+
+**Goal of session:** Verify a remote fresh clone in a path with spaces and make remaining deliverables visible.
+
+**Done:** Pushed release-candidate commit `0615d1a`. Cloned `phase/8-release` from the private GitHub remote into ignored `runs/release clone with spaces/`. Followed SETUP.md: `scripts/setup.ps1` created a separate venv and reported `packagescope 1.0.0`; image build, internal network, script-disabled `prep`, and all ten `doctor` checks passed. The first benign scan completed, then the live demo ran C1, C2, S4, R1 and advisory sequentially with prompts/browser opening stubbed; all five report files existed. The demo CLI portion took 107.99 s. Rehearsed `-Fallback` with Docker/CLI absent from PATH and stubbed desktop opening; it resolved all nine committed files. Filled proposal/course traceability statuses: implemented rows `done`, P31 and owner-dependent B6–B8 `partial`, B9 `n/a`. Ticked only confirmed submission checklist items.
+
+**Files changed:** `docs/requirements/TRACEABILITY.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** P8.2/P8.8 release-candidate progress `0615d1a`; this entry accompanies the P8.7/P8.9 evidence update.
+
+**Tests / checks run (paste summary lines):** Fresh clone setup exit 0; `packagescope doctor` ten `[PASS]`; first scan exit 0; `FRESH_CLONE_DEMO_SECONDS=107.99; REPORTS=5` with expected C1/C2 review, S4 inconclusive, R1 recorded advisory; fallback without Docker CLI on PATH resolved 9 reports. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 23.67s`.
+
+**Decisions / spec changes:** This was an online command rehearsal, not the required Wi-Fi-off test. Browser launches were stubbed because the prior Computer Use capture was blocked. P31 remains partial until the owner merges and tags the release; B6–B8 remain owner-dependent.
+
+**Open issues / risks:** P8.7 still needs Wi-Fi-off and owner fresh-clone verification; P8.2 needs an annotated screenshot; P8.5 fallback still needs actual GUI opening with Docker stopped. Level C and submission are pending.
+
+**Next step:** Run Level A, commit/push the evidence update, inspect PR #12, then complete or hand off the remaining release gates.
+
+### 2026-11-28 19:50 (UTC+5) — Phase 8 release verification — Phase 8 agent
+
+**Goal of session:** Verify the release evidence and run the full Docker gate before the remaining desktop and offline rehearsals.
+
+**Done:** Corrected the human demo script's S2 F-001 relative time from `+1.2 s` to the committed `+2.5458 s`; repaired a Security Analysis line wrap. Verified the Security Analysis metadata, totals, all 45 timing rows, 14 finding rows, six network rows, four audit checks and ten incomplete verdicts against `evaluation/results/final/metrics.json`. The release archive built from `HEAD` contains 549 entries and excludes `.venv/`, `runs/` and `targets/dist/`. Ran the usage guide's copied-policy scan (expected exit 1, complete `REVIEW_REQUIRED`) and saved-report re-render (exit 0). GitHub PR #12 is mergeable, and its Python 3.11/3.13 CI and GitGuardian checks are green.
+
+**Files changed:** `docs/demo/DEMO-SCRIPT.md`, `docs/security/SECURITY-ANALYSIS.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** Prior release progress `ed85885`; this entry accompanies the verification commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 30.40s`. Level C: `pytest --docker -q` -> `330 passed in 459.46s (0:07:39)`. Numbers integrity script -> `INTEGRITY: metadata, totals, 45 timing rows, 14 detection rows, 6 network rows, 4 audits, 10 incomplete verdicts match committed metrics`. Candidate archive -> `ARCHIVE: 549 entries, 1816118 bytes; banned paths: []`. Usage examples -> `DOC_COMMAND_EXITS scan=1 report=0`.
+
+**Decisions / spec changes:** The corrected demo time is directly from saved S2 `report.json` F-001. No architecture, sandbox or evaluation contract changed. The candidate archive is not the final tagged archive.
+
+**Open issues / risks:** Annotated Edge screenshot, real Wi-Fi-off rehearsal, actual GUI fallback with Docker stopped, owner-run fresh clone, final tag/archive and submission remain. PR #12 stays draft until the phase gate passes.
+
+**Next step:** Run Level A, commit/push this verification record, retry the Edge screenshot, and coordinate the two physical rehearsals.
+
+### 2026-11-28 20:06 (UTC+5) — Phase 8 desktop rehearsals — Phase 8 agent
+
+**Goal of session:** Exercise the fallback with Docker actually stopped and time the live GUI demo and preflight.
+
+**Done:** Opened the committed S2 report in Microsoft Edge and verified its verdict, seven finding rows, relative times, evidence anchors, network attempts, confirmed delivery and coverage. The Computer Use capture path timed out twice, so the required annotated screenshot is still missing. Stopped Docker Desktop, confirmed `docker desktop status` could not retrieve a running state, ran `scripts/demo.ps1 -Fallback` with real `Start-Process` calls for all nine saved files, then restarted Docker Desktop and confirmed `Status running`. The first rehearsal wrapper stopped and restarted Docker but exited before fallback because it incorrectly treated the expected stopped status as failure; the corrected run completed. A subsequent full live script run opened all five report files in Edge and completed in 169.14 s. Preflight passed all ten doctor checks plus the benign warm-up scan in 22.34 s.
+
+**Files changed:** `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** Verification commit `f998598` pushed before these desktop rehearsals; this entry accompanies the rehearsal commit.
+
+**Tests / checks run (paste summary lines):** Fallback: `DOCKER_STOPPED_STATUS_EXIT=1`, nine `Opening` lines, `FALLBACK_REHEARSAL_COMPLETE`, `DOCKER_RESTART_EXIT=0`, follow-up `docker desktop status` -> `Status running`. Live demo: C1/C2 `REVIEW_REQUIRED`, S4 `INCONCLUSIVE`, R1 `NO_VIOLATIONS_OBSERVED` with one recorded advisory; `LIVE_GUI_DEMO_SECONDS=169.14`. Preflight: ten `[PASS]`, benign scan `NO_VIOLATIONS_OBSERVED`, `PREFLIGHT_SECONDS=22.34`. Latest full suite remains `330 passed in 459.46s (0:07:39)` on the same code state.
+
+**Decisions / spec changes:** The Edge browser page rendered the committed report correctly; a browser image was not fabricated when capture failed. Docker Desktop was restored to running. No specs changed.
+
+**Open issues / risks:** Owner-saved Edge screenshot for P8.2/P8.8, real Wi-Fi-off demo for P8.7, owner-run fresh clone, final tag/archive and Classroom/Sheet submissions remain. PR #12 remains draft.
+
+**Next step:** Run Level A, commit/push the rehearsal evidence, update PR #12 with Level C and timing, then complete remaining owner-coordinated gates.
+
+### 2026-11-28 20:30 (UTC+5) — Phase 8 screenshots and practical offline gate — Phase 8 agent
+
+**Goal of session:** Finish the owner-requested presentable release checks without switching off the laptop's Wi-Fi.
+
+**Done:** Ran the complete demo with `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `npm_config_registry` pointed at unreachable `127.0.0.1:9`, after verifying `packagescope-net` has `Internal=true`. All scenarios produced the expected verdicts in 109.15 s; `doctor` under the same settings passed ten checks. Wi-Fi remained on, so this tests registry independence through those settings, not every possible direct host-network path. The owner agreed this practical rehearsal could replace the physical Wi-Fi-off check. Used installed Microsoft Edge with a temporary profile to capture the committed S2 report and C1 comparison HTML. Created a numbered S2 annotation without changing the report pixels or text; visually checked both 1400x1100 images and linked them from USAGE.md and README. Completed P8.2, P8.7, P8.8 and implementation traceability P8.9. Clarified the Phase 8 exit sequence so post-merge tag/Classroom actions are not circular pre-merge requirements.
+
+**Files changed:** `README.md`, `docs/guides/USAGE.md`, three PNGs in `docs/guides/`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `docs/requirements/TRACEABILITY.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `CHANGELOG.md`.
+
+**Commits made:** Desktop rehearsal evidence `227210a` pushed; this entry accompanies the final screenshot and gate commit.
+
+**Tests / checks run (paste summary lines):** Registry-sink demo: Docker network inspect -> `true`; C1/C2 `REVIEW_REQUIRED`, S4 `INCONCLUSIVE`, R1 `NO_VIOLATIONS_OBSERVED` with one recorded advisory; `REGISTRY_BLOCKED_DEMO_SECONDS=109.15`. Registry-sink `doctor`: ten `[PASS]`. Image checks: three 1400x1100 PNGs, each below 200 KB; README/USAGE image links resolve. Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 18.97s`. Final Level C on this documentation/image state: `pytest --docker -q` -> `330 passed in 313.96s (0:05:13)`.
+
+**Decisions / spec changes:** By owner direction, P8.7/T-P8-04 now uses unreachable registry/proxy endpoints with Wi-Fi on. This is a rehearsal constraint change, not a sandbox isolation change; the Docker network remains internal. P8.9 treats owner course-submission rows as pending handoff, while implementation Must rows are complete. T-P8-08 separates the pre-merge package check from post-merge tag and submission actions. No evaluation ground truth, metric, verdict rule or security limit changed.
+
+**Open issues / risks:** Owner review/merge, `v1.0.0` tag, final tagged archive, course Google Sheet/Classroom submission, viva personalization and optional recording remain. The owner should still rehearse a fresh clone for presentation readiness.
+
+**Next step:** Run Level A once more after this record, commit/push, wait for CI, mark PR #12 ready, then finish authorized merge and release packaging.

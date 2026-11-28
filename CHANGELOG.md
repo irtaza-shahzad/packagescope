@@ -5,11 +5,36 @@ All notable changes to this project are documented here. Format:
 
 ## [Unreleased]
 
+### Changed
+- Corrected the demo script's S2 credential-read timestamp to match the committed report and
+  verified the release guide examples, evaluation figures and candidate archive contents.
+- Verified the Docker-stopped fallback, full live demo and preflight on the release laptop.
+- Added real Edge screenshots of the S2 report and C1 comparison, with numbered S2 callouts.
+- Rehearsed the full demo with registry and proxy endpoints unavailable while the internal Docker
+  network remained isolated; Wi-Fi stayed on as agreed with the owner.
+
+## [1.0.0] - 2026-11-27
+
 ### Fixed
+- `env up` now recognizes Docker's "network <name> not found" response and recreates the
+  internal network after `env down`, while retaining errors for other inspect failures.
 - Check out generated fallback HTML with LF line endings on Windows so offline re-rendering
   reproduces the committed files byte for byte ([PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10)).
 
 ### Added
+- Traceability statuses and submission checklist evidence for implemented requirements, with
+  owner submission and final release steps left pending.
+- Usage guide with real command output, report-reading steps, exit codes, catalog-extension
+  checks and policy customization.
+- PowerShell demo helper with preflight, sequential live scenarios, presenter pauses and an
+  offline fallback that opens the committed evidence set.
+- Offline demo fallback for the recorded lodash advisory example and a copy of the accepted
+  evaluation summary, completing the saved demo set.
+- Completed Security Analysis discussion of residual risk, coverage limits, lessons and future
+  work, tied to the threat model and frozen evaluation evidence.
+- As-built architecture documentation, including the final module map, evaluation flow and
+  implementation notes linked to security decisions.
+- Windows setup guide covering preparation, offline operation and troubleshooting.
 - Evaluation console metrics table and expected-versus-observed finding counts in the scenario summary.
 - Phase 7 evaluation gate results: five repeats of every scenario, ten measured targets met, and
   a complete Docker test suite with 326 passed and 1 skipped.
@@ -101,6 +126,9 @@ All notable changes to this project are documented here. Format:
   malformed and unpublished results are labelled unavailable.
 
 ### Changed
+- Version strings now report `1.0.0`; the README has the release quick start and final guide links.
+- Removed the obsolete CLI stub dispatch and the advertised but inactive advisory-threshold
+  option, keeping the help text aligned with supported behavior.
 - `scan` exit codes now follow the verdict instead of always returning 3.
 - The collector creates its log file empty at startup, so "no requests" and "collector
   broken" can be told apart (rebuild the image with `packagescope env build`).

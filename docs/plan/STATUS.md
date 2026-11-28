@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-27 03:27 (UTC+5) by Phase 7 agent |
+| **Last updated** | 2026-11-28 20:30 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
-| **Current phase** | **Phase 7 — evaluation** ([spec](phases/PHASE-7-evaluation.md)) |
-| **Phase state** | Gate review; owner authorized merge if clean |
-| **Current branch / PR** | `phase/7-evaluation` / [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) |
-| **Latest tag** | `v0.3.0` (M3, on `main` at `085d732`) |
-| **Days left to submission** | 2 (submission Sun 29 Nov) |
-| **Next action** | Agent: merge green [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) with a merge commit under the owner's explicit chat approval, tag `v0.9.0` on `main`, then start Phase 8 from updated `main`. |
+| **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
+| **Phase state** | Gate review |
+| **Current branch / PR** | `phase/8-release` / [PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) (ready after this evidence commit) |
+| **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
+| **Days left to submission** | 1 (submission Sun 29 Nov) |
+| **Next action** | Agent: commit/push final screenshots and gate evidence, update PR #12 and mark it ready. Final `pytest --docker` passed 330 tests in 313.96 s. Owner-approved registry-unavailable demo passed in 109.15 s with Wi-Fi on. Merge, tag, tagged archive and course submissions follow. |
 
 ## Milestones
 
@@ -22,8 +22,8 @@
 | M1 | First detection | D1 night | Done (PR #4 merged 25 Nov) | v0.1.0 |
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
-| M4 | Evaluated | D4 ~13:00 | Gate review (PR #11) | v0.9.0 |
-| M5 | Release | D4 night | Not started | v1.0.0 |
+| M4 | Evaluated | D4 ~13:00 | Done (PR #11 merged 27 Nov) | v0.9.0 |
+| M5 | Release | D4 night | Gate review | v1.0.0 pending |
 
 ## Phases
 
@@ -39,29 +39,32 @@ verifying) → `Done` (owner approved) / `Blocked`.
 | 4 | Compare | Done | ☑ | ☑ | [PR #7](https://github.com/irtaza-shahzad/packagescope/pull/7) merged as `5352dc8` (owner approved in chat) |
 | 5 | Advisories + real packages | Done | ☑ | ☑ | [PR #8](https://github.com/irtaza-shahzad/packagescope/pull/8) merged as `10910c5` (owner approved in chat) |
 | 6 | Reports | Done | ☑ | ☑ | [PR #9](https://github.com/irtaza-shahzad/packagescope/pull/9) merged as `085d732` (owner authorized in chat); tag `v0.3.0` |
-| 7 | Evaluation | Gate review | ☑ | ☐ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11): final correction passed full Docker gate and remote CI |
-| 8 | Docs, demo, release | Not started | ☐ | ☐ | |
+| 7 | Evaluation | Done | ☑ | ☑ | [PR #11](https://github.com/irtaza-shahzad/packagescope/pull/11) merged as `353699f` (owner authorized in chat); tag `v0.9.0` |
+| 8 | Docs, demo, release | Gate review | ☑ | ☐ | [PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12); post-merge tag and submission pending |
 
 ## Current phase checklist (copy from the phase file when a phase starts)
 
-Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
+Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
-- [x] P7.1 Freeze scenarios and ground truth before the first evaluation run
-- [x] P7.2 Scenario runner with repeated scans and comparison reuse
-- [x] P7.3 Detection, false-alarm, consistency, timing, audit and network metrics
-- [x] P7.4 `metrics.json`, `summary.md`, `runs.csv` outputs
-- [x] P7.5 Full five-repeat evaluation and committed final results
-- [x] P7.6 Investigate misses without changing ground truth (no misses)
-- [x] P7.7 Refresh demo fallback from final runs
-- [x] P7.8 Fill Security Analysis from committed metrics
-- [x] P7.9 Docs, status, worklog and changelog
-- [x] Gate: full Docker suite passed after the output-spec correction
+- [x] P8.1 Setup guide
+- [x] P8.2 Usage guide
+- [x] P8.3 As-built architecture
+- [x] P8.4 Security Analysis discussion
+- [x] P8.5 PowerShell demo helper
+- [x] P8.6 Fallback refresh
+- [x] P8.7 Fresh-clone and registry-unavailable rehearsals (Wi-Fi stayed on by owner direction)
+- [x] P8.8 Release hygiene
+- [x] P8.9 Traceability statuses
+- [ ] P8.10 Submission package
+- [ ] P8.11 Final status, worklog and tag after owner approval
+- [x] Pre-merge gate: release tests, rehearsals, docs and agent-controlled submission checks
+- [ ] Post-merge: tag, tagged archive and owner course submissions
 
 ## Blockers
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| — | None; [PR #10](https://github.com/irtaza-shahzad/packagescope/pull/10) merged as `b976074` on 26 Nov | — | — |
+| — | None for the agent-controlled release checks | Edge headless captured the committed HTML after interactive capture timed out; registry/proxy sink replaced physical Wi-Fi-off by owner direction | Finish checks, PR handoff and post-merge release actions |
 
 ## Decisions needed from the owner
 
@@ -72,6 +75,7 @@ Phase 7 — see [`phases/PHASE-7-evaluation.md`](phases/PHASE-7-evaluation.md)
 | D3 | License | MIT | **Decided:** no license file (25 Nov) |
 | D4 | Include an "AI assistance disclosure" section in the docs/report? | Yes | **Decided:** no disclosure section (25 Nov) |
 | D5 | If strace needs `seccomp=unconfined` on Docker Desktop, accept it for the sandbox only? | Ask at the time | **Decided:** accepted, sandbox container only, as the last fallback step; record in ADR-0001 (25 Nov) |
+| D6 | Physically disable Wi-Fi for Phase 8 rehearsal? | Use the original Wi-Fi-off check | **Decided:** owner preferred a practical registry-unavailable rehearsal with Wi-Fi on; proxy and registry endpoints were pointed at unreachable `127.0.0.1:9`, the internal Docker network was verified, and the limitation is explicit (28 Nov) |
 
 ## Proposed scope changes (agents propose, owner decides)
 

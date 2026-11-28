@@ -25,9 +25,19 @@ All measurements are in the committed [metrics](../../evaluation/results/final/m
 
 ## 2. Problem and security goals
 
-- Supply-chain risk of AI-suggested/accepted npm packages (known vulnerabilities vs. malicious
-  behaviour; install-time vs use-time).
-- Goals G1–G5 (PRD §4) and the honesty principle: never certify safety; incomplete ≠ clean.
+An npm package can contain a known vulnerability without visibly suspicious behaviour in a
+short test, or it can perform an unexpected action without a known advisory. A package update
+can preserve its public API while adding a lifecycle script or delayed use-time action. This is
+especially relevant when a developer accepts a suggested dependency without inspecting its
+contents. PackageScope supports an investigation decision by showing both recorded known
+warnings and observed behaviour, while keeping the two kinds of evidence distinct.
+
+The [product goals](../product/PRD.md) are to summarize recorded advisories (G1), observe
+install and use actions with raw evidence (G2), compare versions and phase changes (G3), explain
+findings and incomplete runs (G4), and evaluate the controlled scenarios (G5). A verdict of
+`NO_VIOLATIONS_OBSERVED` is available only for a complete run with no rule findings. A failed,
+timed-out or unparseable run is `INCONCLUSIVE`, or `REVIEW_REQUIRED` if findings were observed;
+neither outcome certifies the package.
 
 ## 3. Approach
 
@@ -207,34 +217,93 @@ Docker Desktop host; they do not isolate `strace` overhead from container startu
 
 ## 6. Security of PackageScope itself
 
-_TBD: summarize THREAT-MODEL part B — sandbox controls, residual risks (esp. T5 trace tampering
-by package code running as the same user, T11 evasion), any fallback flags used (ADR-0001)._
+The tool handles untrusted package code only in a disposable Linux container. Host-side
+preparation fetches tarballs and records advisories with npm scripts disabled; package
+installation and the usage script run only in Docker. Each scan verifies the tarball against the
+catalog lock, mounts only per-run input copies read-only and a separate output directory, passes
+the random fake canary over stdin, and attaches the sandbox to an internal Docker network. The
+container runs without root privileges, Linux capabilities or privilege escalation, and with
+memory, CPU, process, file-size and time limits. The local collector is a separate container
+on that network. These controls and their remaining risks are recorded in the
+[safety policy](SAFETY-POLICY.md) and [threat model](THREAT-MODEL.md) (T1–T4, T9–T10).
+
+The [strace verification](../decisions/ADR-0001-strace-in-docker.md) found that the default
+Docker seccomp profile worked with `--cap-drop ALL` and `no-new-privileges`; the optional
+`SYS_PTRACE` and `seccomp=unconfined` fallbacks were not used. That verification is specific to
+this Docker Desktop setup. Container isolation reduces exposure but cannot rule out a Docker or
+kernel escape. The collector receives package-controlled HTTP data, and trace files, logs and
+stdout return to the host as untrusted data. The parser tolerates unrecognized lines, while HTML
+rendering escapes package-originated text; these measures address the risks in T6–T7 but do not
+turn a report into a guarantee of integrity.
+
+The most important residual integrity risk is [T5](THREAT-MODEL.md): `strace` and the package
+run under the same container user. A deliberately evasive package could modify its trace in the
+container's temporary directory or its phase-output files in the writable output area, or detect
+tracing and change behaviour (T11).
+Missing, empty and heavily unparseable traces cause an incomplete verdict, but plausible forged
+trace data might escape those checks. The local collector's canary-delivery observation is
+independent of the trace, yet it covers only traffic sent to that collector. Separating tracer
+privileges or streaming traces outside the package container is future work.
 
 ## 7. Limitations
 
-At minimum discuss (from the proposal and the threat model):
-- Results apply only to the selected packages and **exercised functions**.
-- A vulnerability may not produce visible suspicious behaviour.
-- Harmful code may wait, check the environment, or need different inputs (time bombs,
-  CI-only triggers, sandbox detection, ptrace detection).
-- Only dependency-free packages (offline sandbox, no registry mirror).
-- Controlled packages were authored with knowledge of the rules (evaluation circularity).
-- Selected syscalls only; no payload inspection of writes; DNS names not decoded.
-- Advisory data is a snapshot (recorded date).
-- Single machine, small sample.
-- "No rule violations observed" is not "safe".
+**Coverage is bounded by the test.** The usage script exercises selected functions with selected
+inputs for a limited time. A payload triggered only by a different argument, date, operating
+system, CI environment or later invocation can be missed. Code can also detect Docker or
+`ptrace` and suppress its actions. The observed verdict therefore describes this run, never the
+package as a whole. A known vulnerability may have no suspicious runtime action, and a runtime
+finding need not correspond to an advisory.
+
+**The catalog and monitor are deliberately narrow.** The offline sandbox accepts the selected
+dependency-free packages; it does not resolve arbitrary transitive dependencies through a
+registry mirror. The tracer captures selected syscalls and bounded strings. Rules interpret file
+access, process execution and network connections, but do not inspect the full contents of
+written files or decode DNS queries into names. An unmonitored syscall or a misleading trace can
+affect the result. Recorded npm advisories are snapshots from the preparation date, not live
+registry queries during a scan.
+
+**The evaluation is small and partly constructed.** The controlled malicious packages were
+written with the rule set in mind, so their perfect detection in the frozen scenarios is evidence
+that the implementation handles those cases, not an unbiased estimate of detection on unknown
+malware. The four selected real-package scans and all repeated runs were measured on one Windows
+10 / Docker Desktop host. The zero false alarms and consistency results in §5 do not imply the
+same rates for other packages, systems or workloads. A complete run with no rule violations
+observed remains a narrow observation, not a certification.
 
 ## 8. Lessons learned
 
-_TBD (owner's voice): technical (strace in containers, npm noise, normalization for
-reproducibility), security (honest reporting, untrusted data flowing back into reports), process
-(phase gates, test-first verification, scope control under a 4-day deadline)._
+The [ADR-0001 measurement](../decisions/ADR-0001-strace-in-docker.md) showed that where traces
+are written matters on Docker Desktop: writing to a bind mount was substantially slower than
+writing inside the container and copying the result. `--seccomp-bpf` reduced tracer overhead
+while preserving the key credential-read and network detections in that verification. Both
+choices retained the sandbox isolation flags. Parsing the noisy install trace also required
+process attribution and normalization before version comparisons became useful; a raw line-by-line
+diff would mix package actions with npm and container noise.
+
+An explicit completeness state was as important as a detection rule. The ten deliberately
+incomplete runs in §5.4 demonstrate that a timeout or failed usage script must remain visible
+even when no finding is observed. Network `connect` events likewise establish an attempt, not
+delivery; the local collector supplied separate evidence when the fake canary actually arrived.
+The report pipeline must treat traces, package names and collector bodies as untrusted input even
+though the orchestration code itself is trusted.
+
+Freezing the scenario matrix and ground truth before collecting results made the evaluation
+auditable. Task-sized commits, Docker gates and archived manifests kept implementation changes
+separate from measured evidence. The limited schedule favored a small offline catalog and
+honest coverage statements over claims about packages the tool never exercised.
 
 ## 9. Future work
 
-_TBD:_ offline registry mirror for dependency trees; multiple usage scripts / input fuzzing;
-time-shifting to trigger delayed payloads; eBPF-based monitoring; trace integrity (separate tracer
-user/container); DNS query decoding; CI integration; static diff of package contents.
+An offline registry mirror and dependency-tree model would allow transitive dependencies to be
+examined under the same isolation policy. Multiple usage scripts, varied inputs and delayed
+execution could expose conditional payloads. Static package diffs could guide which functions
+to exercise, while DNS query decoding could make network evidence easier to interpret.
+
+For stronger trace integrity, run the tracer under a separate privilege boundary or stream its
+output to a protected collector that package code cannot edit. An eBPF monitor is another
+possible approach, but it would need a new privilege and portability review. CI integration
+could repeat the scan on updates with pinned images, inputs and policies. None of these changes
+remove the need to label incomplete tests and state the exercised coverage.
 
 ## References
 

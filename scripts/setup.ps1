@@ -2,8 +2,9 @@
 .SYNOPSIS
     Create the PackageScope virtual environment and install the package in editable mode.
 .DESCRIPTION
-    Creates .venv at the repository root if it is missing, activates it, upgrades pip and runs
-    pip install -e ".[dev]". Safe to re-run. Works in Windows PowerShell 5.1 and PowerShell 7.
+    Creates .venv at the repository root if it is missing, upgrades pip and runs
+    pip install -e ".[dev]". Activate the environment separately in the calling terminal.
+    Works in Windows PowerShell 5.1 and PowerShell 7.
 .EXAMPLE
     .\scripts\setup.ps1
 #>
@@ -51,8 +52,8 @@ Invoke-Step "Installing packagescope with dev extras" {
 Invoke-Step "Checking the CLI" { & $VenvPython -m packagescope --version }
 
 Write-Host ""
-Write-Host "Setup complete. The virtual environment is active in this session."
-Write-Host "In a new terminal, activate it with:  .\.venv\Scripts\Activate.ps1"
+Write-Host "Setup complete. Activate the virtual environment in this terminal:"
+Write-Host "  .\.venv\Scripts\Activate.ps1"
 Write-Host "Next steps:"
 Write-Host "  packagescope --help"
 Write-Host "  pytest -q"

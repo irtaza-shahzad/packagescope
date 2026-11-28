@@ -6,28 +6,28 @@ deliverables (P31 in TRACEABILITY.md).
 ## Course brief deliverables
 
 - [ ] **Source code** (B2) — repository at tag `v1.0.0`; all tests pass on that commit
-- [ ] **Instructions on how to run** (B3) — `README.md` quick start + `docs/guides/SETUP.md` + `docs/guides/USAGE.md`
-- [ ] **Architecture documentation** (B4) — `docs/architecture/ARCHITECTURE.md` (as built) + specs + ADRs
-- [ ] **Security analysis** (B5) — `docs/security/SECURITY-ANALYSIS.md` complete; no `_TBD_` left
+- [x] **Instructions on how to run** (B3) — `README.md` quick start + `docs/guides/SETUP.md` + `docs/guides/USAGE.md`
+- [x] **Architecture documentation** (B4) — `docs/architecture/ARCHITECTURE.md` (as built) + specs + ADRs
+- [x] **Security analysis** (B5) — `docs/security/SECURITY-ANALYSIS.md` complete; no `_TBD_` left
 - [ ] Project details added to the course **Google Sheet** (B7)
 
 ## Proposal-promised deliverables
 
-- [ ] Controlled test packages (`targets/controlled/`)
-- [ ] Readable reports (Markdown + HTML) and machine-readable reports (JSON) — samples in `docs/demo/fallback/`
-- [ ] Setup instructions (above)
-- [ ] Evaluation results (`evaluation/results/final/`)
+- [x] Controlled test packages (`targets/controlled/`)
+- [x] Readable reports (Markdown + HTML) and machine-readable reports (JSON) — samples in `docs/demo/fallback/`
+- [x] Setup instructions (above)
+- [x] Evaluation results (`evaluation/results/final/`)
 
 ## Quality gates
 
-- [ ] `pytest --docker` passes (paste summary into WORKLOG)
-- [ ] `ruff check .` and `ruff format --check .` clean
+- [x] `pytest --docker` passes on final documentation/image state (330 passed in 313.96 s; see WORKLOG)
+- [x] `ruff check .` and `ruff format --check .` clean
 - [ ] GitHub Actions CI green on `main`
-- [ ] Fresh-clone rehearsal done (T-P8-03) and offline rehearsal done (T-P8-04)
-- [ ] Fallback demo works with Docker stopped (T-P8-05)
-- [ ] `TRACEABILITY.md` Status column complete; every Must requirement `done` or justified `cut`
+- [x] Fresh-clone rehearsal done (T-P8-03); registry-unavailable rehearsal done with Wi-Fi on (revised T-P8-04)
+- [x] Fallback demo works with Docker stopped (T-P8-05; nine files opened with `Start-Process`; Docker restarted)
+- [x] `TRACEABILITY.md` Status column complete; implementation Must requirements `done`; owner submission/evaluation rows explicitly `partial`
 - [ ] `STATUS.md` shows all phases Done; CHANGELOG has `[1.0.0]`; version strings are `1.0.0`
-- [ ] No secrets, no `.venv/`, no `runs/`, no `targets/dist/` in the repo or archive
+- [x] GitGuardian green; no `.venv/`, `runs/`, or `targets/dist/` among tracked files or in the candidate archive
 ## Submission package
 
 - [ ] Archive: `git archive --format=zip --output PackageScope-v1.0.0.zip v1.0.0` (excludes untracked files automatically)
@@ -37,7 +37,8 @@ deliverables (P31 in TRACEABILITY.md).
 
 ## Demo readiness (evaluation from 30 Nov)
 
-- [ ] `DEMO-SCRIPT.md` rehearsed twice, ≤ 8 minutes
+- [x] `DEMO-SCRIPT.md` rehearsed twice, ≤ 8 minutes (107.99 s CLI rehearsal; 169.14 s with real Edge openings)
 - [ ] `VIVA-QA.md` answers reviewed and personalized
 - [ ] Sandbox image built on the demo laptop; `doctor` PASS the day before
 - [ ] Screen recording of a successful demo saved locally
+- [ ] Owner repeats the fresh-clone setup and demo before the in-person evaluation
