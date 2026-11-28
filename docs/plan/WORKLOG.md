@@ -765,3 +765,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Annotated Edge screenshot, real Wi-Fi-off rehearsal, actual GUI fallback with Docker stopped, owner-run fresh clone, final tag/archive and submission remain. PR #12 stays draft until the phase gate passes.
 
 **Next step:** Run Level A, commit/push this verification record, retry the Edge screenshot, and coordinate the two physical rehearsals.
+
+### 2026-11-28 20:06 (UTC+5) — Phase 8 desktop rehearsals — Phase 8 agent
+
+**Goal of session:** Exercise the fallback with Docker actually stopped and time the live GUI demo and preflight.
+
+**Done:** Opened the committed S2 report in Microsoft Edge and verified its verdict, seven finding rows, relative times, evidence anchors, network attempts, confirmed delivery and coverage. The Computer Use capture path timed out twice, so the required annotated screenshot is still missing. Stopped Docker Desktop, confirmed `docker desktop status` could not retrieve a running state, ran `scripts/demo.ps1 -Fallback` with real `Start-Process` calls for all nine saved files, then restarted Docker Desktop and confirmed `Status running`. The first rehearsal wrapper stopped and restarted Docker but exited before fallback because it incorrectly treated the expected stopped status as failure; the corrected run completed. A subsequent full live script run opened all five report files in Edge and completed in 169.14 s. Preflight passed all ten doctor checks plus the benign warm-up scan in 22.34 s.
+
+**Files changed:** `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** Verification commit `f998598` pushed before these desktop rehearsals; this entry accompanies the rehearsal commit.
+
+**Tests / checks run (paste summary lines):** Fallback: `DOCKER_STOPPED_STATUS_EXIT=1`, nine `Opening` lines, `FALLBACK_REHEARSAL_COMPLETE`, `DOCKER_RESTART_EXIT=0`, follow-up `docker desktop status` -> `Status running`. Live demo: C1/C2 `REVIEW_REQUIRED`, S4 `INCONCLUSIVE`, R1 `NO_VIOLATIONS_OBSERVED` with one recorded advisory; `LIVE_GUI_DEMO_SECONDS=169.14`. Preflight: ten `[PASS]`, benign scan `NO_VIOLATIONS_OBSERVED`, `PREFLIGHT_SECONDS=22.34`. Latest full suite remains `330 passed in 459.46s (0:07:39)` on the same code state.
+
+**Decisions / spec changes:** The Edge browser page rendered the committed report correctly; a browser image was not fabricated when capture failed. Docker Desktop was restored to running. No specs changed.
+
+**Open issues / risks:** Owner-saved Edge screenshot for P8.2/P8.8, real Wi-Fi-off demo for P8.7, owner-run fresh clone, final tag/archive and Classroom/Sheet submissions remain. PR #12 remains draft.
+
+**Next step:** Run Level A, commit/push the rehearsal evidence, update PR #12 with Level C and timing, then complete remaining owner-coordinated gates.

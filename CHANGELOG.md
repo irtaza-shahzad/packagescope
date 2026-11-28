@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Format:
 ### Changed
 - Corrected the demo script's S2 credential-read timestamp to match the committed report and
   verified the release guide examples, evaluation figures and candidate archive contents.
+- Verified the Docker-stopped fallback, full live demo and preflight on the release laptop.
 
 ## [1.0.0] - 2026-11-27
 

@@ -24,7 +24,7 @@ deliverables (P31 in TRACEABILITY.md).
 - [x] `ruff check .` and `ruff format --check .` clean
 - [ ] GitHub Actions CI green on `main`
 - [ ] Fresh-clone rehearsal done (T-P8-03) and offline rehearsal done (T-P8-04)
-- [ ] Fallback demo works with Docker stopped (T-P8-05)
+- [x] Fallback demo works with Docker stopped (T-P8-05; nine files opened with `Start-Process`; Docker restarted)
 - [ ] `TRACEABILITY.md` Status column complete; every Must requirement `done` or justified `cut`
 - [ ] `STATUS.md` shows all phases Done; CHANGELOG has `[1.0.0]`; version strings are `1.0.0`
 - [ ] No secrets, no `.venv/`, no `runs/`, no `targets/dist/` in the repo or archive
@@ -37,7 +37,7 @@ deliverables (P31 in TRACEABILITY.md).
 
 ## Demo readiness (evaluation from 30 Nov)
 
-- [ ] `DEMO-SCRIPT.md` rehearsed twice, ≤ 8 minutes
+- [x] `DEMO-SCRIPT.md` rehearsed twice, ≤ 8 minutes (107.99 s CLI rehearsal; 169.14 s with real Edge openings)
 - [ ] `VIVA-QA.md` answers reviewed and personalized
 - [ ] Sandbox image built on the demo laptop; `doctor` PASS the day before
 - [ ] Screen recording of a successful demo saved locally

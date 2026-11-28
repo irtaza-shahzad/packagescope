@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-28 19:50 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-28 20:06 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/8-release` / [draft PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) |
 | **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
 | **Days left to submission** | 1 (submission Sun 29 Nov) |
-| **Next action** | Agent: capture the annotated report screenshot in Edge, coordinate the real Wi-Fi-off and Docker-stopped rehearsals, then finish the release gate. Level A, full Level C, numbers integrity, online fresh clone, and candidate archive checks passed. Owner fresh-clone review and submission remain. |
+| **Next action** | Agent: obtain the Edge report screenshot and coordinate a real Wi-Fi-off rehearsal. Docker-stopped fallback, live demo (169.14 s), preflight (22.34 s), Level C, numbers integrity, online fresh clone and candidate archive checks passed. Owner fresh-clone review and submission remain. |
 
 ## Milestones
 
@@ -63,7 +63,7 @@ Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| 27 Nov | Annotated report screenshot for P8.2 could not be captured through Computer Use | Browser URL verification failed on Windows; Edge headless capture also failed; owner confirmed Microsoft Edge is the intended browser | Retry the Edge-specific browser target after independent checks |
+| 27 Nov | Annotated report screenshot for P8.2 could not be captured through Computer Use | S2 report opened and verified in Edge; Windows Graphics Capture timed out twice, and Edge capture-toolbar input timed out | Owner may save Edge's full-page screenshot for annotation; keep P8.2/P8.8 open until image is committed |
 
 ## Decisions needed from the owner
 
