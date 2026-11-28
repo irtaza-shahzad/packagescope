@@ -20,7 +20,7 @@ deliverables (P31 in TRACEABILITY.md).
 
 ## Quality gates
 
-- [ ] `pytest --docker` passes (paste summary into WORKLOG)
+- [x] `pytest --docker` passes (330 passed in 459.46 s; see WORKLOG)
 - [x] `ruff check .` and `ruff format --check .` clean
 - [ ] GitHub Actions CI green on `main`
 - [ ] Fresh-clone rehearsal done (T-P8-03) and offline rehearsal done (T-P8-04)

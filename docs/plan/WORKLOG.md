@@ -747,3 +747,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** P8.7 still needs Wi-Fi-off and owner fresh-clone verification; P8.2 needs an annotated screenshot; P8.5 fallback still needs actual GUI opening with Docker stopped. Level C and submission are pending.
 
 **Next step:** Run Level A, commit/push the evidence update, inspect PR #12, then complete or hand off the remaining release gates.
+
+### 2026-11-28 19:50 (UTC+5) — Phase 8 release verification — Phase 8 agent
+
+**Goal of session:** Verify the release evidence and run the full Docker gate before the remaining desktop and offline rehearsals.
+
+**Done:** Corrected the human demo script's S2 F-001 relative time from `+1.2 s` to the committed `+2.5458 s`; repaired a Security Analysis line wrap. Verified the Security Analysis metadata, totals, all 45 timing rows, 14 finding rows, six network rows, four audit checks and ten incomplete verdicts against `evaluation/results/final/metrics.json`. The release archive built from `HEAD` contains 549 entries and excludes `.venv/`, `runs/` and `targets/dist/`. Ran the usage guide's copied-policy scan (expected exit 1, complete `REVIEW_REQUIRED`) and saved-report re-render (exit 0). GitHub PR #12 is mergeable, and its Python 3.11/3.13 CI and GitGuardian checks are green.
+
+**Files changed:** `docs/demo/DEMO-SCRIPT.md`, `docs/security/SECURITY-ANALYSIS.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** Prior release progress `ed85885`; this entry accompanies the verification commit.
+
+**Tests / checks run (paste summary lines):** Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 30.40s`. Level C: `pytest --docker -q` -> `330 passed in 459.46s (0:07:39)`. Numbers integrity script -> `INTEGRITY: metadata, totals, 45 timing rows, 14 detection rows, 6 network rows, 4 audits, 10 incomplete verdicts match committed metrics`. Candidate archive -> `ARCHIVE: 549 entries, 1816118 bytes; banned paths: []`. Usage examples -> `DOC_COMMAND_EXITS scan=1 report=0`.
+
+**Decisions / spec changes:** The corrected demo time is directly from saved S2 `report.json` F-001. No architecture, sandbox or evaluation contract changed. The candidate archive is not the final tagged archive.
+
+**Open issues / risks:** Annotated Edge screenshot, real Wi-Fi-off rehearsal, actual GUI fallback with Docker stopped, owner-run fresh clone, final tag/archive and submission remain. PR #12 stays draft until the phase gate passes.
+
+**Next step:** Run Level A, commit/push this verification record, retry the Edge screenshot, and coordinate the two physical rehearsals.

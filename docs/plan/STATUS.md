@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-28 19:15 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-28 19:50 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | In progress |
 | **Current branch / PR** | `phase/8-release` / [draft PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) |
 | **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
 | **Days left to submission** | 1 (submission Sun 29 Nov) |
-| **Next action** | Agent: commit the traceability/checklist update, verify PR #12 checks, then complete the remaining release gate. Fresh-clone online setup and demo passed; Wi-Fi-off, actual desktop fallback, and annotated screenshot remain. |
+| **Next action** | Agent: capture the annotated report screenshot in Edge, coordinate the real Wi-Fi-off and Docker-stopped rehearsals, then finish the release gate. Level A, full Level C, numbers integrity, online fresh clone, and candidate archive checks passed. Owner fresh-clone review and submission remain. |
 
 ## Milestones
 
@@ -63,7 +63,7 @@ Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| 27 Nov | Annotated report screenshot for P8.2 could not be captured through Computer Use | Browser URL verification failed on Windows; Edge headless capture also failed | Defer image capture while independent release tasks proceed |
+| 27 Nov | Annotated report screenshot for P8.2 could not be captured through Computer Use | Browser URL verification failed on Windows; Edge headless capture also failed; owner confirmed Microsoft Edge is the intended browser | Retry the Edge-specific browser target after independent checks |
 
 ## Decisions needed from the owner
 

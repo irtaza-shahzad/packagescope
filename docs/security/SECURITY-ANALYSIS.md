@@ -277,9 +277,8 @@ are written matters on Docker Desktop: writing to a bind mount was substantially
 writing inside the container and copying the result. `--seccomp-bpf` reduced tracer overhead
 while preserving the key credential-read and network detections in that verification. Both
 choices retained the sandbox isolation flags. Parsing the noisy install trace also required
-process attribution and
-normalization before version comparisons became useful; a raw line-by-line diff would mix
-package actions with npm and container noise.
+process attribution and normalization before version comparisons became useful; a raw line-by-line
+diff would mix package actions with npm and container noise.
 
 An explicit completeness state was as important as a detection rule. The ten deliberately
 incomplete runs in §5.4 demonstrate that a timeout or failed usage script must remain visible

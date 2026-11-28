@@ -42,7 +42,7 @@ packagescope compare datefmt-demo@1.0.0 datefmt-demo@1.1.0
 Talk over the console summary, then open `comparison.html`:
 - headline: new install-time actions, high-severity findings;
 - **added actions** with phase = install;
-- open finding "Sensitive file access" → evidence: exact strace line (`openat(... "/home/sandbox/.aws/credentials" ...)`), process `node lib/setup.js`, time `+1.2 s`;
+- open finding "Sensitive file access" → evidence: exact strace line (`openat(... "/home/sandbox/.aws/credentials" ...)`), process `node lib/setup.js`, time `+2.5458 s` in the committed S2 example;
 - **attempts vs delivery**: `203.0.113.10:80` attempted but blocked; `collector:8080` delivered, **canary delivered = yes**.
 
 ## 4. C2: install looks clean, use is not (1.5 min)
