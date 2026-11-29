@@ -819,3 +819,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Tag `v1.0.0`, final tagged archive and CI on `main` remain. The owner must complete the course Sheet/Classroom entries and rehearse the viva; those actions are not claimed complete.
 
 **Next step:** Run Level A, commit/push this record, open and merge its passing PR, then tag and inspect the final archive.
+
+### 2026-11-29 15:48 (UTC+5) — PackageScope 1.0.0 release handoff — Phase 8 agent
+
+**Goal of session:** Publish the final milestone and leave a checked submission package for the owner.
+
+**Done:** Updated the release date to 29 Nov in PR #13, reran Level A, and pushed `7f49083`. Its Python 3.11/3.13 CI and GitGuardian checks passed, so PR #13 was marked ready and merged as `6cfbb74` under the owner's clean-PR authorization. Created and pushed annotated tag `v1.0.0` on that merge commit. Confirmed the remote tag and `main` CI success. Built `runs/PackageScope-v1.0.0.zip` from the tag: 552 entries, 2,060,400 bytes, SHA-256 `3d7a416c8a56bd518d47857850d1f5c582e5729987fc9c6421aba4226125ecf5`. It contains the source, guides, security analysis and report screenshots, and excludes `.venv/`, `runs/` and `targets/dist/`. Started a final status follow-up branch to record these post-tag facts.
+
+**Files changed:** `CHANGELOG.md`, `docs/plan/{STATUS,WORKLOG,phases/PHASE-8-release}.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`.
+
+**Commits made:** Release record `f742070`, release date `7f49083`, PR #13 merge `6cfbb74`; this entry accompanies the post-tag handoff commit.
+
+**Tests / checks run (paste summary lines):** Release-date Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 36.06s`. Handoff Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 35.91s`. Full Docker gate on the same release code: `pytest --docker -q` -> `330 passed in 313.96s (0:05:13)`. PR #13 Python 3.11/3.13 CI and GitGuardian all passed. `main` CI at `6cfbb74` completed successfully. Archive verification -> `ARCHIVE_ENTRIES 552`, `BANNED []`, `MISSING []`.
+
+**Decisions / spec changes:** The physical Wi-Fi-off test remains replaced by the documented registry/proxy sink rehearsal by owner direction. The optional PDF and recording are not release gates. Course Sheet/Classroom submission and in-person preparation are owner actions and remain unchecked.
+
+**Open issues / risks:** The repository is private; the owner must ensure the instructor can access it if submitting a link. Course Sheet/Classroom confirmation and personal viva rehearsal are outstanding.
+
+**Next step:** Run Level A, commit/push this handoff, merge its passing PR, then give the owner the archive path and exact setup/demo commands.
