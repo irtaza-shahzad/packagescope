@@ -3,8 +3,8 @@
 **Uncovering hidden risks in npm dependencies.**
 CS3002 Information Security — Term Project (Fall 2026) — Irtaza Shahzad (23L-0959, BCS-7K)
 
-> **Status:** version 1.0.0 release candidate. See the
-> [project status](docs/plan/STATUS.md) for the current review and release gate.
+> **Status:** version 1.0.0. See the
+> [project status](docs/plan/STATUS.md) for release and submission details.
 
 ---
 

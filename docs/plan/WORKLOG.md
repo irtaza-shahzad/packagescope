@@ -801,3 +801,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Owner review/merge, `v1.0.0` tag, final tagged archive, course Google Sheet/Classroom submission, viva personalization and optional recording remain. The owner should still rehearse a fresh clone for presentation readiness.
 
 **Next step:** Run Level A once more after this record, commit/push, wait for CI, mark PR #12 ready, then finish authorized merge and release packaging.
+
+### 2026-11-28 20:40 (UTC+5) — Phase 8 merge and release record — Phase 8 agent
+
+**Goal of session:** Merge the passing Phase 8 PR and prepare an accurate final release record before tagging.
+
+**Done:** Ran Level A again after the final Phase 8 evidence record, committed and pushed the three Edge screenshots and gate updates as `c899ed5`, updated the PR checklist, and reviewed the implementation diff. All Python 3.11/3.13 and GitGuardian checks passed on that head. Marked PR #12 ready and merged it with a merge commit `4f49772` under the owner's standing instruction to merge clean, fully tested PRs. Pulled `main` and created `phase/8-release-finalize` for the release status/changelog update, keeping changes off `main` until review.
+
+**Files changed:** `CHANGELOG.md`, `README.md`, `docs/plan/{STATUS,WORKLOG}.md`, `docs/deliverables/SUBMISSION-CHECKLIST.md`.
+
+**Commits made:** Phase 8 gate `c899ed5` (pushed); PR #12 merge `4f49772`; this entry accompanies the release-record follow-up commit.
+
+**Tests / checks run (paste summary lines):** Final Phase 8 Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 20.55s`. Final Phase 8 Level C: `pytest --docker -q` -> `330 passed in 313.96s (0:05:13)`. PR #12 CI: two Python 3.11 and two Python 3.13 jobs passed; GitGuardian passed. Release-record Level A: `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `175 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 22.55s`.
+
+**Decisions / spec changes:** Phase 8 is Done because its PR was merged after owner authorization. The release tag and archive are post-merge steps; they remain pending until this follow-up record reaches `main`. The screenshot and network-rehearsal limitations remain documented.
+
+**Open issues / risks:** Tag `v1.0.0`, final tagged archive and CI on `main` remain. The owner must complete the course Sheet/Classroom entries and rehearse the viva; those actions are not claimed complete.
+
+**Next step:** Run Level A, commit/push this record, open and merge its passing PR, then tag and inspect the final archive.
