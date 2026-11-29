@@ -5,6 +5,10 @@ All notable changes to this project are documented here. Format:
 
 ## [Unreleased]
 
+### Changed
+- Recorded the published `v1.0.0` tag, verified source archive and remaining owner submission
+  steps in the release handoff.
+
 ## [1.0.0] - 2026-11-29
 
 ### Changed

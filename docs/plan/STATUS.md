@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-29 15:45 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-29 15:48 (UTC+5) by Phase 8 agent |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | Done — PR #12 merged with a merge commit after owner authorization in chat |
-| **Current branch / PR** | `phase/8-release-finalize` / release-record follow-up PR; [PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) merged as `4f49772` |
-| **Latest tag** | `v0.9.0` (M4, on `main` at `353699f`) |
+| **Current branch / PR** | `phase/8-release-handoff` / final status follow-up; [PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) and [PR #13](https://github.com/irtaza-shahzad/packagescope/pull/13) merged |
+| **Latest tag** | `v1.0.0` (M5, on `main` at `6cfbb74`) |
 | **Days left to submission** | 0 (submission today, Sun 29 Nov) |
-| **Next action** | Agent: merge the release-record follow-up after checks, tag `v1.0.0` on `main`, and verify the tagged archive. Owner: add project details to the course Sheet, submit the archive/link in Classroom, and rehearse the demo before the viva. |
+| **Next action** | Agent: merge this final status follow-up after checks. Owner: add project details to the course Sheet, submit the tagged archive and repository link in Classroom today, and rehearse the demo/viva before evaluation. |
 
 ## Milestones
 
@@ -23,7 +23,7 @@
 | M2 | Full scan pipeline | D2 night | Done (PR #6 merged 25 Nov) | v0.2.0 |
 | M3 | Feature complete | D3 night | Done (PR #9 merged 26 Nov) | v0.3.0 |
 | M4 | Evaluated | D4 ~13:00 | Done (PR #11 merged 27 Nov) | v0.9.0 |
-| M5 | Release | D4 night | Phase 8 merged; final record/tag pending | v1.0.0 pending |
+| M5 | Release | D4 night | Done (PRs #12/#13 merged; tag and archive verified 29 Nov) | v1.0.0 |
 
 ## Phases
 
@@ -55,16 +55,17 @@ Phase 8 — see [`phases/PHASE-8-release.md`](phases/PHASE-8-release.md)
 - [x] P8.7 Fresh-clone and registry-unavailable rehearsals (Wi-Fi stayed on by owner direction)
 - [x] P8.8 Release hygiene
 - [x] P8.9 Traceability statuses
-- [ ] P8.10 Submission package
-- [ ] P8.11 Final status, worklog and tag after owner approval
+- [x] P8.10 Tagged submission archive built and checked; owner course submission remains
+- [x] P8.11 Final status, worklog and `v1.0.0` tag after owner-approved merge
 - [x] Pre-merge gate: release tests, rehearsals, docs and agent-controlled submission checks
-- [ ] Post-merge: tag and tagged archive; owner course submissions
+- [x] Post-merge: tag and tagged archive verified; `main` CI green
+- [ ] Owner course Sheet/Classroom submissions and presentation rehearsal
 
 ## Blockers
 
 | Since | Blocker | Tried | Needs |
 |---|---|---|---|
-| — | None for the agent-controlled release checks | PR #12 merged after final local and CI checks; Edge screenshots and registry/proxy rehearsal are committed | Complete tag/archive and owner submission handoff |
+| — | None for the agent-controlled release checks | `v1.0.0` points to `6cfbb74`; 552-entry tagged archive verified; release `main` CI green | Owner completes course submission and in-person preparation |
 
 ## Decisions needed from the owner
 

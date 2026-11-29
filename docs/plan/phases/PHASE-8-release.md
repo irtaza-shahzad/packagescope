@@ -50,10 +50,10 @@ reliably on the owner's laptop, online or offline, with a fallback.
 - [x] **P8.9 Traceability** — fill Status column in `TRACEABILITY.md`; every implementation Must
   requirement is `done` or explicitly `cut` with reason. Course submission and in-person
   evaluation rows remain `partial` until the owner performs those actions.
-- [ ] **P8.10 Submission package** — follow SUBMISSION-CHECKLIST (archive without `.venv/`,
+- [x] **P8.10 Submission package** — follow SUBMISSION-CHECKLIST (archive without `.venv/`,
   `runs/`, `targets/dist/`; optional PDF export of README + SETUP + USAGE + ARCHITECTURE +
   SECURITY-ANALYSIS as one "Project Report").
-- [ ] **P8.11** STATUS (all phases Done), WORKLOG, tag `v1.0.0` after owner approval.
+- [x] **P8.11** STATUS (all phases Done), WORKLOG, tag `v1.0.0` after owner approval.
 
 ## Required checks
 
