@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Format:
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-28
+## [1.0.0] - 2026-11-29
 
 ### Changed
 - Corrected the demo script's S2 credential-read timestamp to match the committed report and
