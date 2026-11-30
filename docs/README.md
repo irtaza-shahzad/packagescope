@@ -1,14 +1,13 @@
 # PackageScope Documentation Index
 
-Reading order for a new contributor (human or AI agent): **1 → 2 → 3 → 4**, then whatever the
+Reading order for a new contributor: **1 → 2 → 3 → 4**, then whatever the
 current phase file points to.
 
 | # | Document | Purpose | Audience |
 |---|---|---|---|
 | 1 | [`plan/STATUS.md`](plan/STATUS.md) | Live progress tracker: current phase, gate status, next action | Everyone, every session |
-| 2 | [`../AGENTS.md`](../AGENTS.md) | Agent operating manual: rules, conventions, protocols | Agents |
-| 3 | [`product/PRD.md`](product/PRD.md) | Product requirements: problem, users, goals, success metrics | Everyone |
-| 4 | [`plan/ROADMAP.md`](plan/ROADMAP.md) | 4-day schedule, milestones, phase dependencies, cut list | Everyone |
+| 2 | [`product/PRD.md`](product/PRD.md) | Product requirements: problem, users, goals, success metrics | Everyone |
+| 3 | [`plan/ROADMAP.md`](plan/ROADMAP.md) | Schedule, milestones, phase dependencies, cut list | Everyone |
 
 ## Course material (source of truth, read-only)
 
