@@ -837,3 +837,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** The repository is private; the owner must ensure the instructor can access it if submitting a link. Course Sheet/Classroom confirmation and personal viva rehearsal are outstanding.
 
 **Next step:** Run Level A, commit/push this handoff, merge its passing PR, then give the owner the archive path and exact setup/demo commands.
+
+### 2026-11-30 22:53 (UTC+5) — Public profile cleanup
+
+**Goal of session:** Remove personal/course attribution and development-process references from the public README and GitHub description, and keep the local operating instructions out of future commits.
+
+**Done:** Rewrote the README introduction and removed its agent-facing section. Replaced the GitHub repository description with product-only text. Added `AGENTS.md` to `.gitignore`, removed it from Git tracking with `git rm --cached`, and confirmed its local copy remains. Removed its link from the documentation index and its entry from the repository layout.
+
+**Files changed:** `README.md`, `.gitignore`, `AGENTS.md` (tracking removal only), `docs/README.md`, `docs/architecture/REPOSITORY-LAYOUT.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`; GitHub repository description.
+
+**Commits made:** This entry accompanies the public-profile cleanup commit and PR.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 29.51s`. Verified the README, documentation index and repository layout have no match for the removed roll/course/agent labels. Verified `AGENTS.md` remains on disk.
+
+**Decisions / spec changes:** Original course materials in `docs/course/`, other internal planning records, the already-published `v1.0.0` tag and Git history are preserved. An ignore rule prevents future tracking; it cannot erase past commits.
+
+**Open issues / risks:** Historical commits and internal records still contain earlier attribution. Removing those from all history would require a separate history rewrite and would invalidate existing tag and PR references.
+
+**Next step:** Run Level A, commit/push, check CI and merge the cleanup PR.

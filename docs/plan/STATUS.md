@@ -5,14 +5,14 @@
 
 | Field | Value |
 |---|---|
-| **Last updated** | 2026-11-29 15:53 (UTC+5) by Phase 8 agent |
+| **Last updated** | 2026-11-30 22:53 (UTC+5) |
 | **Repository** | <https://github.com/irtaza-shahzad/packagescope> (private; merge commits only) |
 | **Current phase** | **Phase 8 — documentation, demo and release** ([spec](phases/PHASE-8-release.md)) |
 | **Phase state** | Done — PR #12 merged with a merge commit after owner authorization in chat |
 | **Release / PRs** | `v1.0.0` tagged from `main`; [PR #12](https://github.com/irtaza-shahzad/packagescope/pull/12) and [PR #13](https://github.com/irtaza-shahzad/packagescope/pull/13) merged; [PR #14](https://github.com/irtaza-shahzad/packagescope/pull/14) records the post-tag handoff |
 | **Latest tag** | `v1.0.0` (M5, on `main` at `6cfbb74`) |
 | **Days left to submission** | 0 (submission today, Sun 29 Nov) |
-| **Next action** | Owner: add project details to the course Sheet, submit the tagged archive and repository link in Classroom today, and rehearse the demo/viva before evaluation. |
+| **Next action** | Finish the requested public profile cleanup through a PR. The README and repository description omit personal and course labels; the local operating instructions file is ignored and untracked. Existing tags and Git history retain earlier content. |
 
 ## Milestones
 

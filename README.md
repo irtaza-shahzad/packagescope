@@ -1,7 +1,6 @@
 # PackageScope
 
 **Uncovering hidden risks in npm dependencies.**
-CS3002 Information Security — Term Project (Fall 2026) — Irtaza Shahzad (23L-0959, BCS-7K)
 
 > **Status:** version 1.0.0. See the
 > [project status](docs/plan/STATUS.md) for release and submission details.
@@ -10,7 +9,7 @@ CS3002 Information Security — Term Project (Fall 2026) — Irtaza Shahzad (23L
 
 ## What it does
 
-AI coding assistants and developers routinely add npm packages without checking them. PackageScope
+Developers routinely add npm packages without checking them. PackageScope
 helps a reviewer decide whether to **investigate or reject** a package or an update by combining:
 
 1. **Known warnings** — a summary of a recorded `npm audit` report, with an explicit
@@ -103,10 +102,6 @@ committed HTML examples in Microsoft Edge.
 ![Annotated PackageScope S2 report](docs/guides/s2-report-annotated.png)
 
 ![PackageScope C1 version comparison](docs/guides/c1-comparison.png)
-
-## For AI coding agents
-
-Start with [`docs/plan/STATUS.md`](docs/plan/STATUS.md), then [`AGENTS.md`](AGENTS.md).
 
 ## References
 

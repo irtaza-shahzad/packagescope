@@ -33,6 +33,7 @@ npm-debug.log*
 !docs/demo/fallback/**/*.log
 
 # Editors / OS
+AGENTS.md
 .vscode/
 .idea/
 *.swp

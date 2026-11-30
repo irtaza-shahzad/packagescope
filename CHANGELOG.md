@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format:
 ## [Unreleased]
 
 ### Changed
+- Simplified the public README and repository description, and stopped tracking the local
+  operating instructions file.
 - Recorded the published `v1.0.0` tag, verified source archive and remaining owner submission
   steps in the release handoff.
 
