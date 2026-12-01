@@ -855,3 +855,21 @@ Every agent session ends with an entry (AGENTS.md §9).
 **Open issues / risks:** Historical commits and internal records still contain earlier attribution. Removing those from all history would require a separate history rewrite and would invalidate existing tag and PR references.
 
 **Next step:** Run Level A, commit/push, check CI and merge the cleanup PR.
+
+### 2026-12-01 08:26 (UTC+5) — Beginner presentation guide
+
+**Goal of session:** Make the live demo understandable to a teacher, TA and class with no prior knowledge of PackageScope.
+
+**Done:** Rewrote `docs/demo/DEMO-SCRIPT.md` as a 10–15 minute spoken walkthrough. It now defines npm, advisories, sandbox and strace; explains the motivation and existing tools; tells the presenter what to show and say for each live scenario; distinguishes attempts from confirmed local delivery; explains verdicts, measured results, limits, deliverables and fallback actions. The executable `scripts/demo.ps1` and evaluation evidence are unchanged.
+
+**Files changed:** `docs/demo/DEMO-SCRIPT.md`, `docs/plan/{STATUS,WORKLOG}.md`, `CHANGELOG.md`.
+
+**Commits made:** This entry accompanies the presentation-guide commit.
+
+**Tests / checks run (paste summary lines):** `ruff check .` -> `All checks passed!`; `ruff format --check .` -> `174 files already formatted`; `pytest -q` -> `297 passed, 33 skipped in 30.84s`. The scenario order and expected verdicts were checked against `scripts/demo.ps1` and the committed evaluation summary.
+
+**Decisions / spec changes:** The guide targets 10–15 minutes, including the live commands. It describes the CLI and generated HTML reports as the interface and does not imply a web dashboard. No code or security contract changed.
+
+**Open issues / risks:** The presenter should rehearse aloud; live scan times and questions can vary. Saved reports remain the fallback.
+
+**Next step:** Run Level A, commit/push, update the PR, verify CI and merge if green.

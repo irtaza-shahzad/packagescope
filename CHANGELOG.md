@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format:
 ## [Unreleased]
 
 ### Changed
+- Expanded the live presentation guide into a beginner-friendly 10–15 minute talk track with
+  on-screen cues, expected results, plain-language terms, and fallback instructions.
 - Simplified the public README and repository description, and stopped tracking the local
   operating instructions file.
 - Recorded the published `v1.0.0` tag, verified source archive and remaining owner submission
